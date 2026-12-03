@@ -41,4 +41,4 @@ rm tmp_services
 
 echo "====== 3A-6 ======"
 
-du -k /* 2>/dev/null | sort -nr
+du -k /* 2> /dev/null | sort -nr

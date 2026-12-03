@@ -68,12 +68,9 @@ Um ein Zahlensystem mit 3 Werten zu entwickeln, nimmt man 3 verschiedene Zeichen
 
 ### Normale (positive, ganze) Zahlen
 
--> **Positionssystem Basis 2 (Binärsystem)**
-Jede Stelle ist ein Potenzwert von 2:
-z.B. `1011 (bin)` = 8 + 0 + 2 + 1 = 11 (dec)
+-> **Positionssystem Basis 2 (Binärsystem)** Jede Stelle ist ein Potenzwert von 2: z.B. `1011 (bin)` = 8 + 0 + 2 + 1 = 11 (dec)
 
--> Je mehr Bits, desto grössere Zahlen darstellbar.
-Mit 8 Bit: 0 -> 255
+-> Je mehr Bits, desto grössere Zahlen darstellbar. Mit 8 Bit: 0 -> 255
 
 ### Negative Zahlen
 
@@ -90,7 +87,7 @@ Negative Zahlen werden kodiert, damit man mit denselben Schaltkreisen rechnen ka
 - Negative Zahl = Einerkomplement + 1
 - Beispiel: +5 = `00000101` -> invertiert `11111010` -> +1 = `11111011` -> -5
 - Vorteil: Eindeutige 0, einfachere Addition/Subtraktion
-- Bereich bei 8 Bit: -128 … +127
+- Bereich bei 8 Bit: -128 ... +127
 
 **3. Exzessdarstellung (Offset Binary)**
 
@@ -138,10 +135,9 @@ Verwendet wird meist das IEEE 754-Format (z.B. 32 Bit = Float):
 | 8 Bit  | Exponent (mit Exzess +127)        | 10000001         |
 | 23 Bit | Mantisse (Nachkommabits der Zahl) | 1001100110011... |
 
--> Wert = (-1)^Vorzeichen × 1,Mantisse × 2^(Exponent-127)
+-> Wert = (-1)^Vorzeichen _ 1,Mantisse _ 2^(Exponent-127)
 
-Beispiel:
-`01000000101000000000000000000000` = 5.0
+Beispiel: `01000000101000000000000000000000` = 5.0
 
 ### Kurzüberblick
 
@@ -154,13 +150,9 @@ Beispiel:
 
 ## 114-3A SideQuest
 
-Was ist ein logischer Operator?
--> Eine Funktion, die einen Wahrheitswert zurückgibt.
--> In der booleschen (zweiwertigen) Logik: Ergebnis ist wahr oder falsch.
--> In einer mehrwertigen Logik: auch andere Werte möglich.
+Was ist ein logischer Operator? -> Eine Funktion, die einen Wahrheitswert zurückgibt. -> In der booleschen (zweiwertigen) Logik: Ergebnis ist wahr oder falsch. -> In einer mehrwertigen Logik: auch andere Werte möglich.
 
-Anzahl der Operanden:
-Ein logischer Operator kann eine oder mehrere Eingaben (Operanden) haben.
+Anzahl der Operanden: Ein logischer Operator kann eine oder mehrere Eingaben (Operanden) haben.
 
 Beispiel:
 
@@ -196,33 +188,23 @@ Die Hamming distanz beschreibt den unterschied von 2 gleich langen binary string
 
 #### 1.
 
-1110010101
-1010011101
-Hamming Distanz: Positionen 1, 3, 7, 8 -> 4
+1110010101 1010011101 Hamming Distanz: Positionen 1, 3, 7, 8 -> 4
 
 #### 2.
 
-110011001
-110011011
-Hamming Distanz: Position 8 -> 1
+110011001 110011011 Hamming Distanz: Position 8 -> 1
 
 #### 3.
 
-1101010101
-1010011101
-Hamming Distanz: 1, 2, 4, 6, 7 -> 5
+1101010101 1010011101 Hamming Distanz: 1, 2, 4, 6, 7 -> 5
 
 #### 4.
 
-100000001
-100000001
-Hamming Distanz: 0
+100000001 100000001 Hamming Distanz: 0
 
 #### 5.
 
-HAUS
-BAUM
-Hamming Distanz: 1, 4 -> 2
+HAUS BAUM Hamming Distanz: 1, 4 -> 2
 
 #### 6.
 
@@ -258,13 +240,11 @@ Hamming Distanz: 1, 4 -> 2
 
 ## Huffman Codierung
 
-Huffman-Codes komprimieren Daten, indem **häufige Zeichen kurze Codes** & **seltene lange Codes** bekommen.
-Wir erstellen den Code **komplett per Hand**.
+Huffman-Codes komprimieren Daten, indem **häufige Zeichen kurze Codes** & **seltene lange Codes** bekommen. Wir erstellen den Code **komplett per Hand**.
 
 ### **1. Häufigkeiten zählen**
 
-Wort:
-`BANANENMANN`
+Wort: `BANANENMANN`
 
 Wir zählen jeden Buchstaben:
 
@@ -366,8 +346,7 @@ Kurz: Häufigstes Zeichen N bekommt den kürzesten Code.
 
 ### **6. "BANANENMANN" kodieren**
 
-Text:
-`B A N A N E N M A N N`
+Text: `B A N A N E N M A N N`
 
 Ersetze durch Codes:
 
@@ -383,13 +362,9 @@ Ersetze durch Codes:
 - N -> 0
 - N -> 0
 
-Jetzt alles zusammen:
-`1110 10 0 10 0 1111 0 110 10 0 0`
+Jetzt alles zusammen: `1110 10 0 10 0 1111 0 110 10 0 0`
 
-Ohne Leerzeichen:
-`1110100100111101101000`
-Das ist der komplette Huffman-kodierte Text für **"BANANENMANN"**.
-Eine Kompresison von 75% wurde ermöglicht
+Ohne Leerzeichen: `1110100100111101101000` Das ist der komplette Huffman-kodierte Text für **"BANANENMANN"**. Eine Kompresison von 75% wurde ermöglicht
 
 ## Zusammenfassung: Was ist Kryptografie?
 
@@ -421,7 +396,7 @@ Symmetrische Verfahren nutzen denselben Schlüssel für das Ver- & Entschlüssel
 - IDEA (International Data Encryption Algorithm)
 - Blowfish: 1993 von Bruce Schneier entwickeltes Blockverschlüsselungsverfahren, unpatentiert
 - QUISCI (Quick Stream Cipher)
-- Twofish: Blockverschlüsselungsverfahren, vom Counterpane Team; wird u. a. in Microsoft Windows eingesetzt.
+- Twofish: Blockverschlüsselungsverfahren, vom Counterpane Team; wird u.a. in Microsoft Windows eingesetzt.
 - CAST-128, CAST-256
 - RC2, RC4, RC5, RC6 ("Rivest Cipher")
 - Serpent
@@ -687,15 +662,9 @@ Prinzip:
 
 ### 3. Signatur vs. Verschlüsselung
 
-Verschlüsseln:
--> Schützt den Inhalt
--> Nur der Empfänger kann lesen
--> Ziel: Vertraulichkeit
+Verschlüsseln: -> Schützt den Inhalt -> Nur der Empfänger kann lesen -> Ziel: Vertraulichkeit
 
-Signieren:
--> Beweist, dass die Nachricht wirklich von dir ist
--> Empfänger kann prüfen, ob die Datei verändert wurde
--> Ziel: Authentizität + Integrität
+Signieren: -> Beweist, dass die Nachricht wirklich von dir ist -> Empfänger kann prüfen, ob die Datei verändert wurde -> Ziel: Authentizität + Integrität
 
 Wie funktioniert es?
 
@@ -712,7 +681,6 @@ GPG (GnuPG)
 Gpg4Win
 
 - Windows-Paket, enthält:
-
   - Kleopatra -> Schlüsselverwaltung
   - GPG Core Tools
 
@@ -758,8 +726,7 @@ Beispiel: HTTPS-Zertifikate, Firmensignaturen, S/MIME.
 
 ### 8. Warum EduGame Mailverschlüsselung braucht
 
--> Lizenz-Key = sensibler Wert
--> Ohne Verschlüsselung könnten:
+-> Lizenz-Key = sensibler Wert -> Ohne Verschlüsselung könnten:
 
 - Keys abgefangen werden
 - Missbrauch / Weitergabe passieren

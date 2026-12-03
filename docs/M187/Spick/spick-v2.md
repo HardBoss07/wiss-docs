@@ -1,4 +1,4 @@
-> **Hinweis**: Falls ein Command nicht funktioniert → `sudo` davor schreiben
+> **Hinweis**: Falls ein Command nicht funktioniert -> `sudo` davor schreiben
 
 ## Lizenzmodelle
 

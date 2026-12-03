@@ -11,26 +11,26 @@
 
 ### Primäre Persona: Ottavio (Fokussierter Plattform-Nutzer)
 
-| Eigenschaft                     | Ausprägung / Details                                                                              |
-| :------------------------------ | :------------------------------------------------------------------------------------------------ |
-| **Name & Alter**                | Ottavio (22 Jahre)                                                                                |
-| **Beruf & Rolle**               | KV-Angestellter im Kundendienst                                                                   |
-| **Wohnsituation**               | WG in Zürich, nutzt Netflix, Prime Video und Apple TV                                             |
-| **Leitzitat**                   | _«Ich will in wenigen Minuten einen guten Film auf Deutsch finden, ohne lange suchen zu müssen.»_ |
-| **Bedürfnisse & Erwartungen**   | Transparenz über Streaming-Verfügbarkeiten, deutsche Tonspuren und eine unkomplizierte Watchlist. |
-| **Pain Points & Befürchtungen** | Zeitverlust durch unpassende Empfehlungen, Werbung oder Weiterleitungen auf Drittseiten.          |
-| **Anwendungsfälle**             | Suche nach feierabendtauglichen Serien sowie Verwalten der persönlichen Watchlist.                |
+| Eigenschaft                     | Ausprägung / Details                                                                                |
+| :------------------------------ | :-------------------------------------------------------------------------------------------------- |
+| **Name & Alter**                | Ottavio (22 Jahre)                                                                                  |
+| **Beruf & Rolle**               | KV-Angestellter im Kundendienst                                                                     |
+| **Wohnsituation**               | WG in Zürich, nutzt Netflix, Prime Video und Apple TV                                               |
+| **Leitzitat**                   | _<<Ich will in wenigen Minuten einen guten Film auf Deutsch finden, ohne lange suchen zu müssen.>>_ |
+| **Bedürfnisse & Erwartungen**   | Transparenz über Streaming-Verfügbarkeiten, deutsche Tonspuren und eine unkomplizierte Watchlist.   |
+| **Pain Points & Befürchtungen** | Zeitverlust durch unpassende Empfehlungen, Werbung oder Weiterleitungen auf Drittseiten.            |
+| **Anwendungsfälle**             | Suche nach feierabendtauglichen Serien sowie Verwalten der persönlichen Watchlist.                  |
 
 ### Sekundäre Persona: Dario (Social-Discoverer)
 
-| Eigenschaft                     | Ausprägung / Details                                                                                      |
-| :------------------------------ | :-------------------------------------------------------------------------------------------------------- |
-| **Name & Alter**                | Dario (19 Jahre)                                                                                          |
-| **Beruf & Rolle**               | Informatik-Lernender im 3. Lehrjahr                                                                       |
-| **Wohnsituation**               | Wohnt bei den Eltern, schaut abends Filme mit seiner Freundin                                             |
-| **Leitzitat**                   | _«Wenn mich ein TikTok-Clip packt, will ich den Film sofort abspeichern und mit meinen Freunden teilen.»_ |
-| **Bedürfnisse & Erwartungen**   | Entdecken über Clips und Top-Listen, einfaches Teilen im Freundeskreis und schnelle Sterne-Bewertungen.   |
-| **Pain Points & Befürchtungen** | Überladene Benutzeroberflächen, Bezahlschranken und unflexible Algorithmen.                               |
+| Eigenschaft                     | Ausprägung / Details                                                                                        |
+| :------------------------------ | :---------------------------------------------------------------------------------------------------------- |
+| **Name & Alter**                | Dario (19 Jahre)                                                                                            |
+| **Beruf & Rolle**               | Informatik-Lernender im 3. Lehrjahr                                                                         |
+| **Wohnsituation**               | Wohnt bei den Eltern, schaut abends Filme mit seiner Freundin                                               |
+| **Leitzitat**                   | _<<Wenn mich ein TikTok-Clip packt, will ich den Film sofort abspeichern und mit meinen Freunden teilen.>>_ |
+| **Bedürfnisse & Erwartungen**   | Entdecken über Clips und Top-Listen, einfaches Teilen im Freundeskreis und schnelle Sterne-Bewertungen.     |
+| **Pain Points & Befürchtungen** | Überladene Benutzeroberflächen, Bezahlschranken und unflexible Algorithmen.                                 |
 
 ## Grobstruktur der App beschreiben
 

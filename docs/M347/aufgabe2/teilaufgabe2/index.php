@@ -1,3 +1,3 @@
 <?php
-echo "Hallo Docker!";
+echo 'Hallo Docker!';
 ?>

@@ -3,8 +3,7 @@
 ## 1. Inline vs. Display
 
 - **Inline:** Use single `$`: $E = mc^2$
-- **Display:** Use double `$$`:
-  $$a^2 + b^2 = c^2$$
+- **Display:** Use double `$$`: $$a^2 + b^2 = c^2$$
 
 ## 2. Basic Arithmetic
 

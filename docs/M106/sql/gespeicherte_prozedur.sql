@@ -1,8 +1,8 @@
-DELIMITER //
+DELIMITER / /
+CREATE PROCEDURE GetAlleBestellungen () BEGIN
+SELECT
+    *
+FROM
+    Bestellungen;
 
-CREATE PROCEDURE GetAlleBestellungen()
-BEGIN
-    SELECT * FROM Bestellungen;
-END //
-
-DELIMITER ;
+END / / DELIMITER;

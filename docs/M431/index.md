@@ -29,10 +29,8 @@
 
 ## Side-Quest 3 - Das Projekt
 
-1. Was ist ein Projekt?
-   Ein Projekt ist eine Kombination von Aufträgen mit einem genauem einzigartigem Ziel. Projekte werden in mehrere Arbeitsschritte aufgeteilt & wird gut dokumentiert. Resourcen sind begrentzt & man hat ein klares Start- & Enddatum.
-2. Worin unterscheided sich ein Projekt vom sogenannten "Daily Business"?
-   "Daily Business" ist eher Kleineres was man von Tag zu Tag machen kann. Kleine Übungen mit wenig Komplexität.
+1. Was ist ein Projekt? Ein Projekt ist eine Kombination von Aufträgen mit einem genauem einzigartigem Ziel. Projekte werden in mehrere Arbeitsschritte aufgeteilt & wird gut dokumentiert. Resourcen sind begrentzt & man hat ein klares Start- & Enddatum.
+2. Worin unterscheided sich ein Projekt vom sogenannten "Daily Business"? "Daily Business" ist eher Kleineres was man von Tag zu Tag machen kann. Kleine Übungen mit wenig Komplexität.
 
 # Hermes - Initialisierung
 
@@ -198,19 +196,16 @@
 ## Gesprächsführung
 
 1. Regel 1 - Passende Rahmenbedingungen
-
    - Ist mein Gegenüber überhaupt in der Lage, meine Nachricht so zu empfangen, dass sie ankommt?
    - Passt der Ort, die Zeit, die Umgebung?
    - Brauche ich bzw. braucht mein Gegenüber evtl. Zeit, sich auf das Gespräch vorzubereiten?
 
 2. Regel 2 - Kenne dein Ziel
-
    - Was soll nach dem Gespräch anders / besser sein
    - Was ist das Wichtigste bzw. was soll sich mein Gesprächspartner unbedingt merken
    - Bin ich in der Lage, meine Botschaft präzise, kurz & bündig zu formulieren
 
 3. Regel 3 - Richtig Zuhören
-
    - Hören & Hinhören ist nicht gleich Zuhören
    - Zuhören heisst nicht automatisch Verstehen
    - Gefühle sind nie richtig oder falsch, Gefühle sind nur Informationen
@@ -231,9 +226,7 @@
 
 # Side-Quest 3
 
-> Team erstellen
-> Teamname: WISSDOM
-> Im Team mit Efe, Abdul, Severin, Angelo
+> Team erstellen Teamname: WISSDOM Im Team mit Efe, Abdul, Severin, Angelo
 
 # Side-Quest 4 | WISSDOM
 
@@ -495,8 +488,7 @@ Die Walt-Disney-Methode hilft, kreativ, praktisch & kritisch gleichzeitig zu den
 | 12  | Abschlussprüfung & Abnahme                                   | Projektleiter (Team)         | 4h                    | 0,5 Tage             | 30.09. - 30.09.   | 11           |
 | 13  | Dokumentation & Präsentation                                 | Projektleiter, UI/UX, Tester | 4h                    | 0,5 Tage             | 01.10. - 01.10.   | 12           |
 
-**Zeitabschätzung:**
-Summe: ca. 100h (verteilt auf alle Rollen)
+**Zeitabschätzung:** Summe: ca. 100h (verteilt auf alle Rollen)
 
 - Projektleiter: ~10h
 - Entwickler: ~40h
@@ -538,7 +530,6 @@ Summe: ca. 100h (verteilt auf alle Rollen)
 - [x] Neue UI/UX-Oberfläche live zeigen (Funktionen wie Tages-/Wochenansicht, Farbcodierung, Echtzeit-Updates)
 - [x] Technische Änderungen kurz erläutern (API-Anbindung, Datenlogik)
 - [x] Kunde darf selbst ausprobieren:
-
   - Stundenplan öffnen
   - Ansicht wechseln (Tag/Woche)
   - Farben/Fächer prüfen

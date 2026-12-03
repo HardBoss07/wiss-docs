@@ -8,14 +8,10 @@
 
 #### 1. Photos
 
-1. **What makes a restaurant popular or unpopular?**
-   High-quality food, friendly service, reasonable prices, and a pleasant atmosphere make a restaurant popular. Poor hygiene, slow service, or bland dishes make it unpopular.
-2. **Why do people enjoy eating food from other parts of the world?**
-   It offers a chance to experience new cultures, unique spices, and different cooking techniques without traveling abroad.
-3. **What do you enjoy cooking?**
-   Simple, flavorful dishes like pasta, stir-fries, or homemade curry.
-4. **What are the advantages of using online videos to help you cook?**
-   Videos show the exact visual technique, preparation speed, texture, and steps in real time, making recipes easier to follow than plain text.
+1. **What makes a restaurant popular or unpopular?** High-quality food, friendly service, reasonable prices, and a pleasant atmosphere make a restaurant popular. Poor hygiene, slow service, or bland dishes make it unpopular.
+2. **Why do people enjoy eating food from other parts of the world?** It offers a chance to experience new cultures, unique spices, and different cooking techniques without traveling abroad.
+3. **What do you enjoy cooking?** Simple, flavorful dishes like pasta, stir-fries, or homemade curry.
+4. **What are the advantages of using online videos to help you cook?** Videos show the exact visual technique, preparation speed, texture, and steps in real time, making recipes easier to follow than plain text.
 
 #### 2. Exam Task Instructions Analysis
 
@@ -25,10 +21,8 @@
 
 #### 3. Quick Reading
 
-1. **Why did May have to learn to become a chef?**
-   Because the chef at her supermarket café suddenly resigned with only two days' notice, and she didn't want to let her customers down.
-2. **What does May's mother think of her cooking?**
-   She is very proud of her and amazed at how skilled she has become.
+1. **Why did May have to learn to become a chef?** Because the chef at her supermarket café suddenly resigned with only two days' notice, and she didn't want to let her customers down.
+2. **What does May's mother think of her cooking?** She is very proud of her and amazed at how skilled she has become.
 
 #### 4. Linking Sentence E Example Analysis
 

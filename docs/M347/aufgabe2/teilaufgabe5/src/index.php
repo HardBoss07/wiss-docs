@@ -1,6 +1,6 @@
 <?php
 $host = getenv('DB_HOST');
-$db   = getenv('DB_NAME');
+$db = getenv('DB_NAME');
 $user = getenv('DB_USER');
 $pass = getenv('DB_PASSWORD');
 
@@ -11,20 +11,20 @@ try {
     // Formularverarbeitung (Hinzufügen & Löschen)
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (isset($_POST['add']) && !empty(trim($_POST['task']))) {
-            $stmt = $pdo->prepare("INSERT INTO todos (task) VALUES (?)");
+            $stmt = $pdo->prepare('INSERT INTO todos (task) VALUES (?)');
             $stmt->execute([trim($_POST['task'])]);
         } elseif (isset($_POST['delete'])) {
-            $stmt = $pdo->prepare("DELETE FROM todos WHERE id = ?");
+            $stmt = $pdo->prepare('DELETE FROM todos WHERE id = ?');
             $stmt->execute([$_POST['id']]);
         }
-        header("Location: index.php");
-        exit;
+        header('Location: index.php');
+        exit();
     }
 
     // Aufgaben auslesen
-    $todos = $pdo->query("SELECT * FROM todos ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
+    $todos = $pdo->query('SELECT * FROM todos ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    die("Fehler bei der Datenbankverbindung: " . $e->getMessage());
+    die('Fehler bei der Datenbankverbindung: ' . $e->getMessage());
 }
 ?>
 

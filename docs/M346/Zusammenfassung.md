@@ -7,14 +7,14 @@ Diese Zusammenfassung basiert auf der Dokumentation in [index.md](./index.md). A
 - **Definition & Bedeutung:** Eine Cloud ist ein über das Internet erreichbares Netzwerk aus entfernten Servern, das Rechenleistung, Speicher und Anwendungen bereitstellt. Sie ermöglicht Ortsunabhängigkeit und den Verzicht auf eigene Hardware-Verwaltung.
 - **Die 5 NIST-Eigenschaften:**
   1.  _On-Demand Self-Service:_ Ressourcen können eigenständig und ohne Interaktion mit dem Anbieter gebucht werden.
-  2.  _Broad Network Access:_ Zugriff erfolgt über Standardmechanismen von beliebigen Standorten und Endgeräten (z. B. Smartphone, Laptop).
+  2.  _Broad Network Access:_ Zugriff erfolgt über Standardmechanismen von beliebigen Standorten und Endgeräten (z.B. Smartphone, Laptop).
   3.  _Resource Pooling:_ Physische Hardware wird durch Mandantenfähigkeit von mehreren Nutzern geteilt.
   4.  _Rapid Elasticity:_ Kapazitäten lassen sich extrem schnell vergrössern oder verkleinern.
   5.  _Measured Service:_ Die Nutzung wird überwacht und verbrauchsabhängig abgerechnet (Pay-per-Use).
 - **Vor- und Nachteile:**
   - _Vorteile:_ Keine hohen Vorabinvestitionen in Hardware (Kostenersparnis), hohe Skalierbarkeit und weltweite Verfügbarkeit.
   - _Nachteile:_ Zwingende Abhängigkeit von einer funktionierenden Internetverbindung, Herausforderungen beim Datenschutz (Sorge um Datenhoheit) und das Risiko eines Vendor Lock-ins (erschwerter Anbieterwechsel).
-- **Daten & Redundanz:** Die Daten liegen in Rechenzentren in bestimmten Regionen (z. B. "Europe-West"). Um Datenverlust bei Hardwaredefekten zu verhindern, spiegeln Anbieter die Daten auf mehrere Festplatten oder über verschiedene Brandabschnitte und Rechenzentren hinweg.
+- **Daten & Redundanz:** Die Daten liegen in Rechenzentren in bestimmten Regionen (z.B. "Europe-West"). Um Datenverlust bei Hardwaredefekten zu verhindern, spiegeln Anbieter die Daten auf mehrere Festplatten oder über verschiedene Brandabschnitte und Rechenzentren hinweg.
 - **Private Nutzung:** Beispiele sind E-Mail (Gmail, Outlook.com), Online-Speicher (iCloud, Google Drive, Dropbox, OneDrive), Streaming (Netflix, Spotify) und Kommunikations-Backups (WhatsApp).
 - **Assets in der Cloud:** Daten (Dokumente, Fotos, Datenbanken), Software (SaaS), Infrastruktur (Server, Netzwerke, Betriebssysteme) und Rechenleistung (für Berechnungen oder KI-Modelle).
 - **Die drei Dienstmodelle & Verantwortlichkeiten:**
@@ -34,7 +34,7 @@ Diese Zusammenfassung basiert auf der Dokumentation in [index.md](./index.md). A
   - _Microsoft Azure:_ Bietet eine hervorragende Integration in Windows-/Office- und Active-Directory-Umgebungen sowie für Hybrid-Cloud-Szenarien. Nachteile sind eine unübersichtliche Portal-Oberfläche und teils veraltete Dokumentationen.
   - _GCP:_ Technologisch führend im Bereich KI, Datenanalyse und Container-Technologien (Kubernetes) bei einfacherer Preisgestaltung. Nachteilig sind weniger spezielle Enterprise-Services und ein kleineres Netz an Rechenzentren.
 - **Kostenmodelle:** Abrechnung erfolgt nach dem On-Demand-Modell (Pay-as-you-go) ohne Vorabkosten. Die Schweizer Cloud-Regionen sind aufgrund höherer Betriebs-, Immobilien- und Stromkosten teurer als Regionen in Deutschland (Frankfurt) oder den USA. Zur Kostensenkung können Rabatte durch die Reservierung von Ressourcen für ein oder drei Jahre in Anspruch genommen werden.
-- **Referenzarchitektur:** Eingehender Traffic wird über einen _Load Balancer_ gleichmässig verteilt. Dahinter liegt eine _Auto-Scaling Group_ aus virtuellen Maschinen (Compute-Ebene), die bei Bedarf automatisch wächst oder schrumpft. Die Daten werden in einer verwalteten _Datenbank_ über mehrere physische _Availability Zones_ gespiegelt. Statische Daten (Bilder, Backups) werden kostengünstig auf einem _Objektspeicher_ (z. B. Amazon S3) abgelegt.
+- **Referenzarchitektur:** Eingehender Traffic wird über einen _Load Balancer_ gleichmässig verteilt. Dahinter liegt eine _Auto-Scaling Group_ aus virtuellen Maschinen (Compute-Ebene), die bei Bedarf automatisch wächst oder schrumpft. Die Daten werden in einer verwalteten _Datenbank_ über mehrere physische _Availability Zones_ gespiegelt. Statische Daten (Bilder, Backups) werden kostengünstig auf einem _Objektspeicher_ (z.B. Amazon S3) abgelegt.
 
 ## 3. Cloud Native, Container & Microservices
 
@@ -45,7 +45,7 @@ Diese Zusammenfassung basiert auf der Dokumentation in [index.md](./index.md). A
   - _CI/CD-Tools:_ Jenkins, GitHub Actions, GitLab CI zur Test- und Deployment-Automatisierung.
   - _Service Mesh:_ Istio, Linkerd für die interne Dienstkommunikation.
   - _Monitoring & Logging:_ Prometheus, Grafana.
-- **Microservices:** Eine Anwendungsarchitektur aus kleinen, unabhängigen Diensten, die über APIs kommunizieren und jeweils eine spezifische Funktion (z. B. Warenkorb oder Zahlung) ausführen.
+- **Microservices:** Eine Anwendungsarchitektur aus kleinen, unabhängigen Diensten, die über APIs kommunizieren und jeweils eine spezifische Funktion (z.B. Warenkorb oder Zahlung) ausführen.
 - **Container:** Eine Methode, um Software und deren Abhängigkeiten (Code, Laufzeitumgebung, Systemwerkzeuge) in ein einziges, isoliertes Paket zu verpacken. Container laufen auf dem Entwickler-PC identisch wie in der Cloud. Die bekannteste Technologie ist **Docker**.
 - **Time-to-Market (TTM):** Die Zeitspanne von der Idee bis zur Markteinführung eines Produkts. Sie wird im Cloud-Native-Bereich verkürzt durch:
   - Automatisierung (automatisches Testen und ausrollen).
@@ -80,7 +80,7 @@ Für die fiktive Firma EduGame wurde eine containerisierte, skalierbare Webserve
 - **Konfigurationsdateien:**
   - [docker-compose.yml](./edugame-setup/docker-compose.yml): Definiert das Netzwerk `edugame_net` und die drei Container (Loadbalancer, Web1, Web2) als Infrastructure as Code.
   - [nginx.conf](./edugame-setup/nginx.conf): Konfiguriert den Nginx-Server, lauscht auf Port 80 und leitet Anfragen an die upstream-Gruppe weiter.
-  - [web1/index.html](./edugame-setup/web1/index.html) und [web2/index.html](./edugame-setup/web2/index.html): Enthalten eine sichtbare Markierung (z. B. "Ausgeliefert von: Webserver X"), um die Lastverteilung testen zu können.
+  - [web1/index.html](./edugame-setup/web1/index.html) und [web2/index.html](./edugame-setup/web2/index.html): Enthalten eine sichtbare Markierung (z.B. "Ausgeliefert von: Webserver X"), um die Lastverteilung testen zu können.
 - **Inbetriebnahme und Troubleshooting:**
   - Die Container werden über die Befehle `cd ./M306/edugame-setup` und `docker compose up -d` im Hintergrund gestartet.
   - _Fehlerbehebung:_ Ein OCI-Runtime-Fehler (`Are you trying to mount a directory onto a file`) trat auf, weil Docker die Host-Datei `nginx.conf` nicht fand und stattdessen ein gleichnamiges Verzeichnis erstellte. Der Fehler wurde gelöst, indem die Container mit `docker compose down` gestoppt, das falsche Verzeichnis mit `rm -rf nginx.conf` gelöscht und die Konfigurationsdatei korrekt neu angelegt wurde.
@@ -114,17 +114,11 @@ Für die fiktive Firma EduGame wurde eine containerisierte, skalierbare Webserve
   - _Hochverfügbarkeit (HA):_ Systemarchitektur ohne Single Point of Failure (SPOF) und mit automatischem Failover zur Echtzeit-Vermeidung von Ausfällen (hoher Aufwand, synchrone Replikation).
   - _Disaster Recovery (DR):_ Richtlinien und technische Abläufe zur Wiederherstellung der IT nach einem Totalausfall (mittlerer bis hoher Aufwand, Fokus auf Wiederherstellungszeit/RTO).
   - _Backup:_ Regelmässige, versionierte Spiegelung und Archivierung von Datenbeständen gegen Verlust (geringer Aufwand, historischer Fokus).
-- **Gegenüberstellung der Schutzmassnahmen:**
-  | Kriterium              | Hochverfügbarkeit (HA)                | Disaster Recovery (DR)            | Backup                                    |
-  | :--------------------- | :------------------------------------ | :-------------------------------- | :---------------------------------------- |
-  | **Primäres Ziel**      | Ausfallvermeidung im Live-Betrieb     | Komplette Systemwiederherstellung | Sicherung des rohen Datenbestands         |
-  | **Zeitlicher Fokus**   | Echtzeit (Sekunden bis Minuten)       | Stunden bis Tage (RTO)            | Historisch (Tage, Wochen, Monate)         |
-  | **Typisches Szenario** | Ausfall einer HDD oder Server-Instanz | Totalausfall RZ, Ransomware       | Versehentliches Löschen, Fehl-Deployments |
-  | **Aufwand**            | Sehr hoch                             | Mittel bis hoch                   | Gering bis mittel                         |
+- **Gegenüberstellung der Schutzmassnahmen:** | Kriterium | Hochverfügbarkeit (HA) | Disaster Recovery (DR) | Backup | | :--------------------- | :------------------------------------ | :-------------------------------- | :---------------------------------------- | | **Primäres Ziel** | Ausfallvermeidung im Live-Betrieb | Komplette Systemwiederherstellung | Sicherung des rohen Datenbestands | | **Zeitlicher Fokus** | Echtzeit (Sekunden bis Minuten) | Stunden bis Tage (RTO) | Historisch (Tage, Wochen, Monate) | | **Typisches Szenario** | Ausfall einer HDD oder Server-Instanz | Totalausfall RZ, Ransomware | Versehentliches Löschen, Fehl-Deployments | | **Aufwand** | Sehr hoch | Mittel bis hoch | Gering bis mittel |
 - **Die 6 R's der Cloud-Migration:**
   - _Rehosting (Lift & Shift):_ 1:1-Verschiebung der Infrastruktur ohne Architekturänderungen.
-  - _Replatforming:_ Leichte Optimierungen zur Nutzung von Cloud-Vorteilen (z. B. Migration auf Managed Databases).
-  - _Refactoring:_ Kompletter Umbau der Software auf eine Cloud-Native-Architektur (z. B. Microservices).
+  - _Replatforming:_ Leichte Optimierungen zur Nutzung von Cloud-Vorteilen (z.B. Migration auf Managed Databases).
+  - _Refactoring:_ Kompletter Umbau der Software auf eine Cloud-Native-Architektur (z.B. Microservices).
   - _Repurchasing:_ Wechsel der Software zu einem SaaS-Produkt.
   - _Retire:_ Abschaltung nicht mehr benötigter Systeme.
   - _Retain:_ Beibehaltung der bestehenden Umgebung.
@@ -169,7 +163,7 @@ Für die fiktive Firma EduGame wurde eine containerisierte, skalierbare Webserve
   - _Wissenstransfer:_ Verhindert den Verlust impliziten Wissens bei Teamwechseln.
   - _Fehlerbehebung:_ Verkürzt die Behebungszeit (MTTR) im Fehlerfall erheblich.
   - _Compliance & Sicherheit:_ Dient als Nachweis für Audits und zur Minimierung der Angriffsfläche.
-- _Folgen fehlender Dokumentation:_ Verlängerte Ausfallzeiten (Downtime), Sicherheitslücken (z. B. versehentlich geöffnete Ports), unkontrollierte Kosten ("Cloud Waste") durch vergessene Ressourcen und erhöhtes Risiko bei zukünftigen Migrationen.
+- _Folgen fehlender Dokumentation:_ Verlängerte Ausfallzeiten (Downtime), Sicherheitslücken (z.B. versehentlich geöffnete Ports), unkontrollierte Kosten ("Cloud Waste") durch vergessene Ressourcen und erhöhtes Risiko bei zukünftigen Migrationen.
 - **Bedeutung im System-Lebenszyklus:**
   - _Betrieb (Run):_ Definiert den Soll-Zustand (Baseline) für das Monitoring.
   - _Veränderung (Change):_ Ermöglicht eine Impact-Analyse vor Systemerweiterungen.
@@ -177,17 +171,17 @@ Für die fiktive Firma EduGame wurde eine containerisierte, skalierbare Webserve
 - **Dokumentations-Tools:**
   - _Wikis & Wissensdatenbanken:_ DokuWiki (dateibasiert, Open-Source, einfache Administration), MS OneNote (schnelle Notizen und Screenshots).
   - _CMDB:_ i-doit CMDB (relationales IT-Asset-Management zur Verknüpfung von Hardware und Software).
-  - _Documentation as Code (Markdown in Git):_ Dokumentation (z. B. [index.md](./index.md)) liegt direkt im Code-Verzeichnis, wächst synchron mit der Anwendung und wird über Versionskontrolle (Git) getrackt.
+  - _Documentation as Code (Markdown in Git):_ Dokumentation (z.B. [index.md](./index.md)) liegt direkt im Code-Verzeichnis, wächst synchron mit der Anwendung und wird über Versionskontrolle (Git) getrackt.
 
 ## 8. Datenstrukturen, Cloud-Speicher & Datenschutz
 
 - **Die drei Datenstrukturtypen:**
-  1.  _Strukturierte Daten:_ Folgen einem starren, vorgegebenen Schema (Zeilen/Spalten), z. B. SQL-Tabellen (PostgreSQL, MariaDB) oder CSV-Dateien. Abfrage erfolgt mittels SQL. Schemaänderungen erfordern Migrationen (geringe Flexibilität).
-  2.  _Teilstrukturierte (semi-strukturierte) Daten:_ Besitzen kein starres Tabellenschema, aber eine innere Hierarchie mittels Tags oder Key-Value-Paaren (z. B. JSON, XML, YAML, Quellcode-Dateien). Abfrage über REST-APIs, GraphQL oder NoSQL-Queries.
-  3.  _Unstrukturierte Daten:_ Formlose Binärdaten (Blobs) oder Textströme ohne vordefinierte Struktur, z. B. PDFs, Bilder, Videos oder Office-Dokumente. Abfrage erfordert Volltextsuche, Metadaten-Indizierung oder KI-/Vektorsuche.
+  1.  _Strukturierte Daten:_ Folgen einem starren, vorgegebenen Schema (Zeilen/Spalten), z.B. SQL-Tabellen (PostgreSQL, MariaDB) oder CSV-Dateien. Abfrage erfolgt mittels SQL. Schemaänderungen erfordern Migrationen (geringe Flexibilität).
+  2.  _Teilstrukturierte (semi-strukturierte) Daten:_ Besitzen kein starres Tabellenschema, aber eine innere Hierarchie mittels Tags oder Key-Value-Paaren (z.B. JSON, XML, YAML, Quellcode-Dateien). Abfrage über REST-APIs, GraphQL oder NoSQL-Queries.
+  3.  _Unstrukturierte Daten:_ Formlose Binärdaten (Blobs) oder Textströme ohne vordefinierte Struktur, z.B. PDFs, Bilder, Videos oder Office-Dokumente. Abfrage erfordert Volltextsuche, Metadaten-Indizierung oder KI-/Vektorsuche.
 - **Technische Analyse der Speicherorte:**
   - _Google Drive / OneDrive:_ Dient als Object Storage (BLOB-Speicher) für unstrukturierte Dateien (PDFs, Videos, Bilder) ohne einheitliches Datenmodell.
-  - _GitHub Repositories:_ Speichert teilstrukturierte Quellcode- und Konfigurationsdateien (JSON, YAML), die syntaktischen Regeln (z. B. AST) folgen.
+  - _GitHub Repositories:_ Speichert teilstrukturierte Quellcode- und Konfigurationsdateien (JSON, YAML), die syntaktischen Regeln (z.B. AST) folgen.
   - _Lokale Docker-Infrastruktur:_ Speichert strukturierte Anwendungsdaten (Benutzerkonten, Noten) in relationalen Tabellen mit strikten Datentypen (VARCHAR, INT) und Foreign-Key-Constraints.
 - **Git-Speicherarchitektur:** Git speichert keine Zeilendifferenzen (Deltas), sondern komplette Snapshots in einer inhaltsadressierbaren Schlüssel-Wert-Datenbank im Verzeichnis `.git/objects/`. Die Objekte sind zlib-komprimiert und nach dem SHA-Hash ihres Inhalts benannt:
   1.  _Blobs:_ Speichern den reinen Dateiinhalt ohne Metadaten (keine Dateinamen, Pfade oder Berechtigungen).
@@ -196,19 +190,12 @@ Für die fiktive Firma EduGame wurde eine containerisierte, skalierbare Webserve
 - **Einfluss auf Backupkonzepte:**
   - _Strukturierte Daten (Datenbanken):_ Dateikopien im laufenden Betrieb führen zu korrupten Backups. Notwendig sind transaktionssichere Dumps (`mariadb-dump`, `pg_dump`) oder Point-in-Time-Recovery (PITR) über Write-Ahead-Logs (WAL).
   - _Teilstrukturierte Daten (Code/Git):_ Code is durch lokale Klone redundant, aber Pipelines, Issues und Pull-Requests müssen separat über die GitHub-API gesichert werden.
-  - _Unstrukturierte Daten (Drive):_ Inkrementelle, blockbasierte Sicherungsverfahren mit Deduplizierung (z. B. BorgBackup, Restic) sind zwingend erforderlich, um Bandbreite und Speicher zu sparen.
+  - _Unstrukturierte Daten (Drive):_ Inkrementelle, blockbasierte Sicherungsverfahren mit Deduplizierung (z.B. BorgBackup, Restic) sind zwingend erforderlich, um Bandbreite und Speicher zu sparen.
 - **Big Data & Speicherarchitekturen:**
   - _Big Data:_ Gekennzeichnet durch die 3 Vs: Volume (Volumen), Velocity (Geschwindigkeit) und Variety (Vielfalt).
-  - _Data Warehouse (DWH):_ Für hochstrukturierte Daten optimiert (Schema-on-Write). Daten werden vor der Speicherung bereinigt und transformiert (z. B. AWS Redshift, Snowflake). Ideal für Business-Analysten (BI).
-  - _Data Lake:_ Hochskalierbarer Objektspeicher für Rohdaten aller Strukturtypen. Die Strukturierung erfolgt erst bei der Abfrage (Schema-on-Read, z. B. AWS S3, Azure Data Lake Storage). Bestens geeignet für Data Scientists sowie KI/ML-Training.
-- **Messenger-Vergleich & DSG:**
-  | Kriterium             | WhatsApp (Meta Platforms)                | Telegram (Telegram FZ-LLC)                                      | Threema (Threema GmbH)                              |
-  | :-------------------- | :--------------------------------------- | :-------------------------------------------------------------- | :-------------------------------------------------- |
-  | **Rechtlicher Sitz**  | USA / Irland (für EU/CH)                 | Dubai, Vereinigte Arabische Emirate                             | Schweiz (Pfäffikon SZ)                              |
-  | **Anwendbares Recht** | EU-DSGVO / Schweizer DSG                 | VAE-Recht                                                       | Schweizer DSG / EU-DSGVO                            |
-  | **Verschlüsselung**   | E2E standardmässig aktiv                 | E2E nur in "Geheimen Chats" (Standard-Chats liegen auf Servern) | E2E standardmässig für alle Chats aktiv             |
-  | **Metadaten**         | Sehr hoch (Nummer, IP, Kontakte, online) | Hoch (Nummer, IP, Kontaktliste auf Servern)                     | Minimal (anonyme 8-stellige ID, keine Nummer nötig) |
-  | **Datennutzung**      | Meta-Werbeprofile, Business-Features     | Cloud-Synchronisation, Kanäle-Werbung                           | Nur zur technischen Übermittlung                    |
+  - _Data Warehouse (DWH):_ Für hochstrukturierte Daten optimiert (Schema-on-Write). Daten werden vor der Speicherung bereinigt und transformiert (z.B. AWS Redshift, Snowflake). Ideal für Business-Analysten (BI).
+  - _Data Lake:_ Hochskalierbarer Objektspeicher für Rohdaten aller Strukturtypen. Die Strukturierung erfolgt erst bei der Abfrage (Schema-on-Read, z.B. AWS S3, Azure Data Lake Storage). Bestens geeignet für Data Scientists sowie KI/ML-Training.
+- **Messenger-Vergleich & DSG:** | Kriterium | WhatsApp (Meta Platforms) | Telegram (Telegram FZ-LLC) | Threema (Threema GmbH) | | :-------------------- | :--------------------------------------- | :-------------------------------------------------------------- | :-------------------------------------------------- | | **Rechtlicher Sitz** | USA / Irland (für EU/CH) | Dubai, Vereinigte Arabische Emirate | Schweiz (Pfäffikon SZ) | | **Anwendbares Recht** | EU-DSGVO / Schweizer DSG | VAE-Recht | Schweizer DSG / EU-DSGVO | | **Verschlüsselung** | E2E standardmässig aktiv | E2E nur in "Geheimen Chats" (Standard-Chats liegen auf Servern) | E2E standardmässig für alle Chats aktiv | | **Metadaten** | Sehr hoch (Nummer, IP, Kontakte, online) | Hoch (Nummer, IP, Kontaktliste auf Servern) | Minimal (anonyme 8-stellige ID, keine Nummer nötig) | | **Datennutzung** | Meta-Werbeprofile, Business-Features | Cloud-Synchronisation, Kanäle-Werbung | Nur zur technischen Übermittlung |
 - **Datenschutz nach Schweizer DSG (gültig ab 1. September 2023):**
   - IP-Adressen, Telefonnummern, Standortdaten und Profilbilder gelten als personenbezogene Daten.
   - _Zweckbindung & Datensparsamkeit:_ Daten dürfen nur für den bei der Beschaffung deklarierten Zweck erhoben werden (Art. 6 DSG).
@@ -221,17 +208,17 @@ Für die fiktive Firma EduGame wurde eine containerisierte, skalierbare Webserve
 Dieses Regelwerk definiert Best Practices für moderne, skalierbare Cloud-Anwendungen:
 
 1.  **Codebase (Codebasis):** Es gibt eine strikte 1:1-Beziehung zwischen Applikation und Git-Repository. Der Code bleibt über alle Deployments (Dev, Staging, Prod) identisch. Ein eigenener Branch mit hardcodierten Zugangsdaten für die Live-Umgebung ist ein Verstoss.
-2.  **Dependencies (Abhängigkeiten):** Die App darf sich nicht auf global vorinstallierte Host-Werkzeuge (z. B. `curl`) verlassen. Alle Abhängigkeiten müssen explizit im Manifest (z. B. `package.json`, `requirements.txt`) deklariert und durch Container-Technologien (Docker) isoliert werden.
+2.  **Dependencies (Abhängigkeiten):** Die App darf sich nicht auf global vorinstallierte Host-Werkzeuge (z.B. `curl`) verlassen. Alle Abhängigkeiten müssen explizit im Manifest (z.B. `package.json`, `requirements.txt`) deklariert und durch Container-Technologien (Docker) isoliert werden.
 3.  **Config (Konfiguration):** Alles, was sich zwischen den Deployments unterscheidet (Datenbank-Passwörter, API-Keys), gehört über Umgebungsvariablen (`ENV`) zur Laufzeit injiziert. Der Quellcode muss ohne Sicherheitsrisiko als Open-Source auf GitHub veröffentlicht werden können.
 4.  **Backing Services (Unterstützende Dienste):** Externe Dienste (Datenbanken, Mailserver, Caches) werden als lose gekoppelte Ressourcen behandelt, die über das Netzwerk via Connection String angebunden sind. Sie müssen sich ohne Code-Änderung austauschen lassen.
 5.  **Build, Release, Run (Phasentrennung):** Der Weg vom Code zum Betrieb ist in drei unumkehrbare Schritte untergeteilt:
-    - _Build-Phase:_ Der Code wird mit Abhängigkeiten in ein unveränderliches Artefakt (z. B. Docker-Image) übersetzt.
-    - _Release-Phase:_ Das Artefakt wird mit der Konfiguration der Zielumgebung zusammengeführt. Jedes Release erhält eine eindeutige ID (z. B. v12).
+    - _Build-Phase:_ Der Code wird mit Abhängigkeiten in ein unveränderliches Artefakt (z.B. Docker-Image) übersetzt.
+    - _Release-Phase:_ Das Artefakt wird mit der Konfiguration der Zielumgebung zusammengeführt. Jedes Release erhält eine eindeutige ID (z.B. v12).
     - _Run-Phase:_ Der Container wird ausgeführt. Änderungen im laufenden Betrieb ("Hot-Fixes" auf dem Server) sind nicht erlaubt.
 6.  **Processes (Prozesse):** Die Anwendung wird als ein oder mehrere absolut zustandslose (stateless) Prozesse ausgeführt (Shared-Nothing-Architektur). Da Container-Speicher flüchtig (ephemeral) ist, müssen persistente Daten in Datenbanken, Redis-Caches oder Objektspeichern abgelegt werden.
-7.  **Port Binding (Port-Bindung):** Die Anwendung ist autark und bringt ihren eigenen Webserver im Code mit (z. B. Spring Boot auf Port 8080). Sie verlässt sich nicht auf einen externen Webserver auf dem Host. Der externe Zugriff wird über vorgelagerte Load Balancer oder Reverse Proxies geroutet.
-8.  **Concurrency (Nebenläufigkeit):** Skalierung erfolgt horizontal durch das Starten weiterer Instanzen des zustandslosen Prozesses (z. B. `docker compose up --scale web=5`), anstatt den bestehenden Server vertikal zu vergrössern.
+7.  **Port Binding (Port-Bindung):** Die Anwendung ist autark und bringt ihren eigenen Webserver im Code mit (z.B. Spring Boot auf Port 8080). Sie verlässt sich nicht auf einen externen Webserver auf dem Host. Der externe Zugriff wird über vorgelagerte Load Balancer oder Reverse Proxies geroutet.
+8.  **Concurrency (Nebenläufigkeit):** Skalierung erfolgt horizontal durch das Starten weiterer Instanzen des zustandslosen Prozesses (z.B. `docker compose up --scale web=5`), anstatt den bestehenden Server vertikal zu vergrössern.
 9.  **Disposability (Einweg-Mentalität):** Prozesse müssen robust sein. Sie müssen sich schnell starten lassen (um auf Lastspitzen zu reagieren) und sich bei einem Stopp-Signal (`SIGTERM`) sauber beenden (Graceful Shutdown: laufende Anfragen abarbeiten, DB-Verbindungen schliessen). Bei Abstürzen darf keine Datenkorruption auftreten.
 10. **Dev/Prod Parity (Umgebungsparität):** Unterschiede zwischen Entwicklung (Dev) und Live-Betrieb (Prod) werden minimiert: zeitlich (Code geht in Minuten live), personell (DevOps-Ansatz) und technisch (lokal wird exakt dieselbe Datenbank-Version via Docker genutzt wie produktiv).
-11. **Logs (Protokolle):** Die App kümmert sich nicht um die Speicherung, Rotation oder Analyse von Logdateien. Sie schreibt Logs ungepuffert direkt nach `stdout` und `stderr`. Die Laufzeitumgebung (z. B. Docker-Daemon) fängt den Stream ab und leitet ihn an Log-Aggregatoren (z. B. Loki, ELK) weiter.
-12. **Admin Processes (Administrative Prozesse):** Einmalige administrative Aufgaben (z. B. Datenbankmigrationen, Backups) müssen unter exakt denselben Bedingungen (gleiche Codebasis und Umgebungskonfiguration) in kurzlebigen Einmal-Containern (Ephemeral Processes) ausgeführt werden.
+11. **Logs (Protokolle):** Die App kümmert sich nicht um die Speicherung, Rotation oder Analyse von Logdateien. Sie schreibt Logs ungepuffert direkt nach `stdout` und `stderr`. Die Laufzeitumgebung (z.B. Docker-Daemon) fängt den Stream ab und leitet ihn an Log-Aggregatoren (z.B. Loki, ELK) weiter.
+12. **Admin Processes (Administrative Prozesse):** Einmalige administrative Aufgaben (z.B. Datenbankmigrationen, Backups) müssen unter exakt denselben Bedingungen (gleiche Codebasis und Umgebungskonfiguration) in kurzlebigen Einmal-Containern (Ephemeral Processes) ausgeführt werden.

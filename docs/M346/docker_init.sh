@@ -1,9 +1,9 @@
 #!/bin/bash
 
 # 1. Sicherstellen, dass das Skript mit Root-Rechten ausgeführt wird
-if [ "$EUID" -ne 0 ]; then 
-  echo "Bitte führe das Skript mit sudo aus."
-  exit
+if [ "$EUID" -ne 0 ]; then
+    echo "Bitte führe das Skript mit sudo aus."
+    exit
 fi
 
 echo "--- Starte Docker-Installation ---"
@@ -22,7 +22,7 @@ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /usr/
 # 4. Repository einrichten
 echo "Richte das Repository ein..."
 echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+    "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
   $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
 
 # 5. Docker Engine installieren

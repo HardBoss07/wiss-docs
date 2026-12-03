@@ -6,9 +6,7 @@
 
 ## Handlungsfähigkeit
 
-> **Voraussetzungen:**
-> Urteilsfähig sein gemäss Art. 16 ZGB
-> Mündigkeit erreicht haben gemäss Art. 14 ZGB
+> **Voraussetzungen:** Urteilsfähig sein gemäss Art. 16 ZGB Mündigkeit erreicht haben gemäss Art. 14 ZGB
 
 ### Handlungsfähigkeit
 
@@ -37,9 +35,7 @@
 
 > Art. 17-18, 323 ZGB
 
-> Straftatbestand über den ich Vortrag machen muss:
-> Definiiton
-> Hintergrund
+> Straftatbestand über den ich Vortrag machen muss: Definiiton Hintergrund
 
 ## Rechtsgrundsätze
 

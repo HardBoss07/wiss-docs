@@ -65,8 +65,7 @@ Ziel: Redundanzen reduzieren und Anomalien verhindern.
 
 ### DQL - Data Query Language (Abfragen)
 
-Die `SELECT` Anweisung hat eine feste Reihenfolge der Klauseln:
-`SELECT ... FROM ... JOIN ... ON ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT ...`
+Die `SELECT` Anweisung hat eine feste Reihenfolge der Klauseln: `SELECT ... FROM ... JOIN ... ON ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT ...`
 
 | Klausel    | Beispiel & Erklärung                                                                                 |
 | ---------- | ---------------------------------------------------------------------------------------------------- |
@@ -100,7 +99,7 @@ Die `SELECT` Anweisung hat eine feste Reihenfolge der Klauseln:
 | `RIGHT JOIN`      | Gibt **alle** Datensätze der **rechten** Tabelle zurück, plus die passenden aus der linken. Wenn kein passender Datensatz links gefunden wird, sind die linken Spalten `NULL`.   |
 | `FULL OUTER JOIN` | Gibt **alle** Datensätze **beider** Tabellen zurück. Wenn es auf einer Seite keine Entsprechung gibt, werden die Spalten der anderen Tabelle mit `NULL` aufgefüllt.              |
 | `CROSS JOIN`      | Gibt **alle Kombinationen** jeder Zeile der linken Tabelle mit jeder Zeile der rechten Tabelle zurück (kartesisches Produkt).                                                    |
-| `SELF JOIN`       | Verknüpft eine Tabelle mit **sich selbst**. Dies wird wie ein normaler Join behandelt, indem die Tabelle über Aliase (z. B. `T1` und `T2`) zweifach angesprochen wird.           |
+| `SELF JOIN`       | Verknüpft eine Tabelle mit **sich selbst**. Dies wird wie ein normaler Join behandelt, indem die Tabelle über Aliase (z.B. `T1` und `T2`) zweifach angesprochen wird.            |
 
 ### Constraints (Datenintegrität)
 
@@ -156,86 +155,87 @@ USE firma_db;
 -- ========= 2. DDL: TABELLEN ERSTELLEN =========
 -- Tabelle für Mitarbeiter
 CREATE TABLE mitarbeiter (
-    mitarbeiter_id INT AUTO_INCREMENT PRIMARY KEY,
-    vorname VARCHAR(50) NOT NULL,
-    nachname VARCHAR(50) NOT NULL,
-    position VARCHAR(50) DEFAULT 'Mitarbeiter',
-    eintrittsdatum DATE
+  mitarbeiter_id INT AUTO_INCREMENT PRIMARY KEY,
+  vorname VARCHAR(50) NOT NULL,
+  nachname VARCHAR(50) NOT NULL,
+  position VARCHAR(50) DEFAULT 'Mitarbeiter',
+  eintrittsdatum DATE
 );
 
 -- Tabelle für Projekte
 CREATE TABLE projekte (
-    projekt_id INT AUTO_INCREMENT PRIMARY KEY,
-    projekt_name VARCHAR(100) NOT NULL UNIQUE,
-    budget DECIMAL(12, 2) CHECK (budget > 0)
+  projekt_id INT AUTO_INCREMENT PRIMARY KEY,
+  projekt_name VARCHAR(100) NOT NULL UNIQUE,
+  budget DECIMAL(12, 2) CHECK (budget > 0)
 );
 
 -- Verknüpfungstabelle: Welcher Mitarbeiter arbeitet an welchem Projekt? (n:m Beziehung)
 CREATE TABLE projekt_zuweisung (
-    zuweisung_id INT AUTO_INCREMENT PRIMARY KEY,
-    mitarbeiter_id INT NOT NULL,
-    projekt_id INT NOT NULL,
-    rolle VARCHAR(50),
-
-    -- Fremdschlüssel-Constraint zur 'mitarbeiter'-Tabelle
-    CONSTRAINT fk_zuweisung_mitarbeiter
-        FOREIGN KEY (mitarbeiter_id) REFERENCES mitarbeiter(mitarbeiter_id)
-        ON DELETE CASCADE, -- Wenn ein Mitarbeiter gelöscht wird, wird auch seine Zuweisung gelöscht
-
-    -- Fremdschlüssel-Constraint zur 'projekte'-Tabelle
-    CONSTRAINT fk_zuweisung_projekt
-        FOREIGN KEY (projekt_id) REFERENCES projekte(projekt_id)
-        ON DELETE RESTRICT -- Verhindert das Löschen eines Projekts, solange Mitarbeiter zugewiesen sind
+  zuweisung_id INT AUTO_INCREMENT PRIMARY KEY,
+  mitarbeiter_id INT NOT NULL,
+  projekt_id INT NOT NULL,
+  rolle VARCHAR(50),
+  -- Fremdschlüssel-Constraint zur 'mitarbeiter'-Tabelle
+  CONSTRAINT fk_zuweisung_mitarbeiter FOREIGN KEY (mitarbeiter_id) REFERENCES mitarbeiter (mitarbeiter_id) ON DELETE CASCADE, -- Wenn ein Mitarbeiter gelöscht wird, wird auch seine Zuweisung gelöscht
+  -- Fremdschlüssel-Constraint zur 'projekte'-Tabelle
+  CONSTRAINT fk_zuweisung_projekt FOREIGN KEY (projekt_id) REFERENCES projekte (projekt_id) ON DELETE RESTRICT -- Verhindert das Löschen eines Projekts, solange Mitarbeiter zugewiesen sind
 );
 
 -- ========= 3. DML: DATEN EINFÜGEN =========
-INSERT INTO mitarbeiter (vorname, nachname, position, eintrittsdatum) VALUES
-('Anna', 'Schmid', 'Projektleiterin', '2020-08-15'),
-('Ben', 'Meier', 'Entwickler', '2021-03-01'),
-('Carla', 'Keller', 'Designerin', '2022-11-20'),
-('David', 'Weber', 'Entwickler', '2022-01-10');
+INSERT INTO
+  mitarbeiter (vorname, nachname, position, eintrittsdatum)
+VALUES
+  ('Anna', 'Schmid', 'Projektleiterin', '2020-08-15'),
+  ('Ben', 'Meier', 'Entwickler', '2021-03-01'),
+  ('Carla', 'Keller', 'Designerin', '2022-11-20'),
+  ('David', 'Weber', 'Entwickler', '2022-01-10');
 
-INSERT INTO projekte (projekt_name, budget) VALUES
-('Redesign Webseite', 50000.00),
-('Mobile App', 120000.00),
-('Internes Tool', 30000.00);
+INSERT INTO
+  projekte (projekt_name, budget)
+VALUES
+  ('Redesign Webseite', 50000.00),
+  ('Mobile App', 120000.00),
+  ('Internes Tool', 30000.00);
 
-INSERT INTO projekt_zuweisung (mitarbeiter_id, projekt_id, rolle) VALUES
-(1, 1, 'Leitung'),       -- Anna leitet Redesign Webseite
-(2, 1, 'Backend'),       -- Ben arbeitet an Redesign Webseite
-(3, 1, 'UI/UX'),         -- Carla arbeitet an Redesign Webseite
-(1, 2, 'Leitung'),       -- Anna leitet auch Mobile App
-(2, 2, 'Backend'),       -- Ben arbeitet an Mobile App
-(4, 2, 'Frontend');      -- David arbeitet an Mobile App
+INSERT INTO
+  projekt_zuweisung (mitarbeiter_id, projekt_id, rolle)
+VALUES
+  (1, 1, 'Leitung'), -- Anna leitet Redesign Webseite
+  (2, 1, 'Backend'), -- Ben arbeitet an Redesign Webseite
+  (3, 1, 'UI/UX'), -- Carla arbeitet an Redesign Webseite
+  (1, 2, 'Leitung'), -- Anna leitet auch Mobile App
+  (2, 2, 'Backend'), -- Ben arbeitet an Mobile App
+  (4, 2, 'Frontend');
 
+-- David arbeitet an Mobile App
 -- ========= 4. DDL: TABELLE NACHTRÄGLICH ÄNDERN =========
 -- Fügt eine neue Spalte 'status' zur Projekte-Tabelle hinzu
 ALTER TABLE projekte
-ADD COLUMN status ENUM('geplant', 'in arbeit', 'abgeschlossen') DEFAULT 'geplant';
+ADD COLUMN status ENUM ('geplant', 'in arbeit', 'abgeschlossen') DEFAULT 'geplant';
 
 -- ========= 5. DML: MASSENIMPORT (LOAD DATA) =========
 -- Annahme: Wir haben eine CSV-Datei 'neue_mitarbeiter.csv' mit den Spalten: vorname,nachname,position
 -- WICHTIG: Der Pfad muss für dein System korrekt sein und MySQL muss die Berechtigung haben, die Datei zu lesen.
-SET GLOBAL local_infile = 1; -- Muss evtl. aktiviert werden
-LOAD DATA LOCAL INFILE '/path/to/your/neue_mitarbeiter.csv'
-INTO TABLE mitarbeiter
-FIELDS TERMINATED BY ","
-ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
-IGNORE 1 ROWS
-(vorname, nachname, position)
+SET
+  GLOBAL local_infile = 1;
 
+-- Muss evtl. aktiviert werden
+LOAD DATA LOCAL INFILE '/path/to/your/neue_mitarbeiter.csv' INTO TABLE mitarbeiter FIELDS TERMINATED BY "," ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 ROWS (vorname, nachname, position)
 -- ========= 6. DQL: KOMPLEXE ABFRAGE =========
 -- Frage: Zeige alle Projekte, die mehr als einen Mitarbeiter haben.
 -- Liste den Projektnamen, das Budget und die Anzahl der zugewiesenen Mitarbeiter auf.
 -- Sortiere nach der Anzahl der Mitarbeiter absteigend.
 SELECT
-    p.projekt_name,
-    p.budget,
-    COUNT(pz.mitarbeiter_id) AS anzahl_mitarbeiter
-FROM projekte p
-JOIN projekt_zuweisung pz ON p.projekt_id = pz.projekt_id
-GROUP BY p.projekt_id -- Gruppiere nach der Projekt-ID, um pro Projekt zu zählen
-HAVING anzahl_mitarbeiter > 1 -- Filtere die Gruppen, um nur die mit >1 Mitarbeiter zu zeigen
-ORDER BY anzahl_mitarbeiter DESC;
+  p.projekt_name,
+  p.budget,
+  COUNT(pz.mitarbeiter_id) AS anzahl_mitarbeiter
+FROM
+  projekte p
+  JOIN projekt_zuweisung pz ON p.projekt_id = pz.projekt_id
+GROUP BY
+  p.projekt_id -- Gruppiere nach der Projekt-ID, um pro Projekt zu zählen
+HAVING
+  anzahl_mitarbeiter > 1 -- Filtere die Gruppen, um nur die mit >1 Mitarbeiter zu zeigen
+ORDER BY
+  anzahl_mitarbeiter DESC;
 ```

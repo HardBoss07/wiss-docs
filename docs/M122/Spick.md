@@ -91,9 +91,9 @@ Diese Parameter verändern, wie der Befehl mit dem Benutzer kommuniziert.
 ```bash
 read -p "Wahl: " WAHL
 case $WAHL in
-    1) ./backup.sh ;;
-    q|Q) exit 0 ;;
-    *) echo "Ungültig" ;;
+  1) ./backup.sh ;;
+  q | Q) exit 0 ;;
+  *) echo "Ungültig" ;;
 esac
 ```
 
@@ -118,12 +118,9 @@ Editor öffnen mit `crontab -e`. Format: `Min Std Tag Mon Wochentag Befehl`.
 
 ### 4.3 Wichtige Skript-Muster (aus deinen Files)
 
-- **Lock-Datei (5B.sh)**: Verhindert Mehrfachausführung.
-  `if [ -e /tmp/lock ]; then exit 1; else touch /tmp/lock; fi`
-- **Header-Extraktion (6A.sh)**:
-  `grep "^# Beschreibung:" "$FILE" | cut -d ':' -f 2-`
-- **Automatisches Sortieren (7A.sh)**:
-  `datum=$(stat -c %y "$file" | cut -f1 -d ' ')` -> Erstellt Ordner basierend auf Dateidatum.
+- **Lock-Datei (5B.sh)**: Verhindert Mehrfachausführung. `if [ -e /tmp/lock ]; then exit 1; else touch /tmp/lock; fi`
+- **Header-Extraktion (6A.sh)**: `grep "^# Beschreibung:" "$FILE" | cut -d ':' -f 2-`
+- **Automatisches Sortieren (7A.sh)**: `datum=$(stat -c %y "$file" | cut -f1 -d ' ')` -> Erstellt Ordner basierend auf Dateidatum.
 
 ## 5: Das "Alles-in-Einem" Beispiel-Skript
 
@@ -142,8 +139,8 @@ Editor öffnen mit `crontab -e`. Format: `Min Std Tag Mon Wochentag Befehl`.
 
 # 1. Parameterprüfung
 if [ $# -lt 1 ]; then
-    echo "Fehler: Mindestens 1 Ordnername als Parameter angeben!"
-    exit 1
+  echo "Fehler: Mindestens 1 Ordnername als Parameter angeben!"
+  exit 1
 fi
 
 ORDNER=$1
@@ -151,8 +148,8 @@ LOG="check.log"
 
 # 2. Verzeichnisprüfung & Erstellung (mkdir -p)
 if [ ! -d "$ORDNER" ]; then
-    echo "Ordner existiert nicht. Erstelle $ORDNER..."
-    mkdir -p "$ORDNER"
+  echo "Ordner existiert nicht. Erstelle $ORDNER..."
+  mkdir -p "$ORDNER"
 fi
 
 # 3. Schleife über Dateien und Rechnen (For-Loop & Mathe)
@@ -160,15 +157,15 @@ echo "Analysiere Dateien in $ORDNER..."
 ZAEHLER=0
 
 for DATEI in "$ORDNER"/*; do
-    if [ -f "$DATEI" ]; then
-        # Dateigrösse in KB extrahieren (mit awk/cut)
-        GROESSE=$(du -k "$DATEI" | cut -f1)
+  if [ -f "$DATEI" ]; then
+    # Dateigrösse in KB extrahieren (mit awk/cut)
+    GROESSE=$(du -k "$DATEI" | cut -f1)
 
-        if [ $GROESSE -gt 10 ]; then
-            echo "$(date): $DATEI ist gross ($GROESSE KB)" >> $LOG
-        fi
-        ZAEHLER=$((ZAEHLER + 1))
+    if [ $GROESSE -gt 10 ]; then
+      echo "$(date): $DATEI ist gross ($GROESSE KB)" >> $LOG
     fi
+    ZAEHLER=$((ZAEHLER + 1))
+  fi
 done
 
 # 4. Benutzereingabe & Case (Interaktion)
@@ -176,12 +173,12 @@ echo "Es wurden $ZAEHLER Dateien gefunden."
 read -p "Soll das Log angezeigt werden? (j/n): " ANTWORT
 
 case $ANTWORT in
-    j|J|y|Y)
-        cat $LOG | sort -r | less
-        ;;
-    *)
-        echo "Skript beendet."
-        ;;
+  j | J | y | Y)
+    cat $LOG | sort -r | less
+    ;;
+  *)
+    echo "Skript beendet."
+    ;;
 esac
 
 exit 0
@@ -202,7 +199,4 @@ In der Prüfung musst du oft Symbole zuordnen:
 - `-o`: ODER (eines muss wahr sein).
 - `!`: NICHT (kehrt die Bedingung um).
 
-![PAP1](./PAP/pap1.png){width=50%}
-![PAP2](./PAP/pap2.png){width=50%}
-![PAP3](./PAP/pap3.png){width=50%}
-![PAP4](./PAP/pap4.png){width=50%}
+![PAP1](./PAP/pap1.png){width=50%} ![PAP2](./PAP/pap2.png){width=50%} ![PAP3](./PAP/pap3.png){width=50%} ![PAP4](./PAP/pap4.png){width=50%}

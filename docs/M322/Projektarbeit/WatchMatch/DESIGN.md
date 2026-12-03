@@ -150,7 +150,7 @@ spacing:
 
 The design system embodies a high-voltage cinematic dark theme engineered for rapid, tactile entertainment discovery. It is tailored for digital-first entertainment seekers who value immediate gratification, social validation, and effortless filtering over tedious catalog browsing.
 
-The aesthetic is High-Contrast Modern Dark-Mode with tactile cyber-cinema influences. It rejects muddy grays in favor of an inky, pitch-black foundation (`#0a0a0a`), layered with precise obsidian surface tiers and ignited by electric neon accents. The visual identity evokes late-night streaming marathons, dynamic cinema screens, and crisp handheld gaming devices. Key emotional touchpoints are urgency, clarity, and excitement—driven by snappy feedback loops, sharp glowing affordances, and zero cognitive drag during decision moments.
+The aesthetic is High-Contrast Modern Dark-Mode with tactile cyber-cinema influences. It rejects muddy grays in favor of an inky, pitch-black foundation (`#0a0a0a`), layered with precise obsidian surface tiers and ignited by electric neon accents. The visual identity evokes late-night streaming marathons, dynamic cinema screens, and crisp handheld gaming devices. Key emotional touchpoints are urgency, clarity, and excitement-driven by snappy feedback loops, sharp glowing affordances, and zero cognitive drag during decision moments.
 
 ## Colors
 

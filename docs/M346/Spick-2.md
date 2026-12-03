@@ -46,22 +46,22 @@ Dieses Framework bietet 12 Best Practices, um robuste, portable und sauber skali
 
 | Faktor | Name                                          | Kurzerklärung (Fachlich)                                                                                                                              |
 | ------ | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1**  | **Codebase (Codebasis)**                      | Eine im Versionskontrollsystem (z. B. Git) getrackte Codebasis für viele Deployments (Dev, Staging, Prod).                                            |
+| **1**  | **Codebase (Codebasis)**                      | Eine im Versionskontrollsystem (z.B. Git) getrackte Codebasis für viele Deployments (Dev, Staging, Prod).                                             |
 | **2**  | **Dependencies (Abhängigkeiten)**             | Abhängigkeiten müssen explizit deklariert und isoliert werden (kein Verlass auf global installierte Tools).                                           |
 | **3**  | **Config (Konfiguration)**                    | Konfigurationen (DB-Credentials, Umgebungsvariablen) strikt vom Code trennen.                                                                         |
 | **4**  | **Backing Services (Unterstützende Dienste)** | Externe Dienste (Datenbanken, Message Broker) werden als lose gekoppelte, austauschbare Ressourcen behandelt.                                         |
 | **5**  | **Build, Release, Run**                       | Strikte Trennung des Deployment-Prozesses in drei Phasen: Code bauen $\rightarrow$ mit Config kombinieren $\rightarrow$ ausführen.                    |
 | **6**  | **Processes (Prozesse)**                      | Die Anwendung läuft als ein oder mehrere zustandslose (_stateless_) Prozesse. Daten werden nur in Backing Services persistent gespeichert.            |
-| **7**  | **Port Binding (Port-Bindung)**               | Der Service ist eigenständig und exportiert Dienste direkt über die Bindung an einen Port (z. B. lauscht selbst auf HTTP).                            |
+| **7**  | **Port Binding (Port-Bindung)**               | Der Service ist eigenständig und exportiert Dienste direkt über die Bindung an einen Port (z.B. lauscht selbst auf HTTP).                             |
 | **8**  | **Concurrency (Nebenläufigkeit)**             | Skalierung erfolgt über das Hinzufügen weiterer Prozess-Instanzen (horizontale Skalierung), nicht innerhalb eines monolithischen Prozesses.           |
 | **9**  | **Disposability (Einwegbereitschaft)**        | Prozesse müssen schnell starten und sauber stoppen können (Robustheit bei plötzlichen Abstürzen oder Neustarts).                                      |
 | **10** | **Dev/Prod Parity**                           | Entwicklungs-, Staging- und Produktionsumgebungen so identisch wie möglich halten, um "Läuft bei mir"-Probleme zu vermeiden.                          |
 | **11** | **Logs**                                      | Logs werden als kontinuierlicher Stream von Events behandelt. Die Anwendung schreibt einfach nach `stdout`, die Cloud-Infrastruktur leitet es weiter. |
-| **12** | **Admin Processes**                           | Administrative Aufgaben oder Einmal-Skripte (z. B. DB-Migrationen) laufen in exakt derselben Umgebung wie die Applikation selbst.                     |
+| **12** | **Admin Processes**                           | Administrative Aufgaben oder Einmal-Skripte (z.B. DB-Migrationen) laufen in exakt derselben Umgebung wie die Applikation selbst.                      |
 
 ## 4. Skalierung und Verfügbarkeit (Load Balancer)
 
-Ein **Load Balancer** (Lastverteiler) fungiert als digitaler Verkehrspolizist. Er nimmt eingehenden Netzwerkverkehr entgegen und verteilt diesen nach bestimmten Algorithmen (z. B. Round Robin, Least Connections) auf mehrere dahinterliegende Backend-Server (Target Groups).
+Ein **Load Balancer** (Lastverteiler) fungiert als digitaler Verkehrspolizist. Er nimmt eingehenden Netzwerkverkehr entgegen und verteilt diesen nach bestimmten Algorithmen (z.B. Round Robin, Least Connections) auf mehrere dahinterliegende Backend-Server (Target Groups).
 
 - **Zweck:** Vermeidung von Überlastung einzelner Server, Maximierung des Durchsatzes, Minimierung der Latenz und Sicherstellung von **Hochverfügbarkeit** (fällt ein Server aus, leitet der Load Balancer den Traffic automatisch an die gesunden Instanzen weiter).
 
@@ -72,7 +72,7 @@ Der zentrale Unterschied liegt in der Schicht des **OSI-Modells**, auf der die R
 | Merkmal                   | Network Load Balancer (NLB)                                                                           | Application Load Balancer (ALB)                                                                         |
 | ------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | **OSI-Schicht**           | **Schicht 4 (Transport Layer)**                                                                       | **Schicht 7 (Application Layer)**                                                                       |
-| **Kriterien für Routing** | IP-Adressen, Subnetze, TCP/UDP-Ports.                                                                 | HTTP/HTTPS-Header, Cookies, URL-Pfade (z. B. `/api` vs. `/static`).                                     |
+| **Kriterien für Routing** | IP-Adressen, Subnetze, TCP/UDP-Ports.                                                                 | HTTP/HTTPS-Header, Cookies, URL-Pfade (z.B. `/api` vs. `/static`).                                      |
 | **Performance / Latenz**  | Extrem hoch / extrem niedrig (kann Millionen von Requests pro Sekunde auf Netzwerkebene verarbeiten). | Höhere Latenz als NLB, da das Datenpaket bis zur Anwendungsschicht geöffnet und analysiert werden muss. |
 | **Features**              | Unterstützt statische IPs, eignet sich für unvorhersehbare, massive Traffic-Spitzen auf TCP-Ebene.    | SSL/TLS-Terminierung, Session Stickiness (Sticky Cookies), erweitertes Request-Tracing.                 |
 | **Typischer Use-Case**    | High-Performance TCP/UDP-Streaming, Datenbank-Cluster-Routing.                                        | Microservices-Architekturen, Web-Applikationen mit pfadbasierter Weiterleitung.                         |
@@ -89,7 +89,7 @@ Das grösste Problem einer Hybrid-Cloud-Umgebung ist die **Heterogenität**: Lok
 
 - **Abstraktion vom Host-System:** Container verpacken die Anwendung und alle ihre Abhängigkeiten (Libraries, Runtimes). Solange eine Container-Engine (wie Docker oder Podman) auf dem Host läuft, verhält sich der Container lokal exakt genau so wie in der Public Cloud.
 - **Portabilität:** Du kannst ein containerisiertes Image ohne Code-Änderungen aus deinem lokalen Environment direkt in eine Cloud-Umgebung verschieben.
-- **Orchestrierung:** Tools wie Kubernetes oder Docker Swarm ermöglichen es, Container-Cluster über Cloud-Grenzen hinweg konsistent zu verwalten (z. B. Workloads bei Lastspitzen flexibel von On-Premises in die Public Cloud auszulagern - sogenannte _Cloud Bursts_).
+- **Orchestrierung:** Tools wie Kubernetes oder Docker Swarm ermöglichen es, Container-Cluster über Cloud-Grenzen hinweg konsistent zu verwalten (z.B. Workloads bei Lastspitzen flexibel von On-Premises in die Public Cloud auszulagern - sogenannte _Cloud Bursts_).
 
 ## 6. Betrieb von Diensten (Container-Kommandos)
 
@@ -106,7 +106,7 @@ Für das Bereitstellen, Stoppen und Starten von containerisierten Diensten unter
 
 ### Multi-Container-Umgebungen (Docker Compose)
 
-Wenn Dienste aus mehreren Komponenten bestehen (z. B. App-Server + Datenbank), werden sie deklarativ in einer `docker-compose.yml` definiert. Die Steuerung erfolgt gebündelt:
+Wenn Dienste aus mehreren Komponenten bestehen (z.B. App-Server + Datenbank), werden sie deklarativ in einer `docker-compose.yml` definiert. Die Steuerung erfolgt gebündelt:
 
 ```bash
 # Startet das gesamte in der yaml-Datei definierte Setup im Hintergrund,
@@ -129,14 +129,14 @@ docker compose start
 
 Für die Anbindung eines lokalen Standorts (On-Premises) an einen Public-Cloud-Anbieter gibt es zwei etablierte Hauptwege, die sich in Kosten, Performance und Sicherheit unterscheiden.
 
-| Methode                     | Funktionsweise                                                                                                         | Vorteile                                                                                                    | Nachteile                                                                           |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| **Site-to-Site VPN**        | Verschlüsselter IPSec-Tunnel über das öffentliche Internet.                                                            | Kostengünstig, schnell einzurichten, keine dedizierte Hardware von Drittanbietern am Cloud-Edge nötig.      | Bandbreite und Latenz hängen vom öffentlichen Internetverkehr ab; nicht garantiert. |
-| **Dedizierte Standleitung** | Physikalische, direkte Netzwerkverbindung (z. B. AWS Direct Connect, Azure ExpressRoute) unter Umgehung des Internets. | Garantierte Bandbreite, extrem niedrige und stabile Latenzen, maximale Sicherheit durch physische Trennung. | Sehr hohe Kosten, lange Bereitstellungszeiten durch Netzbetreiber.                  |
+| Methode                     | Funktionsweise                                                                                                        | Vorteile                                                                                                    | Nachteile                                                                           |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| **Site-to-Site VPN**        | Verschlüsselter IPSec-Tunnel über das öffentliche Internet.                                                           | Kostengünstig, schnell einzurichten, keine dedizierte Hardware von Drittanbietern am Cloud-Edge nötig.      | Bandbreite und Latenz hängen vom öffentlichen Internetverkehr ab; nicht garantiert. |
+| **Dedizierte Standleitung** | Physikalische, direkte Netzwerkverbindung (z.B. AWS Direct Connect, Azure ExpressRoute) unter Umgehung des Internets. | Garantierte Bandbreite, extrem niedrige und stabile Latenzen, maximale Sicherheit durch physische Trennung. | Sehr hohe Kosten, lange Bereitstellungszeiten durch Netzbetreiber.                  |
 
 ### Vorteile einer selbst betriebenen Lösung auf Container-Infrastruktur
 
-Wenn man sich gegen fertige Cloud-Managed-Services (SaaS/PaaS) entscheidet und stattdessen eine eigene Lösung auf einer Container-Infrastruktur (z. B. Docker, Kubernetes) betreibt, ergeben sich spezifische strategische Vorteile:
+Wenn man sich gegen fertige Cloud-Managed-Services (SaaS/PaaS) entscheidet und stattdessen eine eigene Lösung auf einer Container-Infrastruktur (z.B. Docker, Kubernetes) betreibt, ergeben sich spezifische strategische Vorteile:
 
 - **Vollständige Datenhoheit und Compliance:** Da die gesamte Infrastruktur und die Datenhaltung selbst kontrolliert werden, können strengste regulatorische Vorgaben (wie die DSGVO oder Schweizer Datenschutzrichtlinien) ohne Abhängigkeit von Drittanbietern eingehalten werden.
 - **Maximale technologische Unabhängigkeit:** Es entsteht kein Vendor Lock-in. Ein containerisierter Stack läuft identisch auf lokaler Bare-Metal-Hardware wie bei jedem beliebigen Cloud-Provider, was den Wechsel des Anbieters massiv erleichtert.
@@ -147,10 +147,10 @@ Wenn man sich gegen fertige Cloud-Managed-Services (SaaS/PaaS) entscheidet und s
 
 Die Wahl der Migrationsstrategie bestimmt den Aufwand und den späteren Nutzen in der Cloud. Die beiden gängigsten Ansätze lassen sich wie folgt abgrenzen:
 
-| Strategie                          | Erklärung                                                                                                                                                      | Typische Situation für den Einsatz                                                                                                     | Begründung für die Wahl                                                                                                              |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Lift & Shift** (Rehosting)       | Die Anwendung wird eins zu eins ohne Code-Änderungen aus der lokalen Umgebung in virtuelle Maschinen (VMs) der Cloud verschoben.                               | Ein Rechenzentrumvertrag läuft kurzfristig aus und die gesamte Infrastruktur muss unter extremem Zeitdruck migriert werden.            | Minimale Risiken bei der Migration, kaum Entwicklungsaufwand vor dem Umzug und schnelle Ausführung.                                  |
-| **Lift & Reshape** (Replatforming) | Die Kernarchitektur bleibt gleich, aber die Anwendung wird leicht optimiert, um Cloud-Dienste zu nutzen (z. B. eine lokale DB durch eine Managed DB ersetzen). | Eine monolithische Anwendung soll kosteneffizienter laufen und der Wartungsaufwand für die zugrunde liegende Datenbank soll entfallen. | Geringer Anpassungsaufwand bei gleichzeitigem Gewinn von Cloud-Vorteilen wie automatischer Skalierung, Backups und Patch-Management. |
+| Strategie                          | Erklärung                                                                                                                                                     | Typische Situation für den Einsatz                                                                                                     | Begründung für die Wahl                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Lift & Shift** (Rehosting)       | Die Anwendung wird eins zu eins ohne Code-Änderungen aus der lokalen Umgebung in virtuelle Maschinen (VMs) der Cloud verschoben.                              | Ein Rechenzentrumvertrag läuft kurzfristig aus und die gesamte Infrastruktur muss unter extremem Zeitdruck migriert werden.            | Minimale Risiken bei der Migration, kaum Entwicklungsaufwand vor dem Umzug und schnelle Ausführung.                                  |
+| **Lift & Reshape** (Replatforming) | Die Kernarchitektur bleibt gleich, aber die Anwendung wird leicht optimiert, um Cloud-Dienste zu nutzen (z.B. eine lokale DB durch eine Managed DB ersetzen). | Eine monolithische Anwendung soll kosteneffizienter laufen und der Wartungsaufwand für die zugrunde liegende Datenbank soll entfallen. | Geringer Anpassungsaufwand bei gleichzeitigem Gewinn von Cloud-Vorteilen wie automatischer Skalierung, Backups und Patch-Management. |
 
 ## 9. Fehlersuche und Performance (Troubleshooting)
 

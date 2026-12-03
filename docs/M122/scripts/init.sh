@@ -1,6 +1,9 @@
 #!/bin/bash
 
-parent_path=$(cd "$(dirname "${BASH_SOURCE[0]}")" ; pwd -P)
+parent_path=$(
+    cd "$(dirname "${BASH_SOURCE[0]}")"
+    pwd -P
+)
 cd "parent_path"
 
 echo "Aktiviere alle Skripte in: $parent_path"

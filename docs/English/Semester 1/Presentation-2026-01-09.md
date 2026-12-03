@@ -32,8 +32,7 @@ To show you what I mean by 'simple works better,' look at these two images. On t
 
 # Final Thoughts
 
-In the end, complexity does not automatically mean quality, and simplicity is not a weakness. The best solution is the one that fits the problem, not the one with the most features. Understanding this can lead to better decisions in many areas, not just technical ones.
-Thank you for your attentions, are there any questions?
+In the end, complexity does not automatically mean quality, and simplicity is not a weakness. The best solution is the one that fits the problem, not the one with the most features. Understanding this can lead to better decisions in many areas, not just technical ones. Thank you for your attentions, are there any questions?
 
 ### 1. Technical Questions (About your Resource Monitor)
 

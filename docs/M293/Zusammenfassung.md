@@ -252,7 +252,7 @@ In Zweier- bis Dreierteams wird in 45 Minuten ein Kundenprojekt entwickelt und d
 | -------------------------------- | ------------------------------------------ | ------------------------------------------------- | -------------------- |
 | **Domain-Registrierung**         | `.ch`-Domain via Registrar                 | CHF 12.00 - 15.00                                 | Jährlich             |
 | **Webhosting (Professional)**    | CH-Serverstandort, SSL-Zertifikat, Backups | CHF 10.00 - 25.00 / Monat                         | Jährlich abgerechnet |
-| **SSL-Zertifikat**               | Let’s Encrypt / DV-SSL                     | CHF 0.00                                          | Inklusive            |
+| **SSL-Zertifikat**               | Let's Encrypt / DV-SSL                     | CHF 0.00                                          | Inklusive            |
 | **Business E-Mail Service**      | Mailboxen zur Domain                       | Im Hosting inkl. (oder MS 365: ca. CHF 6.00/User) | Monatlich / Jährlich |
 | **Wartung & Support (optional)** | System-Updates & Backups                   | CHF 50.00 - 150.00 / Monat                        | Auf Wunsch           |
 

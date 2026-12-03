@@ -13,20 +13,17 @@
 groesse=$1
 
 # Hier testen, dass ein Argument eingegeben wurde:
-if [ $# -lt 2 ]
-then
-   # Jede Datei im aktuellen Verzeichnis mit der Endung .jpg wird
-   # verarbeitet:
-   for i in *.jpg
-   do
-       # Das Bild wird verkleinert bzw. vergrössert
-       # Der Name der neuen Datei besteht aus dem Dateinamen der
-       # Originalbilddatei (abzüglich .jpg) und dem String "_klein.jpg"
-       convert -resize $groesse% $i $(basename "$i" .jpg)_klein.jpg
-   done
-
+if [ $# -lt 2 ]; then
+    # Jede Datei im aktuellen Verzeichnis mit der Endung .jpg wird
+    # verarbeitet:
+    for i in *.jpg; do
+        # Das Bild wird verkleinert bzw. vergrössert
+        # Der Name der neuen Datei besteht aus dem Dateinamen der
+        # Originalbilddatei (abzüglich .jpg) und dem String "_klein.jpg"
+        convert -resize $groesse% $i $(basename "$i" .jpg)_klein.jpg
+    done
 
 else
-   # Falls kein Argument angegeben wurde, Benutzer informieren
-   echo "Sorry, Sie haben nicht gesagt, um wie viele Prozente das Bild …"
+    # Falls kein Argument angegeben wurde, Benutzer informieren
+    echo "Sorry, Sie haben nicht gesagt, um wie viele Prozente das Bild ..."
 fi

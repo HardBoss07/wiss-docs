@@ -5,8 +5,7 @@
 1. Background: explaining the relationship with the company
 2. the issue -> how it has affected you
 3. Proposing a solution / resolution for said problem
-4. Threaten legal action
-   (5.) Greetings / Formal Goodbye
+4. Threaten legal action (5.) Greetings / Formal Goodbye
 
 In introduction:
 

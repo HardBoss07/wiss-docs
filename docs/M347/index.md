@@ -70,7 +70,7 @@ RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 # ARG gilt nur während des Builds, ENV steht auch zur Laufzeit im Container bereit.
 ARG PORT_ARG=8080
 ENV PORT=${PORT_ARG} \
-    JAVA_OPTS="-Xms256m -Xmx512m"
+  JAVA_OPTS="-Xms256m -Xmx512m"
 
 # COPY --from=builder: Kopiert NUR das fertige JAR aus der vorherigen 'builder'-Stage.
 # Der Quellcode und die Maven-Build-Tools bleiben komplett in Stage 1 zurück.
@@ -93,7 +93,6 @@ HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
 # ENTRYPOINT: Legt das primäre Start-Kommando fest (wird nicht leicht versehentlich überschrieben).
 # Verwendet JSON-Array-Syntax (Exec Form), um Signale wie SIGTERM direkt an den Java-Prozess zu leiten (Graceful Shutdown).
 ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
-
 ```
 
 ### Wichtige Konzepte in diesem Beispiel
@@ -149,8 +148,7 @@ docker run -d -p 8081:80 -v $(pwd)/aufgabe2/teilaufgabe2:/var/www/html --name ph
 
 ### 3. Eigenes PHP-Image mit Dockerfile
 
-[Link zum Dockerfile](./aufgabe2/teilaufgabe3/Dockerfile)
-[Link zum index.php](./aufgabe2/teilaufgabe3/index.php)
+[Link zum Dockerfile](./aufgabe2/teilaufgabe3/Dockerfile) [Link zum index.php](./aufgabe2/teilaufgabe3/index.php)
 
 **Befehle zum Bauen und Starten:**
 
@@ -164,9 +162,7 @@ docker run -d -p 8082:80 --name php-task3 custom-php-app
 
 ### 4. PHP + MySQL mit Docker Compose
 
-[Link zum Dockerfile](./aufgabe2/teilaufgabe4/Dockerfile)
-[Link zum index.php](./aufgabe2/teilaufgabe4/index.php)
-[Link zum docker-compose.yml](./aufgabe2/teilaufgabe4/docker-compose.yml)
+[Link zum Dockerfile](./aufgabe2/teilaufgabe4/Dockerfile) [Link zum index.php](./aufgabe2/teilaufgabe4/index.php) [Link zum docker-compose.yml](./aufgabe2/teilaufgabe4/docker-compose.yml)
 
 ```bash
 cd ./aufgabe2/teilaufgabe4
@@ -177,9 +173,7 @@ docker compose up -d --build
 
 ### 5. Kleine PHP-Docker-Anwendung bauen
 
-[Link zum Dockerfile](./aufgabe2/teilaufgabe5/Dockerfile)
-[Link zum index.php](./aufgabe2/teilaufgabe5/src/index.php)
-[Link zum docker-compose.yml](./aufgabe2/teilaufgabe5/docker-compose.yml)
+[Link zum Dockerfile](./aufgabe2/teilaufgabe5/Dockerfile) [Link zum index.php](./aufgabe2/teilaufgabe5/src/index.php) [Link zum docker-compose.yml](./aufgabe2/teilaufgabe5/docker-compose.yml)
 
 ```bash
 cd aufgabe2/teilaufgabe5

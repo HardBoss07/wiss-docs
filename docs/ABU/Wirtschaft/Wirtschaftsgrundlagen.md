@@ -1,5 +1,4 @@
-BIP Schweiz 2025 (854Mrd.)
-Kosten:
+BIP Schweiz 2025 (854Mrd.) Kosten:
 
 - Bund: 90Mrd
 - Kantone: 160Mrd
@@ -7,8 +6,7 @@ Kosten:
 - Unternehmer ca 1/3 des Rests
 - Arbeitnehmer ca 2/3 des Rests
 
-BIP Deutschland 2025 (5'010Mrd.)
-Kosten:
+BIP Deutschland 2025 (5'010Mrd.) Kosten:
 
 - Bund: 1'600Mrd
 - Bundesländer: 500Mrd

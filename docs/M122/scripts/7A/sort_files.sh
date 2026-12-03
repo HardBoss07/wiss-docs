@@ -12,18 +12,17 @@
 
 dir=${PWD}
 
-for file in "$dir"/*
-do
-    if [[ -f "$file" ]] ; then
+for file in "$dir"/*; do
+    if [[ -f "$file" ]]; then
         datum=$(stat -c %y "$file" | cut -f1 -d ' ')
-        
+
         mkdir -p "$dir/$datum"
         mv "$file" "$dir/$datum/"
     fi
 done
 
 find "$dir" -type f -size +10k -exec ls -s --block-size=k --time-style="full-iso" {} \; \
-| sort -k 1rn \
-| cut -f1,2 -d ' ' > "$dir/grosse_dateien.txt"
+    | sort -k 1rn \
+    | cut -f1,2 -d ' ' > "$dir/grosse_dateien.txt"
 
 echo "Sortierung abgeschlossen und Bericht 'grosse_dateien.txt' erstellt."

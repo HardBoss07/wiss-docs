@@ -45,7 +45,7 @@
 | ------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | Switch                    | Verbindet Geräte innerhalb eines LAN. Leitet Datenpakete gezielt an den richtigen Port. | **Vorteile:** schnelle Datenübertragung, effizienter als Hub; **Nachteil:** keine Routing-Funktion ins Internet | LAN-Verbindungen in Büro oder Zuhause          |
 | Hub                       | Leitet Datenpakete an alle Ports weiter (ungezielt).                                    | **Vorteil:** einfach; **Nachteil:** ineffizient, Kollisionen möglich                                            | Alte Netzwerke, selten noch genutzt            |
-| Router                    | Verbindet verschiedene Netzwerke (z. B. LAN & Internet). Verteilt IP-Adressen via DHCP. | **Vorteile:** Internetzugang für alle Geräte, Firewall-Funktionen; **Nachteil:** teurer, komplexer              | Verbindung des Heimnetzwerks mit dem Internet  |
+| Router                    | Verbindet verschiedene Netzwerke (z.B. LAN & Internet). Verteilt IP-Adressen via DHCP.  | **Vorteile:** Internetzugang für alle Geräte, Firewall-Funktionen; **Nachteil:** teurer, komplexer              | Verbindung des Heimnetzwerks mit dem Internet  |
 | Access Point (AP)         | Stellt drahtlosen Zugang zum Netzwerk bereit (WLAN).                                    | **Vorteile:** kabelloser Zugriff, flexibel; **Nachteil:** Reichweite begrenzt, Funkstörungen möglich            | WLAN-Zugriff für Laptops, Smartphones, Tablets |
 | Modem                     | Wandelt digitale Signale in analoge Signale (& umgekehrt).                              | **Vorteile:** ermöglicht Internetzugang; **Nachteil:** kein Routing, nur Signalwandlung                         | Verbindung zum Internetprovider                |
 | Firewall (Hardware)       | Überwacht & kontrolliert den Datenverkehr, schützt vor unautorisierten Zugriffen.       | **Vorteile:** Schutz vor Angriffen; **Nachteil:** kann komplex konfiguriert sein                                | Sicherheit im Netzwerk                         |
@@ -177,12 +177,7 @@ Protokoll ist eine bestimme, standartisierte Anreihung von Bits.
 2. Virtuelle Adapter (VMware, VirtualBox, Wi-Fi Direct) werden angezeigt, auch wenn sie "getrennt" sind.
 3. APIPA-Adressen (169.254.x.x) erscheinen, wenn DHCP keine IP liefert.
 4. Für schnelle IP-Checks reicht ipconfig.
-5. Für Fehleranalyse oder DHCP-Infos muss ipconfig /all genutzt werden.
-   | Befehl          | Infos sichtbar                                        | Typische Verwendung                             |
-   | --------------- | ----------------------------------------------------- | ----------------------------------------------- |
-   | `ipconfig /?`   | Nur Hilfe / Syntax / Optionen                         | Lernen, Befehlsreferenz                         |
-   | `ipconfig`      | IP, Subnetz, Gateway, Medienstatus                    | Schnellübersicht, Check ob Adapter verbunden    |
-   | `ipconfig /all` | Alles: MAC, DHCP, Lease, DNS, NetBIOS, Adapterdetails | Troubleshooting, Netzwerkanalyse, Dokumentation |
+5. Für Fehleranalyse oder DHCP-Infos muss ipconfig /all genutzt werden. | Befehl | Infos sichtbar | Typische Verwendung | | --------------- | ----------------------------------------------------- | ----------------------------------------------- | | `ipconfig /?` | Nur Hilfe / Syntax / Optionen | Lernen, Befehlsreferenz | | `ipconfig` | IP, Subnetz, Gateway, Medienstatus | Schnellübersicht, Check ob Adapter verbunden | | `ipconfig /all` | Alles: MAC, DHCP, Lease, DNS, NetBIOS, Adapterdetails | Troubleshooting, Netzwerkanalyse, Dokumentation |
 
 ## 117-3B
 
@@ -331,7 +326,7 @@ Im Netzwerkplan immer:
 - Administration (Sekretariat, Organisation)
 - Technik/Support
 - Schüler/Teilnehmer
-- Gastnetz (WLAN) → kein Zugriff auf interne Ressourcen
+- Gastnetz (WLAN) -> kein Zugriff auf interne Ressourcen
 
 #### Datenkonzept
 
@@ -412,48 +407,40 @@ Legende:
 ## 117-6B - Testplan
 
 1. Sichtprüfung
-
    - Prüfen, ob die Netzwerkkarte aktiviert ist & die Verbindung im System aktiv angezeigt wird.
    - Sicherstellen, dass die VirtualBox-Netzwerkeinstellungen (Adapter) korrekt eingebunden sind.
 
 2. IP-Konfiguration prüfen
-
    - Befehl: `ipconfig /all`
    - Ziel: Kontrolle der IP-Adresse, Subnetzmaske, Gateway & DNS-Server.
    - Erwartung: Eine gültige IP-Adresse ist vorhanden, Gateway & DNS sind korrekt eingetragen.
 
 3. Verbindung im lokalen Netzwerk testen
-
    - Befehl: `ping <Gateway-IP>`
    - Ziel: Prüfen, ob die lokale Netzwerkverbindung funktioniert.
    - Erwartung: Antwort vom Gateway erhalten.
 
 4. Verbindung ins Internet testen
-
    - Befehl: `ping 8.8.8.8`
    - Ziel: Prüfen, ob eine Verbindung ins Internet besteht.
    - Erwartung: Antwort von der externen IP-Adresse erhalten.
 
 5. DNS-Auflösung testen
-
    - Befehl: `ping www.google.com` & `nslookup www.google.com`
    - Ziel: Überprüfen, ob DNS-Namen korrekt aufgelöst werden.
    - Erwartung: Domain wird in eine IP-Adresse aufgelöst.
 
 6. Routing überprüfen
-
    - Befehl: `tracert www.google.com`
    - Ziel: Route zum Ziel anzeigen, um festzustellen, wo die Verbindung unterbrochen wird.
    - Erwartung: Route wird vollständig angezeigt, keine Abbrüche.
 
 7. Aktive Verbindungen prüfen
-
    - Befehl: `netstat -ano`
    - Ziel: Kontrolle laufender Netzwerkverbindungen & Dienste.
    - Erwartung: Erwartete Ports & Verbindungen sind sichtbar.
 
 8. Netzwerkfreigaben & Benutzer prüfen
-
    - Befehle: `net share, net use, net user`
    - Ziel: Überprüfen, ob Freigaben & Benutzerberechtigungen korrekt sind.
    - Erwartung: Notwendige Freigaben & Benutzer vorhanden.

@@ -49,24 +49,20 @@ Für Auswertung ist Zeichensatz & Datenformate wichtig (UTF-8, ASCII, TT-MM-YYY,
 **Ansichten:**
 
 - Textdateien
-
   - Reiner Text: Inhalt kann direkt gelesen oder bearbeitet werden (z.B. in einem Texteditor).
   - Formatierte Ansicht: Bei .pdf oder .docx mit Layout, Schriftarten, Bildern usw.
 
 - Bilddateien (.jpeg, .png, .gif, .svg)
-
   - Visuelle Ansicht: Anzeige als Bild in einem Bildbetrachter.
   - Metadaten-Ansicht: Anzeige von Informationen wie Auflösung, Dateigrösse, Erstellungsdatum.
   - Code-/Strukturansicht: Bei .svg möglich, da sie aus Text (XML) besteht.
 
 - Audiodateien
-
   - Audioansicht: Abspielen & Hören.
   - Wellenformansicht: Darstellung des Tons als Schallwelle (z.B. in Audacity).
   - Metadatenansicht: Titel, Künstler, Album, Länge usw.
 
 - Videodateien
-
   - Videoansicht: Wiedergabe von Bild & Ton.
   - Zeitachsenansicht: Frame-by-Frame-Darstellung (z.B. in Videobearbeitungssoftware).
   - Metadatenansicht: Auflösung, Framerate, Codec, Dauer.
@@ -219,11 +215,7 @@ So bleibt eine sinnvolle Auswertung möglich, ohne dass einzelne Personen identi
   - Startdatum
   - Enddatum
 
-Beziehungen:
-Mitarbeiter 1 ----- mc Ausleihe
-Ausleihe 1 ----- m Medium
-Medientyp m ----- 1 Medium
-Genre m ----- 1 Medium
+Beziehungen: Mitarbeiter 1 ----- mc Ausleihe Ausleihe 1 ----- m Medium Medientyp m ----- 1 Medium Genre m ----- 1 Medium
 
 ## 162-5A SideQuest:
 
@@ -331,8 +323,7 @@ Benotet im Teams
 
 - TelefonID (PK)
 - Nummer
-- PersonID (FK)
-  Beziehung: **1 Person - n Telefonnummern**
+- PersonID (FK) Beziehung: **1 Person - n Telefonnummern**
 
 ### **Aufgabe 2**
 
@@ -360,8 +351,7 @@ Benotet im Teams
 **SPRACHE**
 
 - SprachID (PK)
-- Sprache
-  Beziehungen:
+- Sprache Beziehungen:
 - **1 Entwickler - n Games**
 - **1 Sprache - n Games**
 
@@ -383,8 +373,7 @@ Benotet im Teams
 **RATING**
 
 - RatingCode (PK)
-- RatingText
-  Beziehung: **1 Rating - n Games**
+- RatingText Beziehung: **1 Rating - n Games**
 
 ## Rekursive Assoziationen
 
@@ -478,5 +467,4 @@ Definiton: eine Entität steht in Beziehung mit sich selbst
   - FK_GenreID (PK)
   - GameID (PK)
 
-**Beziehungen / Diagramm:**
-[Diagramm](/docs/M162/diagramme/162-7C-MatteoBosshard.drawio)
+**Beziehungen / Diagramm:** [Diagramm](/docs/M162/diagramme/162-7C-MatteoBosshard.drawio)

@@ -4,59 +4,35 @@
 
 ### 1
 
-a. I see my grandmother on her birthday.
-Present simple. A regular habit / routine.
-b. I'm seeing my grandmother on her birthday.
-Present continuous. A fixed plan in the near future.
+a. I see my grandmother on her birthday. Present simple. A regular habit / routine. b. I'm seeing my grandmother on her birthday. Present continuous. A fixed plan in the near future.
 
 ### 2
 
-a. The soundtrack started when the game began.
-Past simple + past simple. Two events happening one after the other.
-b. The soundtrack had started when the game began.
-Past perfect + past simple. The soundtrack started before the game began.
+a. The soundtrack started when the game began. Past simple + past simple. Two events happening one after the other. b. The soundtrack had started when the game began. Past perfect + past simple. The soundtrack started before the game began.
 
 ### 3
 
-a. Freya was calling me when her sister arrived.
-Past continuous + past simple. A longer action interrupted by a shorter action.
-b. Freya called me when her sister arrived.
-Past simple + past simple. Two completed events, no focus on duration.
+a. Freya was calling me when her sister arrived. Past continuous + past simple. A longer action interrupted by a shorter action. b. Freya called me when her sister arrived. Past simple + past simple. Two completed events, no focus on duration.
 
 ### 4
 
-a. The company has developed a new version of their phone.
-Present perfect. The result is complete and relevant now.
-b. The company has been developing a new version of their phone.
-Present perfect continuous. Focus on the ongoing process, not completion.
+a. The company has developed a new version of their phone. Present perfect. The result is complete and relevant now. b. The company has been developing a new version of their phone. Present perfect continuous. Focus on the ongoing process, not completion.
 
 ### 5
 
-a. We'll be watching the film when you get here.
-Future continuous. An action in progress at a specific future time.
-b. We'll watch the film when you get here.
-Future simple. The action will start after you arrive.
+a. We'll be watching the film when you get here. Future continuous. An action in progress at a specific future time. b. We'll watch the film when you get here. Future simple. The action will start after you arrive.
 
 ### 6
 
-a. The meeting will have ended by the time we log in.
-Future perfect. The meeting will be finished before we log in.
-b. The meeting will be ending by the time we log in.
-Future continuous. The meeting will be in progress and almost finished at that time.
+a. The meeting will have ended by the time we log in. Future perfect. The meeting will be finished before we log in. b. The meeting will be ending by the time we log in. Future continuous. The meeting will be in progress and almost finished at that time.
 
 ### 7
 
-a. Sales fell rapidly when they updated the software.
-Past simple. The fall happened at/around the same time.
-b. Sales had been falling rapidly when they updated the software.
-Past perfect continuous. Sales were already falling for some time before the update.
+a. Sales fell rapidly when they updated the software. Past simple. The fall happened at/around the same time. b. Sales had been falling rapidly when they updated the software. Past perfect continuous. Sales were already falling for some time before the update.
 
 ### 8
 
-a. When I'm 25, I'll work in IT for a few years.
-Future simple. You will start working in IT at 25.
-b. When I'm 25, I'll have been working in IT for a few years.
-Future perfect continuous. By age 25, you will have already worked in IT for years.
+a. When I'm 25, I'll work in IT for a few years. Future simple. You will start working in IT at 25. b. When I'm 25, I'll have been working in IT for a few years. Future perfect continuous. By age 25, you will have already worked in IT for years.
 
 ## 2 Correct the mistakes made by exam candidates. In some cases, more than one answer is possible.
 

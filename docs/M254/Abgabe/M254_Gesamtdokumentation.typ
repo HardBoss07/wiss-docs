@@ -130,7 +130,7 @@ Die folgende Tabelle zeigt die Arbeitsanalyse für den telefonischen Ersatzteil-
     [Welche Sachmittel werden eingesetzt?],
     [Telefonanlage, ERP-System (Lagerprüfung/Aufträge), Computer/Workstation, Verpackungsmaterial, Etikettendrucker.],
 
-    [Wann ist es möglich? \ _(Zeit)_], [Während der Geschäftsöffnungszeiten (z. B. Mo-Fr, 08:00 - 17:00 Uhr).],
+    [Wann ist es möglich? \ _(Zeit)_], [Während der Geschäftsöffnungszeiten (z.B. Mo-Fr, 08:00 - 17:00 Uhr).],
     [Wo wird die Arbeit erledigt? \ _(Ort)_],
     [Kundendienst (Büro/Call-Center), Lager (Kommissionierung), Versandrampe.],
 

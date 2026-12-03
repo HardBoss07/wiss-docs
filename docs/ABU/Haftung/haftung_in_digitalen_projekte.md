@@ -27,8 +27,7 @@ IT-Unternehmen haften für Schäden, die ihre Angestellten (z.B. Softwareentwick
 ## 3. Fachexpertenbefragung
 
 **Experte:** Denis Pecekanovic  
-**Rolle:** Software Engineer .NET, Liechtensteinische Landesbank (LLB)
-**Erfahrung:** Tätig in der Softwareentwicklung seit 2017 (seit 2021 bei LLB)
+**Rolle:** Software Engineer .NET, Liechtensteinische Landesbank (LLB) **Erfahrung:** Tätig in der Softwareentwicklung seit 2017 (seit 2021 bei LLB)
 
 ### Q1: Wie unterscheidet Ihr Betrieb zwischen einem unvermeidbaren Bug und einem haftungsrelevanten Mangel?
 

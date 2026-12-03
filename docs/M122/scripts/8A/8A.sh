@@ -29,9 +29,9 @@ USAGE_PERCENT=$(echo "scale=2; $USED_KB * 100 / $TOTAL_KB" | bc)
 
 echo "Aktuelle Auslastung: $USAGE_PERCENT%"
 
-if (( $(echo "$USAGE_PERCENT > $THRESHOLD" | bc -l) )); then
+if (($(echo "$USAGE_PERCENT > $THRESHOLD" | bc -l))); then
     echo "Warnung: Schwellenwert von $THRESHOLD% überschritten!"
-    
+
     SUBJECT="Warnung: Speicherauslastung kritisch ($USAGE_PERCENT%)"
     MESSAGE="Der Speicherstatus ist kritisch:<br><br>
              <b>Gesamt:</b> $TOTAL_GB GB<br>
@@ -39,11 +39,11 @@ if (( $(echo "$USAGE_PERCENT > $THRESHOLD" | bc -l) )); then
              <b>Frei:</b> $FREE_GB GB"
 
     python3 mail.py --mail "$SENDER_EMAIL" \
-                    --password "$SENDER_PW" \
-                    --receiver "$RECEIVER_EMAIL" \
-                    --subject "$SUBJECT" \
-                    --message "$MESSAGE" \
-                    --smtp "$SMTP_SERVER"
+        --password "$SENDER_PW" \
+        --receiver "$RECEIVER_EMAIL" \
+        --subject "$SUBJECT" \
+        --message "$MESSAGE" \
+        --smtp "$SMTP_SERVER"
 else
     echo "Speicher im grünen Bereich ($USAGE_PERCENT%). Keine Aktion erforderlich."
 fi

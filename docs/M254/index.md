@@ -108,8 +108,7 @@ Um die theoretischen Grundlagen der Betriebsorganisation praxisnah anzuwenden, w
 
 Für die Umsetzung von _TimeTrack Pro_ wurde eine **Stab-Linien-Organisation** gewählt. Diese Form erweitert das klassische Einliniensystem um spezialisierte Beratungseinheiten (Stäbe).
 
-**Begründung:**
-Da das Projekt hohe Anforderungen an die Code-Qualität und Datensicherheit (Datenschutzgesetz) stellt, wurde eine Stabsstelle für Qualitätsmanagement integriert. Dies ermöglicht den Zugriff auf Expertenwissen, ohne die klaren Entscheidungswege der Projektleitung zu verlangsamen.
+**Begründung:** Da das Projekt hohe Anforderungen an die Code-Qualität und Datensicherheit (Datenschutzgesetz) stellt, wurde eine Stabsstelle für Qualitätsmanagement integriert. Dies ermöglicht den Zugriff auf Expertenwissen, ohne die klaren Entscheidungswege der Projektleitung zu verlangsamen.
 
 #### 2.2 Visualisierung der Struktur (Organigramm)
 
@@ -672,7 +671,7 @@ Bevor ein ICT-Projekt zur Prozessoptimierung startet, müssen diese Punkte gekl�
 
 #### Kernprozesse (Wertschöpfung - bringt das Geld ein)
 
-- **Forschung & Entwicklung:** Entwickelt neue medizinische Messgeräte (z. B. via CAD-Grossrechner).
+- **Forschung & Entwicklung:** Entwickelt neue medizinische Messgeräte (z.B. via CAD-Grossrechner).
 - **Produktion (CH & Asien):** Baut die Geräte und passt Standardkomponenten an.
 - **Marketing & Online-Shop:** Betreibt die Website und wickelt Bestellungen ab.
 - **Logistik & Versand:** Organisiert die Lagerung und liefert die Geräte an Spitäler und Ärzte.
@@ -748,7 +747,7 @@ Für die Erweiterung des bestehenden, telefonischen Ersatzteil-Bestellprozesses 
 - **Zielsetzung/Zweck:** Bereitstellung einer zentralen, stets aktuellen Intranet-Plattform für alle 3'500 Ersatzteile und Komponenten, um den Kundendienst von zeitaufwändiger Katalogrecherche zu entlasten und Medienbrüche zu eliminieren.
 - **Prozessbesitzer:** Produktmanagement (Abteilung Verkauf & Marketing).
 - **Kunde des Prozesses:** Intern: Kundendienst-Mitarbeiter (Verkauf); Extern: Spitäler/Ärzte (indirekt durch fehlerfreie, schnelle Bestellungsaufnahme).
-- **Kundenerwartungen:** Vollständige Artikeldetails, korrekte Lieferantenkonditionen, Echtzeit-Verfügbarkeit und fehlerfreie Zuordnung von Komponenten (z. B. Monitore, Motoren).
+- **Kundenerwartungen:** Vollständige Artikeldetails, korrekte Lieferantenkonditionen, Echtzeit-Verfügbarkeit und fehlerfreie Zuordnung von Komponenten (z.B. Monitore, Motoren).
 - **Input:** Aktualisierte Produktdatenblätter, Preisänderungen oder neue Spezifikationen von externen Zulieferern.
 - **Output:** Validierte, live geschaltete Produktdaten im Intranet-Katalog und synchronisierte Datensätze im ERP-System.
 - **Erster Prozessschritt:** Empfang oder automatisierter Abruf der Lieferantendaten (API/CSV).
@@ -803,7 +802,7 @@ Das Diagramm ist so strukturiert, dass auf der **linken Seite die organisatorisc
 - **Kundendienst-Mitarbeiter:** Nimmt Kundenanrufe entgegen. Er nutzt das Intranet als primäre Informationsquelle während des Telefonats und stösst die Bestellung an.
 
 - **Technische Aspekte & Umsysteme (Rechts):**
-- **Externe Lieferanten-Schnittstelle:** Liefert automatisierte Datenfeeds (z. B. Preisänderungen, neue Hardware-Komponenten) via gesicherte API direkt an das System.
+- **Externe Lieferanten-Schnittstelle:** Liefert automatisierte Datenfeeds (z.B. Preisänderungen, neue Hardware-Komponenten) via gesicherte API direkt an das System.
 - **Intranet-Webserver:** Das neu geschaffene Portal. Es verarbeitet die Suchanfragen in Echtzeit und stellt die Benutzeroberfläche für das Verkaufsteam bereit.
 - **ERP-System:** Das Backend-System zur Auftrags- und Materialwirtschaft. Es empfängt die finalen Bestelldaten aus dem Intranet zur Weiterleitung an die Logistik.
 
@@ -833,12 +832,12 @@ Das Hauptziel des erweiterten Prozesses ist die vollständige Eliminierung von M
 #### Welche Schnittstellen (organisatorisch / technisch) sind notwendig?
 
 - **Technische Schnittstellen:**
-- _Lieferant → TOPOMEDICS Import-Hub:_ REST-API oder gesicherter SFTP-Server für den automatisierten Austausch von CSV-/JSON-Daten.
-- _Intranet-Plattform → Kern-ERP-System:_ Eine interne API zur direkten Übermittlung von Bestelldaten und zur Materialbestandsbuchung ohne manuelle Nacherfassung.
+- _Lieferant -> TOPOMEDICS Import-Hub:_ REST-API oder gesicherter SFTP-Server für den automatisierten Austausch von CSV-/JSON-Daten.
+- _Intranet-Plattform -> Kern-ERP-System:_ Eine interne API zur direkten Übermittlung von Bestelldaten und zur Materialbestandsbuchung ohne manuelle Nacherfassung.
 
 - **Organisatorische Schnittstellen:**
-- _Lieferant → Produktmanagement:_ Absprachen über strukturierte Datenformate, Aktualisierungsintervalle und Eskalationsprozesse bei Lieferengpässen.
-- _Produktmanagement → Kundendienst:_ Interne Kommunikationswege (z. B. bei grösseren Sortimentsanpassungen oder Software-Updates der Intranetseite).
+- _Lieferant -> Produktmanagement:_ Absprachen über strukturierte Datenformate, Aktualisierungsintervalle und Eskalationsprozesse bei Lieferengpässen.
+- _Produktmanagement -> Kundendienst:_ Interne Kommunikationswege (z.B. bei grösseren Sortimentsanpassungen oder Software-Updates der Intranetseite).
 
 #### Wie erfolgt der Datenfluss?
 
@@ -865,8 +864,8 @@ Um die Effizienz weiter zu steigern und die oben genannten Schwachstellen zu beh
 
 Anstatt fehlerhafte Daten unbemerkt im System blockieren zu lassen oder den internen Produktmanager mit der manuellen Suche nach dem Fehler zu belasten, wird der Prozess technisch wie folgt optimiert:
 
-1. **Self-Service für Lieferanten:** Lieferanten laden ihre Daten über ein geschütztes Web-Portal hoch oder senden sie an eine API, die direkt beim Empfang eine Syntax-Prüfung durchführt. Ist das Format falsch (z. B. fehlende Pflichtfelder), weist das Portal die Datei _sofort_ direkt beim Lieferanten ab - noch bevor sie das interne System erreicht. Der Lieferant muss die Daten korrigieren.
-2. **Automatisiertes Prio-Ticketing (Fallback-System):** Sollten Daten durchgehen, die inhaltlich unplausibel sind (z. B. eine plötzliche Preiserhöhung um mehr als 20%), blockiert das System den Import nicht komplett. Es passiert Folgendes:
+1. **Self-Service für Lieferanten:** Lieferanten laden ihre Daten über ein geschütztes Web-Portal hoch oder senden sie an eine API, die direkt beim Empfang eine Syntax-Prüfung durchführt. Ist das Format falsch (z.B. fehlende Pflichtfelder), weist das Portal die Datei _sofort_ direkt beim Lieferanten ab - noch bevor sie das interne System erreicht. Der Lieferant muss die Daten korrigieren.
+2. **Automatisiertes Prio-Ticketing (Fallback-System):** Sollten Daten durchgehen, die inhaltlich unplausibel sind (z.B. eine plötzliche Preiserhöhung um mehr als 20%), blockiert das System den Import nicht komplett. Es passiert Folgendes:
 
 - Das System setzt für diesen spezifischen Artikel einen temporären Warnhinweis im Intranet (Sicherheitsmarge auf den alten Preis aufschlagen).
 - Das System generiert vollautomatisch ein Ticket mit der höchsten Priorität im Service-Desk für den zuständigen Produktmanager, inklusive exakter Angabe der fehlerhaften Zeile.
@@ -962,8 +961,7 @@ Diese Checkliste dient als prozessunterstützendes Mittel (Workflow-Sicherung), 
 | 06  | **Digitale Signierung/Visum**  | Berufsbildner           | Frontend Signatur-Modul            | Datensatz erhält Status `APPROVED` und kryptografischer Hash des Visums ist in DB hinterlegt.           | [ ] |
 | 07  | **Archivierung & Backup**      | IT-Betrieb (Automated)  | S3-Object-Storage / Restic         | Das visierte PDF wurde revisionssicher im Cloud-Speicher abgelegt und das tägliche DB-Backup validiert. | [ ] |
 
-**Checkliste geprüft durch:** Matteo Bosshard, **am:** 08.06.2026
-**Visum:** MB, **Ort/Einheit:** Zürich, WISS-Projektgruppe Applikationsentwicklung
+**Checkliste geprüft durch:** Matteo Bosshard, **am:** 08.06.2026 **Visum:** MB, **Ort/Einheit:** Zürich, WISS-Projektgruppe Applikationsentwicklung
 
 ## 254-6B SideQuest: Ereignisgesteuerte Prozesskette (EPK) mit Swimlanes
 
@@ -986,8 +984,7 @@ Für unser System wird hier der integrierte **Bewerbungsprozess für neue Lernen
 
 Durch die klare Trennung in Swimlanes lässt sich die datentechnische Schnittstelle zwischen dem **System**, der **externen HR-Firma** und den **internen Rollen (Berufsbildner)** nahtlos überwachen. Medienbrüche werden verhindert, da das Java-Backend die Daten der externen Firma direkt per REST-Schnittstelle abholt, sobald das Ereignis `(E) Dossier positiv bewertet` eintritt.
 
-**Dokumentation erstellt durch:** Matteo Bosshard, **am:** 08.06.2026
-**Visum:** MB, **Ort/Einheit:** Zürich, WISS-Projektgruppe Applikationsentwicklung
+**Dokumentation erstellt durch:** Matteo Bosshard, **am:** 08.06.2026 **Visum:** MB, **Ort/Einheit:** Zürich, WISS-Projektgruppe Applikationsentwicklung
 
 ## 254-7A SideQuest
 
@@ -1055,8 +1052,7 @@ Die primäre Wertschöpfung für den Kunden entsteht in den Kernprozessen. Für 
 
 ### Auftrag 4: Prozessbeschreibung, Use-Case und Aktivitätendiagramm
 
-**Beschreibung in Worten:**
-Der Kunde navigiert im Webshop-Frontend, legt ein Produkt in den Warenkorb und geht zum Checkout. Das System prüft asynchron die Verfügbarkeit in der Datenbank und kalkuliert die Versandkosten. Der Kunde wählt die Zahlungsart (Karte, Vorkasse, Rechnung). Nach Abschluss generiert das E-Commerce-Backend eine Bestellbestätigung per E-Mail. Parallel wird der Materialbedarf im ERP-System geprüft und die Produktion disponiert.
+**Beschreibung in Worten:** Der Kunde navigiert im Webshop-Frontend, legt ein Produkt in den Warenkorb und geht zum Checkout. Das System prüft asynchron die Verfügbarkeit in der Datenbank und kalkuliert die Versandkosten. Der Kunde wählt die Zahlungsart (Karte, Vorkasse, Rechnung). Nach Abschluss generiert das E-Commerce-Backend eine Bestellbestätigung per E-Mail. Parallel wird der Materialbedarf im ERP-System geprüft und die Produktion disponiert.
 
 #### 4.1 UML Use-Case Diagramm (Anwendungsfälle)
 

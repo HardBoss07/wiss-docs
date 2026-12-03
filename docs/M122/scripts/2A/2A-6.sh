@@ -10,8 +10,7 @@ mkdir -p "$quelle" "$ziel"
 
 cd "$quelle"
 
-for ((i=1; i<=5; i++))
-do
+for ((i = 1; i <= 5; i++)); do
     touch "doku$i"
 done
 
@@ -25,7 +24,7 @@ echo "Verarbeite restliche Dateien..."
 for file in "${quelle}"/doku*; do
     if [ -f "$file" ]; then
         num="${file##*doku}"
-        
+
         mv "$file" "${ziel}/dokument$num"
         echo "Verschoben und umbenannt: doku$num -> dokument$num"
     fi

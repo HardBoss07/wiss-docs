@@ -1,7 +1,7 @@
 # Macht der Botschaft
 
 - Non-verbale Kommunikation:
-  - Kommunikation durch Körperhandlungen (z. B. Kopfschütteln)
+  - Kommunikation durch Körperhandlungen (z.B. Kopfschütteln)
 
 ## 4-Ohren Modell
 
@@ -16,7 +16,7 @@
   - Informationen über die Gefühle, Werte oder Ansichten des Senders
 - Beziehungshinweis (Gelb):
   - Was ich von dir halte / wie wir stehen
-  - Drückt aus, wie der Sender zum Empfänger steht (z. B. durch Tonfall, Mimik)
+  - Drückt aus, wie der Sender zum Empfänger steht (z.B. durch Tonfall, Mimik)
 
 | Subliminale Botschaften | Visuelle oder auditive Signale, die unterhalb der bewussten Wahrnehmungsschwelle liegen, um Verhaltensweisen direkt zu beeinflussen.                                       |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -4,7 +4,6 @@
 
 - Langfristige, globale Entwicklungen, die Gesellschaft, Wirtschaft & Technik stark beeinflussen
 - Beispiele in IT / Netzwerktechnik:
-
   - Digitalisierung & Cloud Computing
   - Internet of Things (IoT)
   - Künstliche Intelligenz & Automatisierung
@@ -12,28 +11,28 @@
   - Cybersecurity & Datenschutz
   - Glasfaser- & Hochgeschwindigkeitsnetze
 
-- Datenkommunikation: Morse → Telefon → Digitales Messaging → Instant Messaging → Glasfaser
+- Datenkommunikation: Morse -> Telefon -> Digitales Messaging -> Instant Messaging -> Glasfaser
 
 ## Netzwerkkomponenten
 
 | Komponente                | Aufgabe                                     | Bemerkung / Erklärung                                                |
 | ------------------------- | ------------------------------------------- | -------------------------------------------------------------------- |
-| Router                    | Verbindet Netzwerke (z. B. LAN ↔ Internet)  | Verteilt IP-Adressen via DHCP, NAT, Gateway zum Internet             |
+| Router                    | Verbindet Netzwerke (z.B. LAN <-> Internet) | Verteilt IP-Adressen via DHCP, NAT, Gateway zum Internet             |
 | Switch                    | Verbindet Geräte im LAN                     | Leitet Daten gezielt anhand der MAC-Adresse, effizienter als Hub     |
 | Hub                       | Sendet Daten an alle Ports                  | Veraltet (Kollisionen)                                               |
 | Firewall                  | Filtert Datenverkehr, schützt vor Angriffen | Hardware oder Software                                               |
 | Access Point              | Stellt WLAN-Zugang bereit                   | Pro Etage oder Mesh-System, LAN-Anbindung stabiler als WLAN-Repeater |
 | Repeater / Range Extender | Verstärkt WLAN-Signal                       | Kann Geschwindigkeit reduzieren                                      |
-| Modem                     | Wandelt digitale ↔ analoge Signale          | Verbindung zum Provider                                              |
+| Modem                     | Wandelt digitale <-> analoge Signale        | Verbindung zum Provider                                              |
 
 ## Internet zu Hause / mehrere Stockwerke
 
 **Grundaufbau:**
 
-1. Internetanbieter → Modem/Router (meist kombiniert)
+1. Internetanbieter -> Modem/Router (meist kombiniert)
 2. Router verteilt IP-Adressen via DHCP
-3. Switch → Verbindung zu mehreren Geräten über LAN-Kabel
-4. WLAN-Access Points oder Mesh-Systeme → für obere Stockwerke
+3. Switch -> Verbindung zu mehreren Geräten über LAN-Kabel
+4. WLAN-Access Points oder Mesh-Systeme -> für obere Stockwerke
 
 **Tipps für mehrstöckige Häuser:**
 
@@ -99,7 +98,7 @@
 - Clients (statisch oder DHCP): `192.168.0.10-80`
 - Subnetzmaske: `255.255.255.0`
 - WLAN-SSID + Passwort (WPA2/3)
-- DNS → Router oder externer DNS (z.B. 8.8.8.8)
+- DNS -> Router oder externer DNS (z.B. 8.8.8.8)
 
 **Netzwerkplan beschriften:**
 

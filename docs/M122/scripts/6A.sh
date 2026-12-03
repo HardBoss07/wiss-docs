@@ -14,20 +14,19 @@
 echo "===== Aufgabe 1 ====="
 
 # Tipp 1: Schleife über alle .sh Dateien im aktuellen Verzeichnis
-for datei in *.sh
-do
+for datei in *.sh; do
     # Prüfen, ob die Datei existiert
     if [ -f "$datei" ]; then
         echo "$datei:"
-        
+
         # Tipp 2: Verwende grep und cut, um die Informationen zu extrahieren
         # Extrahiere die Beschreibung
         grep "^# Beschreibung:" "$datei" | cut -d ':' -f 2- | sed 's/^ //'
-        
+
         # Extrahiere Version und Erstellungsdatum
         V=$(grep "^# Version:" "$datei" | cut -d ':' -f 2- | sed 's/^ //')
         D=$(grep "^# Datum:" "$datei" | cut -d ':' -f 2- | sed 's/^ //')
-        
+
         echo "V. $V Erstellt am: $D"
         echo "--------------------------"
     fi

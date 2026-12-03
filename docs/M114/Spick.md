@@ -12,8 +12,7 @@
 | **UTF-8** | Unicode, variable Länge              | Emojis, internationale Zeichen |
 | **Hex**   | Kompakte Darstellung von Binärwerten | 0xFF = 255                     |
 
-**Wichtig:**
-Codierung verändert **nicht den Informationsgehalt**, nur die **Darstellung**.
+**Wichtig:** Codierung verändert **nicht den Informationsgehalt**, nur die **Darstellung**.
 
 # **2. Binäre Werte & Zahlensysteme**
 
@@ -35,12 +34,11 @@ Codierung verändert **nicht den Informationsgehalt**, nur die **Darstellung**.
 
 ### **Binär -> Dezimal**
 
-- Stellenwerte (1, 2, 4, 8 …) multiplizieren & addieren.
+- Stellenwerte (1, 2, 4, 8 ...) multiplizieren & addieren.
 
 ### **Hex -> Bin**
 
-- Jede Hex-Ziffer = **4 Bits**
-  z.B. A = 1010
+- Jede Hex-Ziffer = **4 Bits** z.B. A = 1010
 
 ### **Bin -> Hex**
 
@@ -102,8 +100,7 @@ Fokus nur: **Huffman** & **RLE**
 
 ## **5.2 Huffman-Kodierung**
 
-**Idee:** Häufige Zeichen -> kurze Codes
-Seltene Zeichen -> lange Codes
+**Idee:** Häufige Zeichen -> kurze Codes Seltene Zeichen -> lange Codes
 
 ### **Ablauf**
 
@@ -179,8 +176,7 @@ Nur der Schlüssel muss geheim bleiben.
 
 ## **8.2 Caesar - einfache Verschiebung**
 
-**C = (P + k) mod 26**
-**P = (C − k) mod 26**
+**C = (P + k) mod 26** **P = (C - k) mod 26**
 
 k = Verschiebung (0-25)
 
@@ -219,9 +215,7 @@ Beispiele: **RSA, ECC**
 
 ## **9.3 Hybride Systeme**
 
-Realität:
-**Asymmetrisch** -> Schlüsselaustausch
-**Symmetrisch** -> Datenverkehr
+Realität: **Asymmetrisch** -> Schlüsselaustausch **Symmetrisch** -> Datenverkehr
 
 Beispiel: **TLS (HTTPS)**
 
@@ -241,9 +235,7 @@ Beispiel: **TLS (HTTPS)**
 
 ## **10.3 Transportverschlüsselung**
 
-**TLS zwischen Mailservern**
--> schützt _Transportweg_
--> Inhalt liegt _unverschlüsselt_ im Postfach (wenn nicht PGP/S/MIME).
+**TLS zwischen Mailservern** -> schützt _Transportweg_ -> Inhalt liegt _unverschlüsselt_ im Postfach (wenn nicht PGP/S/MIME).
 
 # **11. Dateien verschlüsseln (z.B. GPG4Win)**
 

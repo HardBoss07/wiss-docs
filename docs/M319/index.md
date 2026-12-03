@@ -20,15 +20,13 @@ Zeilen immer mit ';' beenden;
 | for      | Macht einen for Loop über definierten Iterator   | for (int i = 0; i <= 5; i++)       |
 | String[] | Einen Array von Strings (Zeichenketten)          | String[] a = {"1", "2"};           |
 
-[Link zur Skriptdatei 1](/projects/workspace/m319/src/main/java/m319/HelloWorld.java)
-[Link zur Skriptdatei 2](/projects/workspace/m319/src/main/java/m319/PrintNames.java)
+[Link zur Skriptdatei 1](/projects/workspace/m319/src/main/java/m319/HelloWorld.java) [Link zur Skriptdatei 2](/projects/workspace/m319/src/main/java/m319/PrintNames.java)
 
 ## 2026-02-25 Notizen:
 
 ### Aufgabe 1:
 
-a)
-Mit diesem System kann man die bereits eingeführe Version der Addition nicht ausführen, da es 2 Werte für 0 gibt (+0 und -0). Deshalb ist es schlecht.
+a) Mit diesem System kann man die bereits eingeführe Version der Addition nicht ausführen, da es 2 Werte für 0 gibt (+0 und -0). Deshalb ist es schlecht.
 
 b)
 
@@ -43,8 +41,7 @@ b)
 | 110   | -2      |
 | 111   | -1      |
 
-c)
-A - B = A + (Zweierkomplement von B)
+c) A - B = A + (Zweierkomplement von B)
 
 **Zum Zweierkomplement erstellen:**
 

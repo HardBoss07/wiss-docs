@@ -153,7 +153,7 @@ div {
 
 ### Float & Clear
 
-- **Zweck:** Text umfließt ein Bild (kein Layout-Werkzeug für ganze Seiten mehr\!).
+- **Zweck:** Text umfliesst ein Bild (kein Layout-Werkzeug für ganze Seiten mehr\!).
 - **Regeln:** Ausrichtung via `float: left;` oder `float: right;`. Floats benötigen explizite Breite.
 - **Clearing:** Hebt Float-Verhalten für nachfolgende Elemente auf: `clear: left | right | both;`.
 

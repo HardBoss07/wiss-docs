@@ -5,13 +5,11 @@
 ### 1. Einleitung: Lehrgespräch - Playstation Hack
 
 - Was ist passiert?
-
   - 2011: Playstation Network Hack
   - 77 Millionen Konten betroffen
   - Gestohlene Daten: Namen, Adressen, E-Mail-Adressen, Passwörter, Kreditkartendaten
 
 - Folgen:
-
   - Temporäre Abschaltung des Netzwerks
   - Finanzielle Schäden
   - Vertrauensverlust bei Kunden
@@ -24,7 +22,6 @@
 - Datensicherheit: Technische & organisatorische Massnahmen, um Daten vor unbefugtem Zugriff, Verlust oder Zerstörung zu schützen
 
 - Normen / Standards:
-
   - **ISO 27000:** Internationaler Standard für Informationssicherheits-Managementsysteme
   - **DSGVO (EU) / CH Datenschutzgesetz:** Rechtlicher Rahmen für Umgang mit personenbezogenen Daten
   - **NIST (USA):** Framework für Cybersecurity Best Practices
@@ -38,12 +35,11 @@
 ### 4. Kategorien von schutzwürdigen Daten
 
 - **Definitionen CH / EU:**
-
-  - **CH:** Datenschutzgesetz (DSG) → "Personendaten", "besondere Personendaten"
-  - **EU:** DSGVO → "personenbezogene Daten" (inkl. sensible Daten wie Ges&heit, Religion, Biometrie)
+  - **CH:** Datenschutzgesetz (DSG) -> "Personendaten", "besondere Personendaten"
+  - **EU:** DSGVO -> "personenbezogene Daten" (inkl. sensible Daten wie Ges&heit, Religion, Biometrie)
 
 - **Equifax-Beispiel:**
-  - Hochsensible Daten: Sozialversicherungsnummer, Kreditkarteninfo → besonders schützenswert
+  - Hochsensible Daten: Sozialversicherungsnummer, Kreditkarteninfo -> besonders schützenswert
   - Normale Personendaten: Name, Adresse
 
 ### 5. Analyse: Datenschutz vs. Datensicherheit
@@ -66,10 +62,10 @@
 ### Wo speichere ich meine Daten?
 
 - Geräte (Laptop "matte", Desktop "matteo", Smartphone)
-- Browser-Password‑Vaults: Google Chrome Password‑Vault (Desktop, Laptop)
-- System-/Cloud‑Speicher: Apple iCloud (Passwörter), Google Server (Sync)
-- Passwort‑Manager: Proton Pass / ProtonPass (lokale/verschlüsselte Vaults, Sync zu Proton‑Servern).
-- Externe Server (wo die Daten landen): Google-Server, Apple iCloud-Server, Proton‑Pass-Server
+- Browser-Password-Vaults: Google Chrome Password-Vault (Desktop, Laptop)
+- System-/Cloud-Speicher: Apple iCloud (Passwörter), Google Server (Sync)
+- Passwort-Manager: Proton Pass / ProtonPass (lokale/verschlüsselte Vaults, Sync zu Proton-Servern).
+- Externe Server (wo die Daten landen): Google-Server, Apple iCloud-Server, Proton-Pass-Server
 
 ### Auswirkungen wenn Daten gestohlen werden
 
@@ -83,7 +79,6 @@
 ### Was für Daten kann man herausfinden & welchen Vorteil bekommt man dadurch
 
 - Öffentliche Quellen / OSINT (was typischerweise gef&en wird):
-
   - Social-Media-Profile (Name, Fotos, Schule/Arbeit, Hobbys, Wohnort-Hinweise durch Geotags).
   - Profilfotos / Fre&eslisten -> Rückschlüsse auf soziales Umfeld.
   - Kommentare, Foren-Beiträge, frühere Accounts (Reddit, Foren).
@@ -127,9 +122,7 @@ Datenschutz bezieht sich auf den Schutz von personenbezogenen Daten vor Missbrau
 
 ### Datensicherheit
 
-Datensicherheit bezieht sich auf die technischen & organisatorischen Massnahmen aller Art von Daten. Man soll den sich vor Verlust, Manipulation, Zerstörung oder unbefugtem Zugriff zu schützen. Der Schutz von bereits erhobenen Daten liegt im Vordergr&.
-Orientierung: Schutzziele CIA (Vertraulichkeit, Integrität, Verfügbarkeit) + Nachvollziehbarkeit
-Standarts: ISO 27001, NIST unter anderem
+Datensicherheit bezieht sich auf die technischen & organisatorischen Massnahmen aller Art von Daten. Man soll den sich vor Verlust, Manipulation, Zerstörung oder unbefugtem Zugriff zu schützen. Der Schutz von bereits erhobenen Daten liegt im Vordergr&. Orientierung: Schutzziele CIA (Vertraulichkeit, Integrität, Verfügbarkeit) + Nachvollziehbarkeit Standarts: ISO 27001, NIST unter anderem
 
 ### Zusammenfassung:
 
@@ -473,8 +466,8 @@ Seit der Einführung der DSGVO (Mai 2018) gelten insbesondere folgende Änderung
 
 - **Beispiel:** m4tt3o.dev (eigene Website)
 - **Prüfung:**
-  - **Impressum:** Fehlend → sollte eingefügt werden
-  - **AGB:** Fehlend → evtl. nur relevant bei Shop/Verkauf
+  - **Impressum:** Fehlend -> sollte eingefügt werden
+  - **AGB:** Fehlend -> evtl. nur relevant bei Shop/Verkauf
   - **Datenschutzerklärung:** Teilweise vorhanden (z.B. YouTube eingebettet, Google Fonts), könnte detaillierter sein
 
 ### 3. Dienste, die Dokumente prüfen / bereitstellen
@@ -493,7 +486,7 @@ Seit der Einführung der DSGVO (Mai 2018) gelten insbesondere folgende Änderung
 **Nachteile:**
 
 - Kostenpflichtig für volle Funktionen
-- Keine 100 % individuelle Absicherung - ggf. juristische Prüfung nötig
+- Keine 100 % individuelle Absicherung - ggf. juristische Prüfung nötig
 - Möglicherweise zu allgemein für spezielle Geschäftsmodelle
 
 ### 4. Ergebnis
@@ -581,8 +574,7 @@ Ein CMS sollte unterstützen:
 **a. Was wird bestätigt & was sind Cookies?**
 
 - Die **Bestätigung** bezieht sich auf die **Einwilligung zur Speicherung von Cookies** auf dem Endgerät des Nutzers.
-- **Cookies** sind kleine Textdateien, die von einer Website auf dem Computer oder Smartphone gespeichert werden.
-  Sie enthalten Informationen, z.B. über Login-Status, Spracheinstellungen oder das Nutzerverhalten.
+- **Cookies** sind kleine Textdateien, die von einer Website auf dem Computer oder Smartphone gespeichert werden. Sie enthalten Informationen, z.B. über Login-Status, Spracheinstellungen oder das Nutzerverhalten.
 
 **b. Vorteile / Nachteile von Cookies**
 
@@ -607,7 +599,6 @@ Ein CMS sollte unterstützen:
 ## Unterschied: Redundanz, Backup & Archivierung
 
 - **Redundanz**
-
   - Mehrfache Speicherung der Daten _in Echtzeit_.
   - Ziel: **hohe Verfügbarkeit & Ausfallsicherheit**.
   - Beispiel: RAID, gespiegelte Server, mehrere Rechenzentren.
@@ -615,7 +606,6 @@ Ein CMS sollte unterstützen:
   - **Schützt NICHT vor Löschen, Sabotage oder falschen Daten.**
 
 - **Backup**
-
   - Kopie der Daten, die zu einem bestimmten Zeitpunkt erstellt wird.
   - Ziel: **Wiederherstellbarkeit** nach Datenverlust, Fehlern oder Cyberangriffen.
   - Kann kurz- oder langfristig gespeichert sein.
@@ -623,7 +613,6 @@ Ein CMS sollte unterstützen:
   - Nicht sofort verfügbar - zuerst muss rückgesichert werden.
 
 - **Archivierung**
-
   - Langfristige, gesetzeskonforme Aufbewahrung von Daten.
   - Daten ändern sich nicht mehr - "statisch & unveränderbar".
   - Beispiel: 10 oder 20 Jahre Aufbewahrungspflicht.
@@ -654,7 +643,6 @@ Ein CMS sollte unterstützen:
 ### 2. Welchen Einfluss haben Redundanz, Backup & Archiv auf die Entscheidung?
 
 - Redundanz
-
   - Erhöht Verfügbarkeit.
   - Kann bedeuten:
     - zwei Server,
@@ -663,7 +651,6 @@ Ein CMS sollte unterstützen:
   - Besonders wichtig für eine öffentlich zugängliche Webplattform.
 
 - Backup
-
   - Muss eingerichtet werden, egal ob Cloud oder OnPrem.
   - Schützt vor:
     - versehentlichem Löschen,
@@ -672,7 +659,6 @@ Ein CMS sollte unterstützen:
   - Wiederherstellungszeit (RTO) & Datenverlust (RPO) müssen bestimmt werden.
 
 - Archivierung
-
   - Surf- & Nutzungsdaten müssen mindestens 20 Jahre aufbewahrt werden.
   - Bedeutet:
     - rechtssichere Ablage,
@@ -709,7 +695,6 @@ Begründung:
 - Bestehende Datenbank bleibt im eigenen Rechenzentrum.
 - Webserver oder Teile der Webplattform laufen in der Cloud & skalieren dynamisch.
 - Redundanz kann verbessert werden:
-
   - z.B. wenn Cloud-System & On-Prem-System sich gegenseitig absichern.
 
 - Backups können sowohl lokal als auch in der Cloud abgelegt werden.
@@ -775,8 +760,7 @@ Auch wenn die Inhalte der Nachrichten verschlüsselt bleiben, sind Metadaten seh
 
 ## 231-6A SideQuest:
 
-Die EduGame AG (Schweiz) plant die Veröffentlichung ihres History-Games über die Valve Corporation / Steam (USA).
-Diese Zusammenarbeit erfordert eine tiefgreifende Analyse der rechtlichen Rahmenbedingungen (CH, EU, US) sowie der notwendigen Datenschutz- & Datensicherheitsmassnahmen.
+Die EduGame AG (Schweiz) plant die Veröffentlichung ihres History-Games über die Valve Corporation / Steam (USA). Diese Zusammenarbeit erfordert eine tiefgreifende Analyse der rechtlichen Rahmenbedingungen (CH, EU, US) sowie der notwendigen Datenschutz- & Datensicherheitsmassnahmen.
 
 ### 1. Rechtliche Analyse & Zusammenfassung
 
@@ -1017,15 +1001,13 @@ Gestützt auf die Informationen aus dem Dokument:
   - Daten könnten missbraucht oder abgefangen werden
   - Metadaten können Dritte interessieren (z.B. Arbeitgeber, Behörden, Konzerne)
 
-Kurz gesagt:
-Viele grosse Dienste bieten nur Transportverschlüsselung, aber kein echtes E2E -> geeignet für Alltagskommunikation, aber NICHT für medizinische oder juristische Unterlagen.
+Kurz gesagt: Viele grosse Dienste bieten nur Transportverschlüsselung, aber kein echtes E2E -> geeignet für Alltagskommunikation, aber NICHT für medizinische oder juristische Unterlagen.
 
 ### 4. Fallanalyse eines realen Datenmissbrauchs (Vastaamo-Datenleck, Finnland)
 
 [Link zum Wikipedia Artikel](https://en.wikipedia.org/wiki/Vastaamo_data_breach)
 
-- Fallbeschreibung:
-  Beim finnischen Psychotherapie-Zentrum _Vastaamo_ wurde zwischen 2018-2020 die zentrale Patientendatenbank gehackt. Die Täter entwendeten hochsensible Therapie- & Personendaten & erpressten anschliessend sowohl das Unternehmen als auch einzelne Patienten.
+- Fallbeschreibung: Beim finnischen Psychotherapie-Zentrum _Vastaamo_ wurde zwischen 2018-2020 die zentrale Patientendatenbank gehackt. Die Täter entwendeten hochsensible Therapie- & Personendaten & erpressten anschliessend sowohl das Unternehmen als auch einzelne Patienten.
 
 #### a. Welche Daten wurden veruntreut?
 

@@ -20,7 +20,7 @@ Die gesammelten Erkenntnisse aus den Interviews lassen sich in drei Hauptgruppen
 ### Primäre Persona: Ottavio (Fokussierter Plattform-Nutzer)
 
 - **Name:** Ottavio
-- **Zitat:** _«Ich will in wenigen Minuten einen guten Film auf Deutsch finden, ohne lange suchen zu müssen.»_
+- **Zitat:** _<<Ich will in wenigen Minuten einen guten Film auf Deutsch finden, ohne lange suchen zu müssen.>>_
 - **Alter:** 22 Jahre
 - **Beruf:** KV-Angestellter im Kundendienst
 - **Lebensumstände:** Wohnt in einer WG in Zürich und nutzt verschiedene Streaming-Abos (Netflix, Prime Video, Apple TV).
@@ -40,7 +40,7 @@ Die gesammelten Erkenntnisse aus den Interviews lassen sich in drei Hauptgruppen
 ### Sekundäre Persona: Dario (Social-Discoverer)
 
 - **Name:** Dario
-- **Zitat:** _«Wenn mich ein TikTok-Clip packt, will ich den Film sofort abspeichern und mit meinen Freunden teilen.»_
+- **Zitat:** _<<Wenn mich ein TikTok-Clip packt, will ich den Film sofort abspeichern und mit meinen Freunden teilen.>>_
 - **Alter:** 19 Jahre
 - **Beruf:** Informatik-Lernender im 3. Lehrjahr
 - **Lebensumstände:** Wohnt bei seinen Eltern und schaut abends gerne Filme zusammen mit seiner Freundin.
@@ -60,7 +60,7 @@ Die gesammelten Erkenntnisse aus den Interviews lassen sich in drei Hauptgruppen
 ### Negativ-Persona: Marc (Anti-Persona: Der Raubkopierer)
 
 - **Name:** Marc
-- **Zitat:** _«Ich schaue nur über inoffizielle Quellen und erwarte, dass der Algorithmus exakt zu meinen Vorlieben passt.»_
+- **Zitat:** _<<Ich schaue nur über inoffizielle Quellen und erwarte, dass der Algorithmus exakt zu meinen Vorlieben passt.>>_
 - **Alter:** 24 Jahre
 - **Beruf:** Informatik-Student
 - **Lebensumstände:** Wohnt alleine im Studentenwohnheim und nutzt primär inoffizielle Streaming-Seiten/Raubkopien.

@@ -43,7 +43,7 @@ Webseiten mit wichtigen Informationen / Tools:
 1. Statisch (Static File Serving)
 
 ```plaintext
-+--------+               HTTP Request (z. B. GET /index.html)              +--------+
++--------+               HTTP Request (z.B. GET /index.html)              +--------+
 |        |---------------------------------------------------------------->|        |
 | Client |                                                                 | Server |
 |        |<----------------------------------------------------------------|        |
@@ -53,12 +53,12 @@ Webseiten mit wichtigen Informationen / Tools:
 1. Client-Side Rendering (CSR)
 
 ```plaintext
-+--------+               1. HTTP Request (z. B. GET /)                     +--------+
++--------+               1. HTTP Request (z.B. GET /)                     +--------+
 |        |---------------------------------------------------------------->|        |
 |        |<----------------------------------------------------------------|        |
 |        |         2. HTTP Response (Leeres HTML + JS-Bundle)              |        |
 | Client |                                                                 | Server |
-|        |               3. API Request (z. B. GET /api/data)              |        |
+|        |               3. API Request (z.B. GET /api/data)              |        |
 |        |---------------------------------------------------------------->|        |
 |        |<----------------------------------------------------------------|        |
 +--------+         4. API Response (JSON-Daten)                            +--------+
@@ -69,7 +69,7 @@ Webseiten mit wichtigen Informationen / Tools:
 3. Server-Side Rendering (SSR)
 
 ```plaintext
-+--------+               1. HTTP Request (z. B. GET /profile)              +--------+
++--------+               1. HTTP Request (z.B. GET /profile)              +--------+
 |        |---------------------------------------------------------------->|        |
 |        |                                                                 | Server |
 | Client |                                                                 |   |    |
@@ -154,7 +154,7 @@ mein-projekt/
 - **Pornografie & Gewalt:** Kinderpornografie (Art. 197 StGB) sowie Darstellungen extremer Gewalt oder Pornografie mit Tieren/Gewalttätigkeiten.
 - **Ehrverletzung & Diskriminierung:** Rassendiskriminierung (Art. 261bis StGB), üble Nachrede, Verleumdung und öffentliche Aufforderung zu Verbrechen oder Gewalttätigkeit.
 - **Deutschland (StGB, NetzDG, JuSchG):**
-- **Verfassungsschutz:** Zusätzlich zu den CH-Verboten streng verboten sind das Verwenden von Kennzeichen verfassungswidriger Organisationen (z. B. Hakenkreuze, § 86a StGB), Volksverhetzung (§ 130 StGB) sowie die Leugnung des Holocausts.
+- **Verfassungsschutz:** Zusätzlich zu den CH-Verboten streng verboten sind das Verwenden von Kennzeichen verfassungswidriger Organisationen (z.B. Hakenkreuze, § 86a StGB), Volksverhetzung (§ 130 StGB) sowie die Leugnung des Holocausts.
 - **Jugendschutz:** Sehr strenge Vorgaben bei indizierten Medien (Jugendgefährdung).
 - **USA (First Amendment):**
 - **Hohe Meinungsfreiheit:** Der 1. Verfassungszusatz schützt selbst _Hate Speech_, rassistische Äusserungen, verfassungswidrige Symbolik und extreme politische Propaganda.
@@ -163,7 +163,7 @@ mein-projekt/
 ### 2. Schweizer Urheberrecht bei Websites (URG)
 
 - **Lichtbildschutz & Werkschutz:** Sämtliche fremde Inhalte - darunter Texte, Videos, Musik und Fotos (seit der URG-Revision auch einfache Handyschnappschüsse ohne Werkcharakter) - sind gesetzlich geschützt.
-- **Bilder & Medien:** Eine blosse Quellenangabe reicht **nicht** aus, um fremde Medien nutzen zu dürfen. Es benötigt eine explizite Lizenz, die Nutzung lizenzfreier Medien (z. B. CC0) oder eigene Aufnahmen.
+- **Bilder & Medien:** Eine blosse Quellenangabe reicht **nicht** aus, um fremde Medien nutzen zu dürfen. Es benötigt eine explizite Lizenz, die Nutzung lizenzfreier Medien (z.B. CC0) oder eigene Aufnahmen.
 - **Zitatrecht (Art. 25 URG):** Das Übernehmen von fremden Textpassagen ist nur als Zitat erlaubt, wenn es zur Erläuterung eigener Aussagen dient und die Quelle klar genannt wird.
 - **Recht am eigenen Bild:** Personen, die auf hochgeladenen Fotos erkennbar sind, müssen der Veröffentlichung auf der Website zustimmen.
 - **Publikation vs. Privatgebrauch:** Während das Herunterladen von Medien im privaten Rahmen in der Schweiz oft straffrei ist, gilt das Bereitstellen auf einer öffentlich zugänglichen Website immer als urheberrechtlich relevante Publikation.
@@ -171,27 +171,27 @@ mein-projekt/
 ### 3. Schweizer Datenschutz auf Websites (nDSG)
 
 - **Grundsatz:** _"Erlaubt ist, was transparent ist."_ Das nDSG verlangt in der Regel kein explizites Vorab-Einverständnis (_Opt-In_) für Standard-Tracking, sofern die Datenbearbeitung verhältnismässig und transparent offengelegt wird.
-- **Datenschutzerklärung:** Pflicht für jede Website, die personenbezogene Daten verarbeitet (z. B. über Server-Logs, Kontaktformulare, Analytics). Sie muss informieren über:
+- **Datenschutzerklärung:** Pflicht für jede Website, die personenbezogene Daten verarbeitet (z.B. über Server-Logs, Kontaktformulare, Analytics). Sie muss informieren über:
 - Kontaktdaten der verantwortlichen Person/Firma.
 - Zweck der Datenerhebung und Speicherdauer.
 - Mögliche Weitergabe an Dritte oder ins Ausland (inkl. Garantien).
 - Betroffenenrechte (Auskunft, Berichtigung, Löschung).
 - **Impressumspflicht:** Nach dem Gesetz gegen den unlauteren Wettbewerb (UWG, Art. 3 Abs. 1 lit. s) müssen kommerzielle Websites Name, Adresse und E-Mail-Adresse angeben.
-- **Sicherheit:** Technische Massnahmen zum Schutz der Daten (z. B. HTTPS-Verschlüsselung bei Formularübertragungen).
+- **Sicherheit:** Technische Massnahmen zum Schutz der Daten (z.B. HTTPS-Verschlüsselung bei Formularübertragungen).
 
 ### 4. EU-Datenschutz-Grundverordnung (EU-DSGVO)
 
 - **Marktortprinzip:** Gilt auch für Schweizer Webseitenbetreiber, sobald sich das Angebot an Personen in der EU richtet oder deren Verhalten getrackt wird.
-- **Verbot mit Erlaubnisvorbehalt:** Jede Datenverarbeitung ist grundsätzlich verboten, es sei denn, es liegt eine Rechtsgrundlage vor (z. B. ausdrückliche Einwilligung oder überwiegendes berechtigtes Interesse).
+- **Verbot mit Erlaubnisvorbehalt:** Jede Datenverarbeitung ist grundsätzlich verboten, es sei denn, es liegt eine Rechtsgrundlage vor (z.B. ausdrückliche Einwilligung oder überwiegendes berechtigtes Interesse).
 - **Cookie-Consent-Banner:** Echte _Opt-In_-Pflicht. Nicht-essenzielle Cookies (Tracking, Marketing) dürfen erst gesetzt werden, nachdem der Nutzer aktiv zugestimmt hat. Ablehnen muss genauso einfach sein wie Zustimmen.
 - **Formulare & Newsletter:** Erfordert Datensparsamkeit, explizite Häkchen zur Zustimmung und bei Newslettern das Double-Opt-In-Verfahren.
-- **Auftragsverarbeitungsverträge (AVV):** Müssen mit allen externen Dienstleistern abgeschlossen werden, die personenbezogene Daten im Auftrag verarbeiten (z. B. Hosting-Anbieter, Newsletter-Tools).
+- **Auftragsverarbeitungsverträge (AVV):** Müssen mit allen externen Dienstleistern abgeschlossen werden, die personenbezogene Daten im Auftrag verarbeiten (z.B. Hosting-Anbieter, Newsletter-Tools).
 
 ### 5. US-Datenschutzrecht für Websites
 
 - **Kein zentrales Bundesgesetz:** Anders als in der EU (DSGVO) oder der Schweiz (nDSG) gibt es in den USA kein einheitliches, allumfassendes Datenschutzgesetz auf Bundesebene.
-- **Sektoraler Ansatz:** Datenschutz ist über Spezialgesetze für bestimmte Branchen geregelt (z. B. Gesundheit/HIPAA, Finanzen/GLBA) oder auf Ebene einzelner Bundesstaaten:
-- **COPPA (Children’s Online Privacy Protection Act):** Strenge bundesweite Auflagen und Nachweis elterlicher Zustimmung, wenn sich Websites an Kinder unter 13 Jahren richten.
+- **Sektoraler Ansatz:** Datenschutz ist über Spezialgesetze für bestimmte Branchen geregelt (z.B. Gesundheit/HIPAA, Finanzen/GLBA) oder auf Ebene einzelner Bundesstaaten:
+- **COPPA (Children's Online Privacy Protection Act):** Strenge bundesweite Auflagen und Nachweis elterlicher Zustimmung, wenn sich Websites an Kinder unter 13 Jahren richten.
 - **CCPA / CPRA (Kalifornien):** Das strengste US-Einzelstaatsgesetz. Verlangt unter anderem transparente Hinweise und einen direkten Link im Website-Footer mit der Aufschrift _"Do Not Sell/Share My Personal Information"_.
 - **Opt-Out-Prinzip (Notice & Choice):** Die US-Gesetzgebung basiert primär darauf, Nutzer transparent zu informieren (_Notice_) und ihnen die Möglichkeit zu geben, der Datenverarbeitung oder dem Datenverkauf nachträglich zu widersprechen (_Opt-Out_).
 
@@ -225,7 +225,7 @@ Da Free-Tiers (Vercel, Netlify) für ein professionelles Kundenprojekt aus Daten
 | ---------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------- | -------------------- |
 | Domain-Registrierung         | `.ch` Domain (`mini.ch`) via SWITCH / Registrar                    | CHF 12.00 - 15.00                                    | Jährlich             |
 | Webhosting (Professional)    | CH-Serverstandort, NVMe-Speicher, SSL-Zertifikat, tägliche Backups | CHF 10.00 - 25.00 / Monat                            | Jährlich abgerechnet |
-| SSL-Zertifikat               | Let’s Encrypt / DV-SSL (im Webhosting enthalten)                   | CHF 0.00                                             | Inklusive            |
+| SSL-Zertifikat               | Let's Encrypt / DV-SSL (im Webhosting enthalten)                   | CHF 0.00                                             | Inklusive            |
 | Business E-Mail Service      | E-Mail-Adressen (z.B. `info@mini.ch`) inkl. Mailboxen              | In Webhosting inkl. (oder MS 365: ca. CHF 6.00/User) | Monatlich / Jährlich |
 | Wartung & Support (optional) | Sicherheits-Updates, System-Backups, kleiner Content-Support       | CHF 50.00 - 150.00 / Monat                           | Auf Wunsch           |
 

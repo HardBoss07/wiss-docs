@@ -79,7 +79,7 @@ Wie spielen die Cloud-Komponenten bei einer klassischen Web-App zusammen?
 1. **Nutzerzugriff & Verteilung:** Anfragen treffen aus dem Internet auf einen _Load Balancer_, der den Traffic gleichmässig verteilt.
 2. **Rechenleistung (Compute):** Dahinter liegt eine _Auto-Scaling Group_ aus VMs, die bei hoher Last automatisch neue Instanzen hochfährt (dynamische Skalierung).
 3. **Datenbank (Storage):** Server greifen auf eine verwaltete DB zu, die über mehrere physische Rechenzentren (_Availability Zones_) gespiegelt ist (Ausfallsicherung bei Stromausfall).
-4. **Statische Daten:** Bilder, Videos oder Backups liegen in einem günstigen, unbegrenzten _Objektspeicher_ (z. B. Amazon S3).
+4. **Statische Daten:** Bilder, Videos oder Backups liegen in einem günstigen, unbegrenzten _Objektspeicher_ (z.B. Amazon S3).
 
 ## 3. CLOUD NATIVE & DIE 12 LEITFÄDEN (THE TWELVE-FACTOR APP)
 
@@ -112,7 +112,7 @@ Wie spielen die Cloud-Komponenten bei einer klassischen Web-App zusammen?
 4. **Backing Services:** Unterstützende Dienste als angebundene Ressourcen behandeln (via Netzwerk-URL). Lokale DB im Container und Managed Cloud-DB sind ohne Code-Änderung austauschbar.
 5. **Build, Release, Run:** Unumkehrbare Trennung des Deployments: _Build_ (Kompilieren/Docker Image), _Release_ (Verbindung von Image + Umgebungsvariablen, unveränderbare ID), _Run_ (Ausführung des Containers).
 6. **Processes:** Anwendung als einen oder mehrere zustandslose (stateless) Prozesse ausführen. Lokaler Speicher ist flüchtig (_ephemeral_). Persistente Daten müssen in externe Zustandsspeicher (DB, S3, Redis).
-7. **Port Binding:** Dienste durch Port-Bindung exportieren. Die App bringt ihren eigenen Webserver mit und bindet sich selbst an einen Port (z. B. 8080). Externe Webserver agieren nur als Reverse Proxy.
+7. **Port Binding:** Dienste durch Port-Bindung exportieren. Die App bringt ihren eigenen Webserver mit und bindet sich selbst an einen Port (z.B. 8080). Externe Webserver agieren nur als Reverse Proxy.
 8. **Concurrency:** Über das Prozess-Modell horizontal skalieren (mehr Container-Instanzen statt Erhöhung von CPU/RAM der einzelnen Maschine).
 9. **Disposability:** Robustheit durch schnelle Starts und sicheres Beenden (_Graceful Shutdown_ via `SIGTERM`) maximieren. Laufende Anfragen werden sauber abgearbeitet, bevor der Prozess stoppt.
 10. **Dev/Prod Parity:** Entwicklungs-, Staging- und Produktionsumgebungen so identisch wie möglich halten (zeitlich, personell und technisch via Docker - lokal exakt dieselbe DB-Version wie live nutzen).
@@ -125,7 +125,7 @@ Das 12-Faktoren-Prinzip erzwingt eine strikte Trennung von Code, Konfiguration u
 
 - **Zweck des Load Balancers (LB):** Agiert als Reverse Proxy, fängt Anfragen ab und verteilt sie gleichmässig auf Backend-Server. Verhindert Überlastung, bietet Ausfall-Erkennung und ermöglicht horizontale Skalierung.
 - **Layer 4 (Transport-Ebene - TCP/UDP):** Routing-Entscheidung erfolgt rein auf Basis von Quell-/Ziel-IP und Port. Extrem schnell, kann Payload/Inhalt aber nicht lesen.
-- **Layer 7 (Applikations-Ebene - HTTP/HTTPS):** Kann den Inhalt einsehen (HTTP-Header, Cookies, URL-Pfade). Ermöglicht intelligentes, pfadbasiertes Routing (z. B. `/api` an Server A, `/static` an Server B).
+- **Layer 7 (Applikations-Ebene - HTTP/HTTPS):** Kann den Inhalt einsehen (HTTP-Header, Cookies, URL-Pfade). Ermöglicht intelligentes, pfadbasiertes Routing (z.B. `/api` an Server A, `/static` an Server B).
 
 ### Lastverteilungs-Algorithmen
 
@@ -146,7 +146,7 @@ Das 12-Faktoren-Prinzip erzwingt eine strikte Trennung von Code, Konfiguration u
 - **Hybrid Cloud:** Kombination aus lokaler Infrastruktur (On-Premise / Private Cloud) und Ressourcen einer Public Cloud.
 - **Rolle von Containern (Docker):** Bieten maximale **Portabilität**. Da ein Container den Code inklusive aller Abhängigkeiten isoliert kapselt, verhält er sich lokal auf dem Entwickler-Laptop exakt gleich wie auf einem Server in der Public Cloud.
 - **Docker Speichertypen & Backup-Verhalten (Prüfungsfokus!):**
-- _Bind Mounts:_ Direkt vom Host-System in den Container gemountete Verzeichnisse (z. B. Konfigurationen). Einfaches Backup über klassische Ordner-Archivierung auf dem Host.
+- _Bind Mounts:_ Direkt vom Host-System in den Container gemountete Verzeichnisse (z.B. Konfigurationen). Einfaches Backup über klassische Ordner-Archivierung auf dem Host.
 - _Volumes:_ Komplett von Docker verwaltet und vom Host isoliert (bevorzugt für persistente Anwendungsdaten wie Datenbanken). Backup/Restore muss zwingend über temporäre Hilfs-Container und `tar`-Archive erfolgen.
 
 ## 6. BETRIEB & WICHTIGE DOCKER-BEFEHLE
@@ -174,11 +174,11 @@ Das 12-Faktoren-Prinzip erzwingt eine strikte Trennung von Code, Konfiguration u
 ## 8. MIGRATION IN DIE CLOUD (DIE 6 R's)
 
 - **1. Rehosting (Lift & Shift):** Die Anwendung/VM wird **1:1** ohne jegliche Code- oder Architekturänderungen in die Cloud kopiert. _Szenario:_ Hoher Zeitdruck oder sehr geringes Budget.
-- **2. Replatforming (Lift & Reshape):** Kernarchitektur bleibt gleich, aber minimale Anpassungen werden vorgenommen, um grundlegende Cloud-Vorteile zu nutzen (z. B. Auslagerung der DB auf einen fertig verwalteten Dienst wie **AWS RDS**).
-- **3. Refactoring / Re-architecting:** Kompletter Umbau der Anwendung zu einer Cloud-Native-Architektur (z. B. Monolith zu Microservices aufbrechen).
-- **4. Repurchasing:** Wechsel der bestehenden Software zu einem fertigen SaaS-Produkt (z. B. eigene Mailserver abschalten und zu Microsoft 365 wechseln).
+- **2. Replatforming (Lift & Reshape):** Kernarchitektur bleibt gleich, aber minimale Anpassungen werden vorgenommen, um grundlegende Cloud-Vorteile zu nutzen (z.B. Auslagerung der DB auf einen fertig verwalteten Dienst wie **AWS RDS**).
+- **3. Refactoring / Re-architecting:** Kompletter Umbau der Anwendung zu einer Cloud-Native-Architektur (z.B. Monolith zu Microservices aufbrechen).
+- **4. Repurchasing:** Wechsel der bestehenden Software zu einem fertigen SaaS-Produkt (z.B. eigene Mailserver abschalten und zu Microsoft 365 wechseln).
 - **5. Retire:** Abschaltung und Eliminierung ungenutzter oder veralteter IT-Ressourcen.
-- **6. Retain:** Beibehalten der aktuellen On-Premise-Umgebung (z. B. aus Compliance- oder Altsystem-Gründen).
+- **6. Retain:** Beibehalten der aktuellen On-Premise-Umgebung (z.B. aus Compliance- oder Altsystem-Gründen).
 
 ## 9. FEHLERSUCHE & PERFORMANCE (TROUBLESHOOTING)
 
@@ -195,7 +195,7 @@ Das 12-Faktoren-Prinzip erzwingt eine strikte Trennung von Code, Konfiguration u
 | ------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | **Datenstruktur**   | Streng strukturiert, relational (Tabellen). Erfordert vordefiniertes Schema (_Schema-on-Write_). | Unstrukturiert, semistrukturiert, strukturiert (Rohdaten: Logs, JSON, Bilder). Schema erst bei Abfrage (_Schema-on-Read_). |
 | **Zweck**           | Historische Datenanalyse, klar definierte Business-Reports, Management-Dashboards.               | Big Data Analysen, Data Science, Machine Learning, exploratives Suchen.                                                    |
-| **Speichertyp**     | Hochperformanter, strukturierter und tendenziell teurerer Speicher.                              | Extrem kostengünstiger Objektspeicher (z. B. **Amazon S3**).                                                               |
+| **Speichertyp**     | Hochperformanter, strukturierter und tendenziell teurerer Speicher.                              | Extrem kostengünstiger Objektspeicher (z.B. **Amazon S3**).                                                                |
 | **Einsatzbeispiel** | Finanz-Quartalsbericht auswerten, Verkaufszahlen der letzten 5 Jahre vergleichen.                | Speichern von rohen IoT-Sensordaten, Klickströmen oder App-Logs für spätere KI-Modelle.                                    |
 
 ## 11. SCHWEIZER HYPERSCALER REGIONEN (EXAM-FACTS)
@@ -203,7 +203,7 @@ Das 12-Faktoren-Prinzip erzwingt eine strikte Trennung von Code, Konfiguration u
 - **Microsoft Azure:** Regionen `Switzerland North` (Zürich) und `Switzerland West` (Genf).
 - **Google Cloud Platform (GCP):** Region `europe-west6` (Zürich).
 - **Amazon Web Services (AWS):** Region `Europe Zurich` bzw. `eu-central-2`.
-- _Kosten-Fact:_ Die Preise in den Schweizer Cloud-Regionen sind aufgrund höherer Betriebs-, Immobilien- und Stromkosten in der Regel etwas teurer als z. B. in Deutschland (Frankfurt). Rabatte gibt es bei 1- oder 3-jährigen Ressourcen-Reservierungen.
+- _Kosten-Fact:_ Die Preise in den Schweizer Cloud-Regionen sind aufgrund höherer Betriebs-, Immobilien- und Stromkosten in der Regel etwas teurer als z.B. in Deutschland (Frankfurt). Rabatte gibt es bei 1- oder 3-jährigen Ressourcen-Reservierungen.
 
 ## 12. TESTEN & QUALITÄTSSICHERUNG (NEU - AUS UNTERRICHTSNOTIZEN)
 

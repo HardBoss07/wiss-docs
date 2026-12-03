@@ -1,44 +1,69 @@
-use edugames;
+USE edugames;
 
-select p.project_id, p.name as project_name, e.firstname, e.name as lastname
-from project p
-inner join employee e
-on p.project_head = e.employee_id;
+SELECT
+    p.project_id,
+    p.name AS project_name,
+    e.firstname,
+    e.name AS lastname
+FROM
+    project p
+    INNER JOIN employee e ON p.project_head = e.employee_id;
 
-select e.employee_id, e.firstname, e.name as lastname, d.name as department
-from employee e
-inner join department d
-on e.department = d.department_id;
+SELECT
+    e.employee_id,
+    e.firstname,
+    e.name AS lastname,
+    d.name AS department
+FROM
+    employee e
+    INNER JOIN department d ON e.department = d.department_id;
 
-select a.assignment_id, a.name as assignment_name, p.name as project_name, e.firstname, e.name as lastname
-from assignment a
-inner join project p
-on a.project_id = p.project_id
-inner join employee e
-on e.employee_id in (select employee_id from employee_assignment ea where ea.assignment_id = a.assignment_id);
+SELECT
+    a.assignment_id,
+    a.name AS assignment_name,
+    p.name AS project_name,
+    e.firstname,
+    e.name AS lastname
+FROM
+    assignment a
+    INNER JOIN project p ON a.project_id = p.project_id
+    INNER JOIN employee e ON e.employee_id IN (
+        SELECT
+            employee_id
+        FROM
+            employee_assignment ea
+        WHERE
+            ea.assignment_id = a.assignment_id
+    );
 
-delete a
-from assignment a
-inner join project p
-on a.project_id = p.project_id
-where p.project_head = 1;
+DELETE a
+FROM
+    assignment a
+    INNER JOIN project p ON a.project_id = p.project_id
+WHERE
+    p.project_head = 1;
 
-update employee e
-inner join department d
-on e.department = d.department_id
-SET e.employment = 100
-where d.name = 'Development';
+UPDATE employee e
+INNER JOIN department d ON e.department = d.department_id
+SET
+    e.employment = 100
+WHERE
+    d.name = 'Development';
 
-select e.firstname, e.name as lastname, s.amount as salary_amount
-from employee e
-inner join employee_salary es
-on e.employee_id = es.employee_id
-inner join salary s
-on es.salary_id = s.salary_id;
+SELECT
+    e.firstname,
+    e.name AS lastname,
+    s.amount AS salary_amount
+FROM
+    employee e
+    INNER JOIN employee_salary es ON e.employee_id = es.employee_id
+    INNER JOIN salary s ON es.salary_id = s.salary_id;
 
-select c.username, g.gameName, gc.salesprice
-from customeraccount c
-inner join game_customeraccount gc
-on c.customer_id = gc.customer_id
-inner join game g
-on gc.game_id = g.game_id;
+SELECT
+    c.username,
+    g.gameName,
+    gc.salesprice
+FROM
+    customeraccount c
+    INNER JOIN game_customeraccount gc ON c.customer_id = gc.customer_id
+    INNER JOIN game g ON gc.game_id = g.game_id;

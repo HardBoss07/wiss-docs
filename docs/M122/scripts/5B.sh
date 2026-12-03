@@ -34,7 +34,7 @@ echo "Ich arbeite nun für Sie."
 # Benutzer informieren, dass er mit <Enter> beenden kann
 echo "Bitte drücken Sie <Enter>, um fortzufahren..."
 # Programmablauf mit dem Befehl read unterbrechen
-read -r 
+read -r
 
 # Nach Eingabe von <Enter>, Datei /tmp/onego löschen
 rm "$LOCKFILE"
@@ -51,11 +51,11 @@ CONF_FILE="muster.conf"
 if [ -f "$CONF_FILE" ]; then
     # Meldung anzeigen und mit Exit-Status 2 beenden
     echo "Die Datei $CONF_FILE existiert bereits!"
-    # Hinweis: Da dies ein Kombi-Skript ist, nutzen wir hier kein 'exit', 
+    # Hinweis: Da dies ein Kombi-Skript ist, nutzen wir hier kein 'exit',
     # damit Aufgabe 3 noch ausgeführt wird.
 else
     # Wenn nicht vorhanden, mit cat und Here-Document (<<EOF) erstellen
-    cat <<EOF > "$CONF_FILE"
+    cat << EOF > "$CONF_FILE"
 [homes]
 comment = Home Directories
 valid users = %S

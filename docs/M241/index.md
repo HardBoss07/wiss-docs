@@ -49,7 +49,7 @@ Hindernd:
 #### Vorgehensplan
 
 1.  **Interne Analyse:** Auswertung von alten Support-Anfragen und Beschwerden von Lehrern und Schülern.
-2.  **Konkurrenzanalyse:** Recherche von 3 Mitbewerbern (z. B. Pupil, SchoolFox). Wie lösen diese das Login-Problem?
+2.  **Konkurrenzanalyse:** Recherche von 3 Mitbewerbern (z.B. Pupil, SchoolFox). Wie lösen diese das Login-Problem?
 3.  **Best Practices:** Suche nach UX-Design-Richtlinien für Software, die von verschiedenen Generationen (Schüler bis Grosseltern) genutzt wird.
 
 #### Liste möglicher Datenquellen
@@ -74,7 +74,7 @@ Wir führen eine **strukturierte Online-Umfrage** durch, ergänzt durch **Fokusg
 #### Ziele der Forschung
 
 - Ermittlung der meistgenutzten Funktionen (Was muss auf das Dashboard?).
-- Messung der Akzeptanz für neue Login-Methoden (z. B. "Angemeldet bleiben"-Option).
+- Messung der Akzeptanz für neue Login-Methoden (z.B. "Angemeldet bleiben"-Option).
 - Abfrage der Erwartungshaltung der Eltern an das neue Portal.
 
 #### Vorgehensplan

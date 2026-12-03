@@ -2,16 +2,11 @@
 
 ## 3 Normalformen
 
-**1. Normalform (1NF)**
--> keine mehrfachen Werte oder Wiederholungsgruppen.
-Jede Zelle hat **nur einen Wert**.
+**1. Normalform (1NF)** -> keine mehrfachen Werte oder Wiederholungsgruppen. Jede Zelle hat **nur einen Wert**.
 
-**2. Normalform (2NF)**
--> erfüllt 1NF **&** alle Nicht-Schlüsselattribute hängen **voll** vom Primärschlüssel ab.
-Keine Abhängigkeit von nur einem Teil eines zusammengesetzten Schlüssels.
+**2. Normalform (2NF)** -> erfüllt 1NF **&** alle Nicht-Schlüsselattribute hängen **voll** vom Primärschlüssel ab. Keine Abhängigkeit von nur einem Teil eines zusammengesetzten Schlüssels.
 
-**3. Normalform (3NF)**
--> erfüllt 2NF **&** keine **transitiven Abhängigkeiten** (Nicht-Schlüssel hängt nicht von anderem Nicht-Schlüssel ab).
+**3. Normalform (3NF)** -> erfüllt 2NF **&** keine **transitiven Abhängigkeiten** (Nicht-Schlüssel hängt nicht von anderem Nicht-Schlüssel ab).
 
 ## 164-1A SideQuest:
 
@@ -42,8 +37,7 @@ Keine Abhängigkeit von nur einem Teil eines zusammengesetzten Schlüssels.
 
 - keine Kardinalität
 - unklar ob Kunde mehrfach bewerten darf
-- Fix: 1 Kunde = 1 Bewertung pro Software
-  -> Unique (KundeID, SoftwareID)
+- Fix: 1 Kunde = 1 Bewertung pro Software -> Unique (KundeID, SoftwareID)
 
 ## 164-1B SideQuest:
 
@@ -110,8 +104,7 @@ Langfristig (20-50+ Jahre):
 
 ## 164-1D SideQuest:
 
-DBMS = Software zur Speicherung, Verwaltung & Abfrage von Daten in strukturierter Form (z.B. Tabellen).
-Ziel: Daten sicher, effizient & konsistent verwalten.
+DBMS = Software zur Speicherung, Verwaltung & Abfrage von Daten in strukturierter Form (z.B. Tabellen). Ziel: Daten sicher, effizient & konsistent verwalten.
 
 ### Vergleich der Systeme
 
@@ -151,9 +144,11 @@ Zweck:
 Syntax:
 
 ```sql
-SELECT *
-FROM tabelle1
-CROSS JOIN tabelle2;
+SELECT
+  *
+FROM
+  tabelle1
+  CROSS JOIN tabelle2;
 ```
 
 Beispiele:
@@ -161,9 +156,13 @@ Beispiele:
 - Auslesen: Alle Kombinationen von Mitarbeitern und Projekten
 
 ```sql
-SELECT e.firstname, e.name AS lastname, p.name AS project_name
-FROM employee e
-CROSS JOIN project p;
+SELECT
+  e.firstname,
+  e.name AS lastname,
+  p.name AS project_name
+FROM
+  employee e
+  CROSS JOIN project p;
 ```
 
 - DELETE: Cross Join wird normalerweise nicht zum Löschen genutzt.
@@ -178,9 +177,13 @@ Zweck:
 Syntax:
 
 ```sql
-SELECT *
-FROM tabelle1 t1, tabelle2 t2
-WHERE t1.spalte OPERATOR t2.spalte;
+SELECT
+  *
+FROM
+  tabelle1 t1,
+  tabelle2 t2
+WHERE
+  t1.spalte OPERATOR t2.spalte;
 ```
 
 Beispiele:
@@ -188,17 +191,27 @@ Beispiele:
 - Auslesen: Alle Projekte, deren `project_id` kleiner ist als `employee_id` eines Mitarbeiters
 
 ```sql
-SELECT e.firstname, e.name AS lastname, p.name AS project_name
-FROM employee e, project p
-WHERE p.project_id < e.employee_id;
+SELECT
+  e.firstname,
+  e.name AS lastname,
+  p.name AS project_name
+FROM
+  employee e,
+  project p
+WHERE
+  p.project_id < e.employee_id;
 ```
 
 - DELETE:
 
 ```sql
 DELETE a
-FROM assignment a, project p
-WHERE a.project_id = p.project_id AND p.project_head = 2;
+FROM
+  assignment a,
+  project p
+WHERE
+  a.project_id = p.project_id
+  AND p.project_head = 2;
 ```
 
 ### 3. Inner Join
@@ -210,10 +223,12 @@ Zweck:
 Syntax:
 
 ```sql
-SELECT t1.spalte, t2.spalte
-FROM tabelle1 t1
-INNER JOIN tabelle2 t2
-ON t1.gemeinsame_spalte = t2.gemeinsame_spalte;
+SELECT
+  t1.spalte,
+  t2.spalte
+FROM
+  tabelle1 t1
+  INNER JOIN tabelle2 t2 ON t1.gemeinsame_spalte = t2.gemeinsame_spalte;
 ```
 
 Beispiele:
@@ -221,30 +236,35 @@ Beispiele:
 - SELECT: Alle Mitarbeiter mit ihren Abteilungen
 
 ```sql
-SELECT e.firstname, e.name AS lastname, d.name AS department
-FROM employee e
-INNER JOIN department d
-ON e.department = d.department_id;
+SELECT
+  e.firstname,
+  e.name AS lastname,
+  d.name AS department
+FROM
+  employee e
+  INNER JOIN department d ON e.department = d.department_id;
 ```
 
 - DELETE: Lösche Assignments eines Projektleiters
 
 ```sql
 DELETE a
-FROM assignment a
-INNER JOIN project p
-ON a.project_id = p.project_id
-WHERE p.project_head = 1;
+FROM
+  assignment a
+  INNER JOIN project p ON a.project_id = p.project_id
+WHERE
+  p.project_head = 1;
 ```
 
 - UPDATE: Setze employment auf 100% für Development-Mitarbeiter
 
 ```sql
 UPDATE employee e
-INNER JOIN department d
-ON e.department = d.department_id
-SET e.employment = 100
-WHERE d.name = 'Development';
+INNER JOIN department d ON e.department = d.department_id
+SET
+  e.employment = 100
+WHERE
+  d.name = 'Development';
 ```
 
 ### 4. Natural Join
@@ -257,9 +277,11 @@ Zweck:
 Syntax:
 
 ```sql
-SELECT *
-FROM tabelle1
-NATURAL JOIN tabelle2;
+SELECT
+  *
+FROM
+  tabelle1
+  NATURAL JOIN tabelle2;
 ```
 
 Beispiele:
@@ -267,10 +289,14 @@ Beispiele:
 - SELECT: Alle Employee-Salary-Daten
 
 ```sql
-SELECT e.firstname, e.name AS lastname, s.amount
-FROM employee e
-NATURAL JOIN employee_salary es
-NATURAL JOIN salary s;
+SELECT
+  e.firstname,
+  e.name AS lastname,
+  s.amount
+FROM
+  employee e
+  NATURAL JOIN employee_salary es
+  NATURAL JOIN salary s;
 ```
 
 ### 5. Outer Join (Left, Right, Full)
@@ -285,10 +311,13 @@ Zweck:
 Syntax (Left Join Beispiel):
 
 ```sql
-SELECT e.firstname, e.name AS lastname, d.name AS department
-FROM employee e
-LEFT JOIN department d
-ON e.department = d.department_id;
+SELECT
+  e.firstname,
+  e.name AS lastname,
+  d.name AS department
+FROM
+  employee e
+  LEFT JOIN department d ON e.department = d.department_id;
 ```
 
 Beispiele:
@@ -296,10 +325,13 @@ Beispiele:
 - SELECT: Alle Mitarbeiter + Abteilung (inkl. unzugeordnete Mitarbeiter)
 
 ```sql
-SELECT e.firstname, e.name AS lastname, d.name AS department
-FROM employee e
-LEFT JOIN department d
-ON e.department = d.department_id;
+SELECT
+  e.firstname,
+  e.name AS lastname,
+  d.name AS department
+FROM
+  employee e
+  LEFT JOIN department d ON e.department = d.department_id;
 ```
 
 - DELETE: selten, kann aber z.B. alle Mitarbeiter ohne Abteilung markieren.
@@ -314,10 +346,12 @@ Zweck:
 Syntax:
 
 ```sql
-SELECT a.firstname AS emp1, b.firstname AS emp2
-FROM employee a
-INNER JOIN employee b
-ON a.manager_id = b.employee_id;
+SELECT
+  a.firstname AS emp1,
+  b.firstname AS emp2
+FROM
+  employee a
+  INNER JOIN employee b ON a.manager_id = b.employee_id;
 ```
 
 Beispiele:
@@ -325,10 +359,13 @@ Beispiele:
 - SELECT: Mitarbeiter und ihr Vorgesetzter
 
 ```sql
-SELECT e1.firstname AS employee, e2.firstname AS manager
-FROM employee e1
-LEFT JOIN employee e2
-ON e1.department = e2.department AND e1.employee_id <> e2.employee_id;
+SELECT
+  e1.firstname AS employee,
+  e2.firstname AS manager
+FROM
+  employee e1
+  LEFT JOIN employee e2 ON e1.department = e2.department
+  AND e1.employee_id <> e2.employee_id;
 ```
 
 ### 7. Union
@@ -341,9 +378,17 @@ Zweck:
 Syntax:
 
 ```sql
-SELECT spalte1, spalte2 FROM tabelle1
+SELECT
+  spalte1,
+  spalte2
+FROM
+  tabelle1
 UNION
-SELECT spalte1, spalte2 FROM tabelle2;
+SELECT
+  spalte1,
+  spalte2
+FROM
+  tabelle2;
 ```
 
 Beispiele:
@@ -351,9 +396,15 @@ Beispiele:
 - SELECT: Alle Usernames aus `user` und `customeraccount`
 
 ```sql
-SELECT username FROM user
+SELECT
+  username
+FROM
+  user
 UNION
-SELECT username FROM customeraccount;
+SELECT
+  username
+FROM
+  customeraccount;
 ```
 
 - DELETE: Union kann nicht direkt für DELETE genutzt werden.
@@ -361,7 +412,6 @@ SELECT username FROM customeraccount;
 ## 164-7A SideQuest:
 
 - Spiel
-
   - spiel_id (INT, PK, AI, NN)
   - name (VARCHAR(100), UN, NN)
   - beschreibung_de (TEXT, NN)
@@ -374,12 +424,10 @@ SELECT username FROM customeraccount;
   - thema_id (INT, FK1, NN): Verweis auf `Thema(thema_id)`
 
 - Thema
-
   - thema_id (INT, PK, AI, NN)
   - bezeichnung (VARCHAR(50), UN, NN)
 
 - Teilnehmer
-
   - teilnehmer_id (INT, PK, AI, NN)
   - username (VARCHAR(50), UN, NN)
   - vorname (VARCHAR(50), NN)
@@ -389,12 +437,10 @@ SELECT username FROM customeraccount;
   - telefon (VARCHAR(20), NN)
 
 - Team
-
   - team_id (INT, PK, AI, NN)
   - teamname (VARCHAR(50), UN, NN)
 
 - Adresse
-
   - adresse_id (INT, PK, AI, NN)
   - strasse (VARCHAR(100), NN)
   - hausnummer (VARCHAR(10))
@@ -403,21 +449,18 @@ SELECT username FROM customeraccount;
   - land (VARCHAR(50), NN)
 
 - Location
-
   - location_id (INT, PK, AI, NN)
   - name (VARCHAR(100), NN)
   - infrastruktur_vorhanden (ENUM('basic', 'normal', 'full'), NN)
   - adresse_id (INT, FK1, NN): Verweis auf `Adresse(adresse_id)`
 
 - Durchfuehrung
-
   - durchfuehrung_id (INT, PK, AI, NN)
   - datum (DATETIME, NN)
   - spiel_id (INT, FK1, NN)
   - location_id (INT, FK2, NN)
 
 - Ergebnis
-
   - ergebnis_id (INT, PK, AI, NN)
   - punktestand (INT, NN)
   - durchfuehrung_id (INT, FK1, NN)
@@ -437,24 +480,15 @@ SELECT username FROM customeraccount;
 
 In dieser Notation steht die linke Seite für die Kardinalität der erstgenannten Tabelle und die rechte Seite für die zweitgenannte Tabelle.
 
-- `adresse : location` An einer Adresse kann sich eine Location befinden, eine Location hat genau eine Adresse.
-  (1 : MC)
-- `thema : spiel` Ein Thema ist in vielen Spielen vorhanden, ein Spiel hat genau ein Thema.
-  (1 : MC)
-- `spiel : durchfuehrung` Ein Spiel kann oft durchgeführt werden, eine Durchführung betrifft genau ein Spiel.
-  (1 : MC)
-- `location : durchfuehrung` An einem Standort gibt es viele Durchführungen, eine Durchführung findet an genau einem Standort statt.
-  (1 : MC)
-- `durchfuehrung : spiel_ergebnis` Eine Durchführung generiert mehrere Ergebnisse (Duelle), ein Ergebnis gehört zu genau einer Durchführung.
-  (1 : M)
-- `teilnehmer : spiel_ergebnis` Ein Teilnehmer kann viele Ergebnisse erzielen, ein Ergebnis kann optional einem Einzelteilnehmer zugeordnet sein.
-  (1 : MC)
-- `team : spiel_ergebnis` Ein Team kann viele Ergebnisse erzielen, ein Ergebnis kann optional einem Team zugeordnet sein.
-  (1 : MC)
-- `team : team_mitglieder` Ein Team hat mehrere Einträge in der Mitgliederliste, ein Listeneintrag gehört zu genau einem Team.
-  (1 : M)
-- `teilnehmer : team_mitglieder` Ein Teilnehmer kann in mehreren Teams gelistet sein, ein Listeneintrag gehört zu genau einem Teilnehmer.
-  (1 : MC)
+- `adresse : location` An einer Adresse kann sich eine Location befinden, eine Location hat genau eine Adresse. (1 : MC)
+- `thema : spiel` Ein Thema ist in vielen Spielen vorhanden, ein Spiel hat genau ein Thema. (1 : MC)
+- `spiel : durchfuehrung` Ein Spiel kann oft durchgeführt werden, eine Durchführung betrifft genau ein Spiel. (1 : MC)
+- `location : durchfuehrung` An einem Standort gibt es viele Durchführungen, eine Durchführung findet an genau einem Standort statt. (1 : MC)
+- `durchfuehrung : spiel_ergebnis` Eine Durchführung generiert mehrere Ergebnisse (Duelle), ein Ergebnis gehört zu genau einer Durchführung. (1 : M)
+- `teilnehmer : spiel_ergebnis` Ein Teilnehmer kann viele Ergebnisse erzielen, ein Ergebnis kann optional einem Einzelteilnehmer zugeordnet sein. (1 : MC)
+- `team : spiel_ergebnis` Ein Team kann viele Ergebnisse erzielen, ein Ergebnis kann optional einem Team zugeordnet sein. (1 : MC)
+- `team : team_mitglieder` Ein Team hat mehrere Einträge in der Mitgliederliste, ein Listeneintrag gehört zu genau einem Team. (1 : M)
+- `teilnehmer : team_mitglieder` Ein Teilnehmer kann in mehreren Teams gelistet sein, ein Listeneintrag gehört zu genau einem Teilnehmer. (1 : MC)
 
 ### Fehlerprotokoll der Datenbereinigung
 
@@ -540,7 +574,6 @@ In dieser Notation steht die linke Seite für die Kardinalität der erstgenannte
 ### Tabellen
 
 - Fachgruppe
-
   - fachgruppe_id (INT, PK, AI, NN)
   - name (VARCHAR(100), UN, NN)
   - Workshop
@@ -552,7 +585,6 @@ In dieser Notation steht die linke Seite für die Kardinalität der erstgenannte
   - typ (ENUM('Vegan', 'Vegi', 'Fleisch', 'ohne Schwein'), UN, NN)
 
 - Mitarbeiter
-
   - mitarbeiter_id (INT, PK, AI, NN)
   - vorname (VARCHAR(50), NN)
   - nachname (VARCHAR(50), NN)
@@ -561,7 +593,6 @@ In dieser Notation steht die linke Seite für die Kardinalität der erstgenannte
   - essgewohnheit_id (INT, FK2, C): Verweis auf `Essgewohnheit(essgewohnheit_id)`
 
 - Feedback
-
   - feedback_id (INT, PK, AI, NN)
   - frage_1 (TEXT, NN)
   - frage_2 (TEXT, NN)
@@ -570,19 +601,16 @@ In dieser Notation steht die linke Seite für die Kardinalität der erstgenannte
   - workshop_id (INT, FK2, NN): Verweis auf `Workshop(workshop_id)`
 
 - Ausflugsziel
-
   - ziel_id (INT, PK, AI, NN)
   - name (VARCHAR(100), UN, NN)
 
 - Ausflug_Wahl
-
   - mitarbeiter_id (INT, FK1, NN)
   - ziel_id (INT, FK2, NN)
   - prioritaet (ENUM('1', '2'), NN)
   - PRIMARY KEY (mitarbeiter_id, prioritaet)
 
 - Musikrichtung
-
   - musik_id (INT, PK, AI, NN)
   - bezeichnung (VARCHAR(50), UN, NN)
 
@@ -594,21 +622,12 @@ In dieser Notation steht die linke Seite für die Kardinalität der erstgenannte
 
 In dieser Notation steht die linke Seite für die Kardinalität der erstgenannten Tabelle und die rechte Seite für die zweitgenannte Tabelle.
 
-- `fachgruppe : workshop` Eine Fachgruppe besucht genau einen Workshop, ein Workshop gehört zu genau einer Fachgruppe.
-  (1 : 1)
-- `fachgruppe : mitarbeiter` In einer Fachgruppe arbeiten viele Mitarbeiter, ein Mitarbeiter gehört zu genau einer Fachgruppe.
-  (1 : MC)
-- `essgewohnheit : mitarbeiter` Eine Essgewohnheit kann auf viele Mitarbeiter zutreffen, ein Mitarbeiter hat genau eine deklarierte Gewohnheit.
-  (1 : MC)
-- `mitarbeiter : feedback` Ein Mitarbeiter gibt genau ein Feedback ab, ein Feedback gehört zu genau einem Mitarbeiter.
-  (1 : C)
-- `workshop : feedback` Ein Workshop erhält viele Feedbacks, ein Feedback bezieht sich auf genau einen Workshop.
-  (1 : MC)
-- `mitarbeiter : ausflug_wahl` Ein Mitarbeiter trifft zwei Wahlen (Prio 1 & 2), eine Wahl gehört zu genau einem Mitarbeiter.
-  (1 : M)
-- `ausflugsziel : ausflug_wahl` Ein Ziel kann von vielen Mitarbeitern gewählt werden, eine Wahl betrifft genau ein Ziel.
-  (1 : MC)
-- `mitarbeiter : voting` Ein Mitarbeiter darf genau eine Stimme abgeben, eine Stimme gehört zu genau einem Mitarbeiter.
-  (1 : C)
-- `musikrichtung : voting` Eine Musikrichtung kann viele Stimmen erhalten, eine Stimme ist genau einer Richtung zugeordnet.
-  (1 : MC)
+- `fachgruppe : workshop` Eine Fachgruppe besucht genau einen Workshop, ein Workshop gehört zu genau einer Fachgruppe. (1 : 1)
+- `fachgruppe : mitarbeiter` In einer Fachgruppe arbeiten viele Mitarbeiter, ein Mitarbeiter gehört zu genau einer Fachgruppe. (1 : MC)
+- `essgewohnheit : mitarbeiter` Eine Essgewohnheit kann auf viele Mitarbeiter zutreffen, ein Mitarbeiter hat genau eine deklarierte Gewohnheit. (1 : MC)
+- `mitarbeiter : feedback` Ein Mitarbeiter gibt genau ein Feedback ab, ein Feedback gehört zu genau einem Mitarbeiter. (1 : C)
+- `workshop : feedback` Ein Workshop erhält viele Feedbacks, ein Feedback bezieht sich auf genau einen Workshop. (1 : MC)
+- `mitarbeiter : ausflug_wahl` Ein Mitarbeiter trifft zwei Wahlen (Prio 1 & 2), eine Wahl gehört zu genau einem Mitarbeiter. (1 : M)
+- `ausflugsziel : ausflug_wahl` Ein Ziel kann von vielen Mitarbeitern gewählt werden, eine Wahl betrifft genau ein Ziel. (1 : MC)
+- `mitarbeiter : voting` Ein Mitarbeiter darf genau eine Stimme abgeben, eine Stimme gehört zu genau einem Mitarbeiter. (1 : C)
+- `musikrichtung : voting` Eine Musikrichtung kann viele Stimmen erhalten, eine Stimme ist genau einer Richtung zugeordnet. (1 : MC)

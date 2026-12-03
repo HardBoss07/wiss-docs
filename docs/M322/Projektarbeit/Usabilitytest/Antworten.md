@@ -1,9 +1,6 @@
 # Akash
 
-Name: Akash
-Alter 16
-Intervall: oft alle 2 tage
-Hilfsittel: kollegen, built in functions
+Name: Akash Alter 16 Intervall: oft alle 2 tage Hilfsittel: kollegen, built in functions
 
 1. aufgabe: falscher knopf (im profil bearbeiten) da anderer knopf mit label "Streaming-Abos" "deaktiviert scheinte"
 2. aufgabe: keine probleme
@@ -20,9 +17,7 @@ Hilfsittel: kollegen, built in functions
 
 lädt nicht wenn man auf vollständige historie drückt
 
-coole app mit swipe feature
-watchlist cooles feature
-film bewerten ist noch zu schwer und unübersichtloich
+coole app mit swipe feature watchlist cooles feature film bewerten ist noch zu schwer und unübersichtloich
 
 bestes ist filter und einstellungen feature nach sprach und streaming dienste aber auch andere tonspur filter auswählen fehlt
 
@@ -36,6 +31,4 @@ fehlt: filter: nach genre filtern (nach onboarding)
 
 ## Alian
 
-Filter Funktion direkt gefunden -> War übersichtlich
-Review erfassen knopf hat ein bisschen länger gedauert um ihn zu finden aber dann den eigentlichen Review schnell fertig geschrieben und gepostet
-Watchliste ganz einfach gefunden und auch ganz schnell teilen können
+Filter Funktion direkt gefunden -> War übersichtlich Review erfassen knopf hat ein bisschen länger gedauert um ihn zu finden aber dann den eigentlichen Review schnell fertig geschrieben und gepostet Watchliste ganz einfach gefunden und auch ganz schnell teilen können

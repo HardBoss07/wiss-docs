@@ -1,47 +1,26 @@
 # Modul 122 - Abläufe mit einer Skriptsprache automatisieren (Bash-Programmierung)
 
-> Befehl um gesamten Script Ordner zur VM hochladen:
-> scp -r "C:/Schule/wiss-docs/docs/M122/scripts" student@10.159.191.251:/home/student/
+> Befehl um gesamten Script Ordner zur VM hochladen: scp -r "C:/Schule/wiss-docs/docs/M122/scripts" student@10.159.191.251:/home/student/
 
-> Zum Bash Skripte ausführen:
-> chmod +x script_name.sh
+> Zum Bash Skripte ausführen: chmod +x script_name.sh
 
 ## 122-2A SideQuest:
 
 1. Finde heraus, wie dein Arbeitsverzeichnis unmittelbar nach der Anmeldung heisst.
 
-2. Erstelle im aktuellen Arbeitsverzeichnis nachfolgende Unterverzeichnisse:
-   "privat", "skripts" und "diverses".
-   Mit welchem Befehl kontrollierst du, ob die Verzeichnisse tatsächlich erstellt wurden? Aus der Liste muss ersichtlich sein, dass die gesuchten "Objekte" Verzeichnisse sind.
+2. Erstelle im aktuellen Arbeitsverzeichnis nachfolgende Unterverzeichnisse: "privat", "skripts" und "diverses". Mit welchem Befehl kontrollierst du, ob die Verzeichnisse tatsächlich erstellt wurden? Aus der Liste muss ersichtlich sein, dass die gesuchten "Objekte" Verzeichnisse sind.
 
-3. Wechsle in das Verzeichnis "privat" und erstelle eine neue leere Datei "meinedatei" mit dem Befehl touch meinedatei.
-   </br>[2A-3.sh](./scripts/2A-3.sh)
-   </br>A) Welche Berechtigungen hast du als Besitzer dieser Datei?
-   </br>B) Welche Gruppe darf mit dieser Datei arbeiten?
-   </br>C) Was dürfen die Mitglieder dieser Gruppe damit anfangen?
-   </br>D) Welche Berechtigung haben alle anderen Leute?
+3. Wechsle in das Verzeichnis "privat" und erstelle eine neue leere Datei "meinedatei" mit dem Befehl touch meinedatei. </br>[2A-3.sh](./scripts/2A-3.sh) </br>A) Welche Berechtigungen hast du als Besitzer dieser Datei? </br>B) Welche Gruppe darf mit dieser Datei arbeiten? </br>C) Was dürfen die Mitglieder dieser Gruppe damit anfangen? </br>D) Welche Berechtigung haben alle anderen Leute?
 
-4. Führe die Arbeiten unbedingt in der vorgegebenen Reihenfolge aus:
-   </br>[2A-6.sh](./scripts/2A-6.sh)
-   </br>A) Erstelle in deinem Verzeichnis 2 Unterverzeichnisse "quelle" und "ziel".
-   </br>B) Erstelle im "quelle" 5 leere Dateien "doku1", "doku2", "doku3", "doku4" und "doku5".
-   </br>C) Lösche nun die Dateien "doku1" und "doku2".
-   </br>D) Lösche die Datei "doku3". Die von dir ausgewählte Befehlszeile soll diesmal interaktiv, vor der Löschung einer Datei nach einer Bestätigung verlangen. Tipp: Manpages!
-   </br>E) Nenne "doku4" und "doku5" in "dokument4" und "dokument5" um.
-   </br>F) Verschiebe die Dateien "dokument4" und "dokument5" ins Verzeichnis "ziel".
+4. Führe die Arbeiten unbedingt in der vorgegebenen Reihenfolge aus: </br>[2A-6.sh](./scripts/2A-6.sh) </br>A) Erstelle in deinem Verzeichnis 2 Unterverzeichnisse "quelle" und "ziel". </br>B) Erstelle im "quelle" 5 leere Dateien "doku1", "doku2", "doku3", "doku4" und "doku5". </br>C) Lösche nun die Dateien "doku1" und "doku2". </br>D) Lösche die Datei "doku3". Die von dir ausgewählte Befehlszeile soll diesmal interaktiv, vor der Löschung einer Datei nach einer Bestätigung verlangen. Tipp: Manpages! </br>E) Nenne "doku4" und "doku5" in "dokument4" und "dokument5" um. </br>F) Verschiebe die Dateien "dokument4" und "dokument5" ins Verzeichnis "ziel".
 
-5. Dateien suchen und finden
-   </br>[2A-7.sh](./scripts/2A-7.sh)
-   </br>A) Wo befindet sich die Datei mit dem Namen unseres Computers? Je nach Distribution heisst sie HOSTNAME oder hostname
-   Um Fehlermeldungen zu vermeiden (keine Berechtigungen als student1 bestimmte Verzeichnisse durchzusuchen), füge am Schluss Ihrer Befehlszeile an:
+5. Dateien suchen und finden </br>[2A-7.sh](./scripts/2A-7.sh) </br>A) Wo befindet sich die Datei mit dem Namen unseres Computers? Je nach Distribution heisst sie HOSTNAME oder hostname Um Fehlermeldungen zu vermeiden (keine Berechtigungen als student1 bestimmte Verzeichnisse durchzusuchen), füge am Schluss Ihrer Befehlszeile an:
 
 ```bash
-$ Ihre Befehlszeile 2>/dev/null
+$ Ihre Befehlszeile 2> /dev/null
 ```
 
-</br>B) Liste alle Dateien auf, die mit dem Begriff ssh anfangen.
-</br>C) Finde heraus, welche Dateien im /home/student1 heute geändert wurden.
-</br>D) Finde heraus, ob andere Shells als die Bash auf deinem System installiert sind. Nenne mindestens 4 davon. Verwende den Befehl find und danach die manpages, um dich zu vergewissern, dass die aufgelisteten Dateien wirklich Shells sind.
+</br>B) Liste alle Dateien auf, die mit dem Begriff ssh anfangen. </br>C) Finde heraus, welche Dateien im /home/student1 heute geändert wurden. </br>D) Finde heraus, ob andere Shells als die Bash auf deinem System installiert sind. Nenne mindestens 4 davon. Verwende den Befehl find und danach die manpages, um dich zu vergewissern, dass die aufgelisteten Dateien wirklich Shells sind.
 
 ## 122-2B SideQuest:
 
@@ -103,7 +82,7 @@ Benutzername: matte
 
 ```bash
 $ ./4A/quadrat2.sh
- hoch 2 = 0
+hoch 2 = 0
 
 $ ./4A/quadrat2.sh 12
 12 hoch 2 = 144
@@ -141,13 +120,11 @@ Erstellt Testdateien mit zufälliger Grösse und manipuliertem Zeitstempel.
 ```bash
 # Beispiel: 10 Dateien erstellen, max. 50 Tage alt, im Ordner ./test
 $ ./generator.sh -n 10 -o ./test -m 50
-
 ```
 
 ### 2. 7a.sh
 
-Verschiebt Dateien basierend auf ihrem Änderungsdatum in Datums-Verzeichnisse und erstellt einen Report über Dateien > 10kB.
-[7a.sh] (./scripts/7a.sh)
+Verschiebt Dateien basierend auf ihrem Änderungsdatum in Datums-Verzeichnisse und erstellt einen Report über Dateien > 10kB. [7a.sh] (./scripts/7a.sh)
 
 | Befehlsteil     | Erklärung                                                                                 |
 | --------------- | ----------------------------------------------------------------------------------------- |
@@ -163,15 +140,13 @@ Verschiebt Dateien basierend auf ihrem Änderungsdatum in Datums-Verzeichnisse u
 Hilfsskript in Python zum Versenden von HTML-formatierten Warn-E-Mails via SMTP.
 
 ```bash
-# Erfordert Python 3 und SMTP-Zugangsdaten (z. B. Gmail App-Passwort)
+# Erfordert Python 3 und SMTP-Zugangsdaten (z.B. Gmail App-Passwort)
 $ python3 mail.py --mail "sender@mail.com" --receiver "empfang@mail.com" --password "secret"
-
 ```
 
 ### 2. 8a.sh
 
-Überprüft die Speicherauslastung der Festplatte und sendet bei Überschreiten eines Schwellenwerts automatisch eine E-Mail.
-[8a.sh] (./scripts/8a.sh)
+Überprüft die Speicherauslastung der Festplatte und sendet bei Überschreiten eines Schwellenwerts automatisch eine E-Mail. [8a.sh] (./scripts/8a.sh)
 
 **Wichtige Komponenten:**
 

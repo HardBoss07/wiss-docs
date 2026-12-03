@@ -2,10 +2,7 @@
 
 ## 1A
 
-Picture A: Flood
-Picture B: Landslide
-Picture C: Drought
-Picture D: Volcanic Erruption
+Picture A: Flood Picture B: Landslide Picture C: Drought Picture D: Volcanic Erruption
 
 ## 1B
 
@@ -18,9 +15,7 @@ Picture D: Volcanic Erruption
 
 ## 1C
 
-ND = Natural Disaster
-S = Social Issue
-H = Health Issue
+ND = Natural Disaster S = Social Issue H = Health Issue
 
 | Type               | Item  |
 | ------------------ | ----- |
@@ -68,15 +63,13 @@ Please contact me within one week of the date of this letter to conﬁrm that th
 
 Thank you for your prompt attention to this matter.
 
-Yours faithfully,
-Charlene Jones (Ms)
+Yours faithfully, Charlene Jones (Ms)
 
 # Page 10
 
 ## 11A
 
-Hi Miki,
-I can relate to what you're going through. I'm also a bit shy when I'm in new situations, and I used to worry a lot about how I sounded. What helped me most was practicing on my own at home, either by talking out loud to myself or reading things out loud. Over time, it made me more confident, and I found it much easier to start conversations with people.
+Hi Miki, I can relate to what you're going through. I'm also a bit shy when I'm in new situations, and I used to worry a lot about how I sounded. What helped me most was practicing on my own at home, either by talking out loud to myself or reading things out loud. Over time, it made me more confident, and I found it much easier to start conversations with people.
 
 From my experience, even if you make small mistakes, most people won't notice, or they'll forget about it quickly. We usually remember our own mistakes much more than anyone else does. Since your grammar is already good, I think it's just about confidence. Try practicing a bit at home, and when you feel ready, approach people with your head held high. You might be surprised by how positive they are.
 

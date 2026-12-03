@@ -5,7 +5,7 @@
 ## 1. Kernerkenntnisse
 
 1. **Starke Motivations-Microcopy:** Gamification-Elemente (_"+20 XP für Review"_, _"Deine Streaming-DNA"_) schaffen hohe Interaktion, benötigen aber stellenweise eindeutigere Beschriftungen.
-2. **Verwechslungsgefahr bei Symbolen:** Icons ohne Text-Labels (z. B. `X`, `3`, `+` in den Action-Buttons) lassen Raum für Fehlinterpretationen. Icon mit `+` ist im Community Feed doppelt aufeinander
+2. **Verwechslungsgefahr bei Symbolen:** Icons ohne Text-Labels (z.B. `X`, `3`, `+` in den Action-Buttons) lassen Raum für Fehlinterpretationen. Icon mit `+` ist im Community Feed doppelt aufeinander
 3. **Plattform-Terminologie:** Wörter wie _"Match-Deck Starten"_ oder _"Filme, Serien, Anime durchsuchen..."_ sind gut gewählt, bei Fehlermeldungen und Formularfeldern fehlen jedoch erklärende Hilfetexte.
 
 ## 2. Review nach Unterseiten / Screens
@@ -26,12 +26,12 @@
 
 - **Positiv:** _"IT'S A MATCH! Du & Dario M."_ erzeugt positive Emotionen.
 - **Optimierung:** Im Deck stehen unter der Karte vier Symbole (`X`, `3`, `Bewerten`, `+`). Was das Icon `3` bedeutet (evtl. 3 gemeinsame Freunde?), erschliesst sich textlich nicht.
-- **UX Writing Vorschlag:** Micro-Tooltips oder Text-Labels unter allen Aktions-Buttons hinzufügen (z. B. _"Ablehnen"_, _"Watchlist"_, _"Bewerten"_, _"Match-Info"_).
+- **UX Writing Vorschlag:** Micro-Tooltips oder Text-Labels unter allen Aktions-Buttons hinzufügen (z.B. _"Ablehnen"_, _"Watchlist"_, _"Bewerten"_, _"Match-Info"_).
 
 ### Unterseite: `Suche & Entdecken` (PDF S. 5-6)
 
 - **Positiv:** Genre-Filter-Pills (_Sci-Fi, Anime, Thriller_) und Sektions-Header (_"Beliebt bei Freunden"_, _"Deutsche Synchronisation"_) strukturieren die Suche sauber.
-- **Optimierung:** Textkürzungen in Kacheln wirken unsauber (z. B. _"Stranger Thi..."_ oder _"Cyberpunk: E..."_).
+- **Optimierung:** Textkürzungen in Kacheln wirken unsauber (z.B. _"Stranger Thi..."_ oder _"Cyberpunk: E..."_).
 - **UX Writing Vorschlag:** Dynamische Textgrössen oder Zeilenumbrüche nutzen, damit Titel nicht mitten im Wort abgeschnitten werden.
 
 ### Unterseite: `Social Feed & Direct Chats` (PDF S. 7, 9, 10 & 16)
@@ -84,23 +84,23 @@ Beurteilung des Prototyps anhand der WCAG 2.1 Richtlinien (Web Content Accessibi
 
 ### A. Kontraste & Lesbarkeit (WCAG 1.4.3 & 1.4.11)
 
-- **Schwachstelle:** Die App nutzt ein durchgängiges Dark-Theme. Gelbe Badges mit schwarzer Schrift (z. B. Rating `★ 8.9` auf S. 3 & 5) haben guten Kontrast. Allerdings ist grauer Subtext auf dunklem Hintergrund (z. B. _"Gesehen vor 2 Tagen"_ auf S. 18 oder Regie-Angaben auf S. 12) im Kontrastverhältnis kritisch (< 4.5:1).
+- **Schwachstelle:** Die App nutzt ein durchgängiges Dark-Theme. Gelbe Badges mit schwarzer Schrift (z.B. Rating `★ 8.9` auf S. 3 & 5) haben guten Kontrast. Allerdings ist grauer Subtext auf dunklem Hintergrund (z.B. _"Gesehen vor 2 Tagen"_ auf S. 18 oder Regie-Angaben auf S. 12) im Kontrastverhältnis kritisch (< 4.5:1).
 - **Massnahme:** Grautöne für Sekundärtexte um mindestens 20 % aufhellen, um ein Kontrastverhältnis von mindestens **4.5:1** für Normaltext sicherzustellen.
 
 ### B. Klick- & Touch-Flächen (Touch Targets - WCAG 2.5.5 / WCAG 2.5.8)
 
 - **Schwachstelle:** In den Listen-Ansichten (S. 5 & 6) sowie im Profil (S. 18) sind die Audio-Badges (`DE`, `4K`, `HD`) und die Tag-Pills (`#Sci-Fi`, `#Anime`) sehr klein und eng nebeneinander platziert.
-- **Massnahme:** Interaktive Elemente müssen eine Mindest-Touch-Fläche von **44 × 44 dp/pt** einhalten. Der Abstand zwischen klickbaren Tags muss vergrössert werden.
+- **Massnahme:** Interaktive Elemente müssen eine Mindest-Touch-Fläche von **44 \* 44 dp/pt** einhalten. Der Abstand zwischen klickbaren Tags muss vergrössert werden.
 
 ### C. Farbfehlsichtigkeiten & Unabhängigkeit von Farbe (WCAG 1.4.1)
 
-- **Schwachstelle:** Im Feed und bei Verfügbarkeiten werden Status-Informationen teils nur farblich codiert (z. B. grüne vs. rote/graue Punkte oder Badges). Für Personen mit Rot-Grün-Sehschwäche ist dies schwer zu unterscheiden.
-- **Massnahme:** Farbcodes immer mit Text oder eindeutigen Symbolen kombinieren (z. B. Haken-Symbol `✓` bei _Verfügbar_ statt nur einem grünen Punkt).
+- **Schwachstelle:** Im Feed und bei Verfügbarkeiten werden Status-Informationen teils nur farblich codiert (z.B. grüne vs. rote/graue Punkte oder Badges). Für Personen mit Rot-Grün-Sehschwäche ist dies schwer zu unterscheiden.
+- **Massnahme:** Farbcodes immer mit Text oder eindeutigen Symbolen kombinieren (z.B. Haken-Symbol `✓` bei _Verfügbar_ statt nur einem grünen Punkt).
 
 ### D. Screenreader-Tauglichkeit & Alt-Texte (WCAG 1.1.1 & 1.3.1)
 
 - **Schwachstelle:** Der Prototyp verlässt sich stark auf Filmplakate/Posters. Wenn Screenreader diese vorlesen, dürfen sie nicht nur _"Image_123.jpg"_ ausgeben.
-- **Massnahme:** Alle Filmposter benötigen sprechende Alt-Texte (z. B. `alt="Poster von Cyberpunk: Edgerunners"`). Rein dekorative Grafiken (Hintergrund-Glows) müssen mit `aria-hidden="true"` für Screenreader verborgen werden.
+- **Massnahme:** Alle Filmposter benötigen sprechende Alt-Texte (z.B. `alt="Poster von Cyberpunk: Edgerunners"`). Rein dekorative Grafiken (Hintergrund-Glows) müssen mit `aria-hidden="true"` für Screenreader verborgen werden.
 
 ### E. Formulare, Inputs & Screen-Struktur (WCAG 3.3.1 & 3.3.2)
 
@@ -112,5 +112,5 @@ Beurteilung des Prototyps anhand der WCAG 2.1 Richtlinien (Web Content Accessibi
 - [ ] **Kontraste anpassen:** Alle grauen Nebentexte auf mindestens 4.5:1 Kontrast prüfen und anpassen.
 - [ ] **Touch Targets vergrössern:** Alle Buttons, Icons und Filter-Pills auf mindestens $44 \times 44 \text{ px}$ vergrössern.
 - [ ] **Labels für Accessibility:** Platzhaltertexte durch feste Labels oberhalb aller Eingabefelder ersetzen.
-- [ ] **Screenreader-Labels ergänzen:** Für reine Icon-Buttons (`X`, `+`, `3`) `aria-label`-Attribute hinterlegen (z. B. `aria-label="Titel zur Watchlist hinzufügen"`).
+- [ ] **Screenreader-Labels ergänzen:** Für reine Icon-Buttons (`X`, `+`, `3`) `aria-label`-Attribute hinterlegen (z.B. `aria-label="Titel zur Watchlist hinzufügen"`).
 - [ ] **Zwei-Sinne-Prinzip:** Farbindikatoren stets durch Text oder Icons unterstützen.

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Programm: 6B-Menu.sh
-# Beschreibung: 
+# Beschreibung:
 # Aufruf: ./6B-Menu.sh
 # Optionen: -
 # Parameter: -
@@ -10,8 +10,7 @@
 # Aenderung:
 # Aenderungsdatum: 2026-01-14
 
-while true
-    do 
+while true; do
     echo "Hauptmenü"
     echo -e "---------------------\n"
     echo "1. Top Prozesse anschauen"
@@ -22,10 +21,10 @@ while true
     read -p "Wählen Sie ihre Auswahl: " AUSWAHL
 
     case $AUSWAHL in
-        1) top;;
-        2) whoami;;
-        3) df -h;;
-        4) exit 0;;
-        *) echo -e "\nWaehlen Sie ihne Auswahl\n"
+        1) top ;;
+        2) whoami ;;
+        3) df -h ;;
+        4) exit 0 ;;
+        *) echo -e "\nWaehlen Sie ihne Auswahl\n" ;;
     esac
 done

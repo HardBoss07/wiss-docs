@@ -37,54 +37,53 @@ fi
 echo "--- Starte Wetter-Report für $(date) ---"
 
 # --- Hauptschleife über alle Orte ---
-for entry in "${CITIES[@]}"
-    do
-        # Ort-Details extrahieren (Trennzeichen ist das Semikolon)
-        CITY=$(echo "$entry" | cut -d';' -f1)
-        LAT=$(echo "$entry" | cut -d';' -f2)
-        LON=$(echo "$entry" | cut -d';' -f3)
+for entry in "${CITIES[@]}"; do
+    # Ort-Details extrahieren (Trennzeichen ist das Semikolon)
+    CITY=$(echo "$entry" | cut -d';' -f1)
+    LAT=$(echo "$entry" | cut -d';' -f2)
+    LON=$(echo "$entry" | cut -d';' -f3)
 
-        # API-URL zusammenbauen
-        URL="https://api.open-meteo.com/v1/forecast?latitude=$LAT&longitude=$LON&current_weather=true&timezone=auto"
+    # API-URL zusammenbauen
+    URL="https://api.open-meteo.com/v1/forecast?latitude=$LAT&longitude=$LON&current_weather=true&timezone=auto"
 
-        # Daten abrufen
-        RAW_DATA=$(curl -s "$URL")
+    # Daten abrufen
+    RAW_DATA=$(curl -s "$URL")
 
-        if [[ -z "$RAW_DATA" ]]; then
-            echo "[$CITY] Fehler: Keine Daten empfangen."
-            continue # Springe zum nächsten Ort
-        fi
+    if [[ -z "$RAW_DATA" ]]; then
+        echo "[$CITY] Fehler: Keine Daten empfangen."
+        continue # Springe zum nächsten Ort
+    fi
 
-        # Daten filtern & Säubern (tr -d entfernt Newlines)
-        TEMP_RAW=$(echo "$RAW_DATA" | grep -o '"temperature":[0-9.-]*' | cut -d':' -f2 | tr -d '\r\n ')
-        WCODE=$(echo "$RAW_DATA" | grep -o '"weathercode":[0-9]*' | cut -d':' -f2 | tr -d '\r\n ')
-        TEMP_INT=$(echo "$TEMP_RAW" | cut -d'.' -f1)
+    # Daten filtern & Säubern (tr -d entfernt Newlines)
+    TEMP_RAW=$(echo "$RAW_DATA" | grep -o '"temperature":[0-9.-]*' | cut -d':' -f2 | tr -d '\r\n ')
+    WCODE=$(echo "$RAW_DATA" | grep -o '"weathercode":[0-9]*' | cut -d':' -f2 | tr -d '\r\n ')
+    TEMP_INT=$(echo "$TEMP_RAW" | cut -d'.' -f1)
 
-        # Kleidungsberater Logik
-        if [ "$TEMP_INT" -lt "$EXTREME_COLD_LIMIT" ]; then
-            ADVICE="Polarausrüstung (Extreme Kaelte)"
-        elif [ "$TEMP_INT" -lt "$FREEZING_LIMIT" ]; then
-            ADVICE="Dicker Mantel (Gefrierpunkt!)"
-        elif [ "$TEMP_INT" -lt "$COLD_LIMIT" ]; then
-            ADVICE="Winterjacke (Eisig!)"
-        elif [ "$TEMP_INT" -lt "$WARM_LIMIT" ]; then
-            ADVICE="Uebergangsjacke (Mild)"
-        else
-            ADVICE="T-Shirt (Warm)"
-        fi
+    # Kleidungsberater Logik
+    if [ "$TEMP_INT" -lt "$EXTREME_COLD_LIMIT" ]; then
+        ADVICE="Polarausrüstung (Extreme Kaelte)"
+    elif [ "$TEMP_INT" -lt "$FREEZING_LIMIT" ]; then
+        ADVICE="Dicker Mantel (Gefrierpunkt!)"
+    elif [ "$TEMP_INT" -lt "$COLD_LIMIT" ]; then
+        ADVICE="Winterjacke (Eisig!)"
+    elif [ "$TEMP_INT" -lt "$WARM_LIMIT" ]; then
+        ADVICE="Uebergangsjacke (Mild)"
+    else
+        ADVICE="T-Shirt (Warm)"
+    fi
 
-        # Wettercode Check (Regen/Schnee)
-        case $WCODE in
-            51|53|55|61|63|65|80|81|82) ADVICE="$ADVICE + Regenschirm" ;;
-            71|73|75|85|86)             ADVICE="$ADVICE + Schneeschuhe" ;;
-        esac
+    # Wettercode Check (Regen/Schnee)
+    case $WCODE in
+        51 | 53 | 55 | 61 | 63 | 65 | 80 | 81 | 82) ADVICE="$ADVICE + Regenschirm" ;;
+        71 | 73 | 75 | 85 | 86) ADVICE="$ADVICE + Schneeschuhe" ;;
+    esac
 
-        # Ausgabe für den aktuellen Ort
-        printf "%-10s | %6s°C | %s\n" "$CITY" "$TEMP_RAW" "$ADVICE"
+    # Ausgabe für den aktuellen Ort
+    printf "%-10s | %6s°C | %s\n" "$CITY" "$TEMP_RAW" "$ADVICE"
 
-        # Logbuch für den aktuellen Ort eintragen
-        TIMESTAMP=$(date '+%Y-%m-%d %H:%M')
-        echo -e "${TIMESTAMP}; ${CITY}; ${TEMP_RAW}°C; \"${ADVICE}\";" >> "$LOG_FILE"
+    # Logbuch für den aktuellen Ort eintragen
+    TIMESTAMP=$(date '+%Y-%m-%d %H:%M')
+    echo -e "${TIMESTAMP}; ${CITY}; ${TEMP_RAW}°C; \"${ADVICE}\";" >> "$LOG_FILE"
 
 done
 

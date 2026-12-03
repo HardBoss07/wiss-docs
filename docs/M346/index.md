@@ -233,14 +233,11 @@ VM aufgesetzt mit:
   - [x] 3x Host-Only Adapter
   - [x] 1x NAT
 
-> **SSH into VM:**
-> ssh docker@192.168.56.104
+> **SSH into VM:** ssh docker@192.168.56.104
 >
-> **Sync a File to VM:**
-> scp /path/to/your/local/file docker@192.168.56.104:/home/docker/
+> **Sync a File to VM:** scp /path/to/your/local/file docker@192.168.56.104:/home/docker/
 >
-> **Sync a Folder to VM:**
-> scp -r /path/to/your/local/folder/ docker@192.168.56.104:/home/docker/
+> **Sync a Folder to VM:** scp -r /path/to/your/local/folder/ docker@192.168.56.104:/home/docker/
 
 Gerne! Hier ist die Kurz-Zusammenfassung in drei Kategorien, damit du die Unterschiede sofort griffbereit hast:
 
@@ -269,15 +266,15 @@ Hier entscheidet der Loadbalancer spontan basierend auf der aktuellen Last:
 
 ### 1. Ausgangslage und Zielsetzung
 
-Für die fiktive Firma EduGame wurde eine flexible Webserver-Umgebung konzipiert und umgesetzt. Da EduGame bei bestimmten Ereignissen (z. B. Black Friday) mit hohen Besucherzahlen rechnet, wurde eine Architektur gewählt, die eine einfache Skalierung ermöglicht[cite: 1].
+Für die fiktive Firma EduGame wurde eine flexible Webserver-Umgebung konzipiert und umgesetzt. Da EduGame bei bestimmten Ereignissen (z.B. Black Friday) mit hohen Besucherzahlen rechnet, wurde eine Architektur gewählt, die eine einfache Skalierung ermöglicht.
 
-Das Ziel war die Bereitstellung eines Loadbalancers, der die eingehenden HTTP-Anfragen auf zwei parallel arbeitende Webserver verteilt, um die Last effizienter zu verarbeiten[cite: 2]. Die Umgebung wurde auf einer Ubuntu-VM mittels Docker-Containern realisiert, um eine schnelle und ressourcenschonende Skalierbarkeit zu gewährleisten.
+Das Ziel war die Bereitstellung eines Loadbalancers, der die eingehenden HTTP-Anfragen auf zwei parallel arbeitende Webserver verteilt, um die Last effizienter zu verarbeiten. Die Umgebung wurde auf einer Ubuntu-VM mittels Docker-Containern realisiert, um eine schnelle und ressourcenschonende Skalierbarkeit zu gewährleisten.
 
 ### 2. Technisches Konzept
 
-Als Loadbalancer wird **Nginx** eingesetzt, welcher als Reverse Proxy fungiert und die Anfragen nach dem **Round-Robin-Verfahren** verteilt[cite: 2]. Bei diesem Algorithmus wird die erste Anfrage an den ersten Server gesendet, die nächste an den zweiten und so weiter[cite: 2].
+Als Loadbalancer wird **Nginx** eingesetzt, welcher als Reverse Proxy fungiert und die Anfragen nach dem **Round-Robin-Verfahren** verteilt. Bei diesem Algorithmus wird die erste Anfrage an den ersten Server gesendet, die nächste an den zweiten und so weiter.
 
-Als Backend-Server kommen zwei **Apache HTTP-Server** zum Einsatz, die jeweils an ein isoliertes Host-only-Adapter-Äquivalent (Docker Bridge-Netzwerk) gebunden sind[cite: 1]. Lediglich der Loadbalancer ist nach aussen über den Port 80 erreichbar.
+Als Backend-Server kommen zwei **Apache HTTP-Server** zum Einsatz, die jeweils an ein isoliertes Host-only-Adapter-Äquivalent (Docker Bridge-Netzwerk) gebunden sind. Lediglich der Loadbalancer ist nach aussen über den Port 80 erreichbar.
 
 **Diagramm**
 
@@ -330,7 +327,7 @@ Die gesamte Infrastruktur wurde als "Infrastructure as Code" mit Docker Compose 
 
 - **[docker-compose.yml](./edugame-setup/docker-compose.yml)**: Definiert das interne Netzwerk `edugame_net` und die drei Container (Loadbalancer, Web1, Web2). Die Webserver nutzen das Image `httpd:2.4`, der Loadbalancer das Image `nginx:latest`.
 - **[nginx.conf](./edugame-setup/nginx.conf)**: Konfiguriert den Nginx-Server so, dass er auf Port 80 lauscht und die Anfragen an die `upstream`-Gruppe (bestehend aus Web1 und Web2) weiterleitet.
-- **[web1/index.html](./edugame-setup/web1/index.html)** & **[web2/index.html](./edugame-setup/web2/index.html)**: Die Startseiten der Webserver. Um die Lastverteilung später testen zu können, wurden die Dateien mit einer sichtbaren Markierung versehen (z. B. "Ausgeliefert von: Webserver 1").
+- **[web1/index.html](./edugame-setup/web1/index.html)** & **[web2/index.html](./edugame-setup/web2/index.html)**: Die Startseiten der Webserver. Um die Lastverteilung später testen zu können, wurden die Dateien mit einer sichtbaren Markierung versehen (z.B. "Ausgeliefert von: Webserver 1").
 
 ### 5. Inbetriebnahme (Befehle)
 
@@ -358,8 +355,7 @@ Um die Funktionsfähigkeit des Setups und des Loadbalancers zu validieren, wurde
 curl http://localhost
 ```
 
-**Ergebnis:**
-Die Ausgabe im Terminal zeigte im Wechsel die Inhalte von `web1` und `web2`. Dies bestätigt, dass Nginx die Anfragen erfolgreich über das Round-Robin-Verfahren an die beiden Apache-Server verteilt und die Lastverteilung wie gefordert funktioniert.
+**Ergebnis:** Die Ausgabe im Terminal zeigte im Wechsel die Inhalte von `web1` und `web2`. Dies bestätigt, dass Nginx die Anfragen erfolgreich über das Round-Robin-Verfahren an die beiden Apache-Server verteilt und die Lastverteilung wie gefordert funktioniert.
 
 ## 346-5B SideQuest:
 
@@ -405,22 +401,17 @@ Dokumentation_Inbetriebnahme_Nextcloud_EduGame
 - Netzwerk: 4 Adapter (3x Host-Only, 1x NAT).
 - Installation von Docker Engine und Docker Compose.
 
-**Teil 2: Migrationskonzept (Lift & Shift)**
-Die Umgebung (Websites, Loadbalancer, Nextcloud) wird 1:1 verschoben. Die Ausführung wird zur Fehlervermeidung automatisiert.
+**Teil 2: Migrationskonzept (Lift & Shift)** Die Umgebung (Websites, Loadbalancer, Nextcloud) wird 1:1 verschoben. Die Ausführung wird zur Fehlervermeidung automatisiert.
 
 - **Backup-Prozess:** Ausgeführt auf der _alten_ VM.
-- **Skript:** [backup_migration.sh](./backup_migration.sh)
-  _(Sichert den Bind-Mount-Ordner für den Loadbalancer direkt und die Nextcloud-Volumes über temporäre Container)._
+- **Skript:** [backup_migration.sh](./backup_migration.sh) _(Sichert den Bind-Mount-Ordner für den Loadbalancer direkt und die Nextcloud-Volumes über temporäre Container)._
 
-**Teil 3: Besprechung**
-Diskussion der Lift & Shift-Strategie. Kernthema: Warum Bind Mounts (Loadbalancer) einfach als Ordner archiviert werden können, Docker Volumes (Nextcloud) aber zwingend über temporäre Container gesichert werden müssen.
+**Teil 3: Besprechung** Diskussion der Lift & Shift-Strategie. Kernthema: Warum Bind Mounts (Loadbalancer) einfach als Ordner archiviert werden können, Docker Volumes (Nextcloud) aber zwingend über temporäre Container gesichert werden müssen.
 
-**Teil 4: Migration & Wiederherstellung**
-Nach dem Übertragen des Backup-Ordners auf die neue VM (via `scp`), wird die Umgebung wiederhergestellt.
+**Teil 4: Migration & Wiederherstellung** Nach dem Übertragen des Backup-Ordners auf die neue VM (via `scp`), wird die Umgebung wiederhergestellt.
 
 - **Restore-Prozess:** Ausgeführt auf der _neuen_ VM.
-- **Skript:** [restore_migration.sh](./restore_migration.sh)
-  _(Entpackt die Bind Mounts, erstellt leere Docker Volumes, spielt die Backups ein und startet alles)._
+- **Skript:** [restore_migration.sh](./restore_migration.sh) _(Entpackt die Bind Mounts, erstellt leere Docker Volumes, spielt die Backups ein und startet alles)._
 
 **Abschluss:** Sobald Loadbalancer und Nextcloud auf der neuen VM erreichbar sind, wird die alte VM heruntergefahren und gelöscht.
 
@@ -592,8 +583,8 @@ Die zugrundeliegende Infrastruktur läuft auf einer optimierten Linux-VM (Ubuntu
 
 Zur sicheren und stabilen Anbindung verfügt der Host über **4 Netzwerkadapter**:
 
-- **1x NAT:** Für den kontrollierten ausgehenden Internetverkehr (z. B. für Updates und Image-Downloads).
-- **3x Host-Only Adapter:** Zur strikten Isolation des internen Datenverkehrs und für gezielte administrative Zugriffe (SSH/SCP über die Host-IP, z. B. `192.168.56.126`).
+- **1x NAT:** Für den kontrollierten ausgehenden Internetverkehr (z.B. für Updates und Image-Downloads).
+- **3x Host-Only Adapter:** Zur strikten Isolation des internen Datenverkehrs und für gezielte administrative Zugriffe (SSH/SCP über die Host-IP, z.B. `192.168.56.126`).
 
 Die Ersteinrichtung des Docker-Dämons auf dem Host wird über das automatisierte Bereitstellungsskript `docker_init.sh` realisiert. Dieses Skript stellt die Paket-Integrität durch das Einpflegen der offiziellen GPG-Schlüssel sicher, richtet das Docker-Repository ein und installiert die Docker Engine (`docker-ce`, `docker-ce-cli`, `containerd.io`) fehlerfrei.
 
@@ -737,11 +728,11 @@ Alle durchgeführten Testfälle wurden erfolgreich abgeschlossen (Tester: Matteo
 
 ### 06 Bedeutung für den Betrieb und Lebenszyklus
 
-| Betriebsphase                            | Nutzen dieser Dokumentation                                                                                                                                                                                                                                                     |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Regulärer Betrieb (Run)**              | Dient als Referenz (Baseline) für System-Monitoring und Sicherheits-Audits. Neue Teammitglieder können die Umgebung via `docker_init.sh` und `docker compose up -d` innerhalb von Minuten lokal replizieren.                                                                    |
-| **System-Veränderungen (Change)**        | Bildet die Entscheidungsgrundlage für zukünftige Skalierungen. Soll die Applikation wachsen (z. B. für Events wie Black Friday), können im `upstream`-Block der `nginx.conf` und in der `docker-compose.yml` weitere Webserver-Instanzen ressourcenschonend hinzugefügt werden. |
-| **Katastrophenfall (Disaster Recovery)** | Im Falle eines Server-Crashes oder Datenverlusts liefert das Zusammenspiel aus dieser Architekturbeschreibung und den Skripten `backup_migration.sh` / `restore_migration.sh` den exakten, zeitkritischen Leitfaden zur vollständigen Wiederherstellung des Betriebs.           |
+| Betriebsphase                            | Nutzen dieser Dokumentation                                                                                                                                                                                                                                                    |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Regulärer Betrieb (Run)**              | Dient als Referenz (Baseline) für System-Monitoring und Sicherheits-Audits. Neue Teammitglieder können die Umgebung via `docker_init.sh` und `docker compose up -d` innerhalb von Minuten lokal replizieren.                                                                   |
+| **System-Veränderungen (Change)**        | Bildet die Entscheidungsgrundlage für zukünftige Skalierungen. Soll die Applikation wachsen (z.B. für Events wie Black Friday), können im `upstream`-Block der `nginx.conf` und in der `docker-compose.yml` weitere Webserver-Instanzen ressourcenschonend hinzugefügt werden. |
+| **Katastrophenfall (Disaster Recovery)** | Im Falle eines Server-Crashes oder Datenverlusts liefert das Zusammenspiel aus dieser Architekturbeschreibung und den Skripten `backup_migration.sh` / `restore_migration.sh` den exakten, zeitkritischen Leitfaden zur vollständigen Wiederherstellung des Betriebs.          |
 
 ## 346-7C SideQuest:
 
@@ -749,20 +740,20 @@ Alle durchgeführten Testfälle wurden erfolgreich abgeschlossen (Tester: Matteo
 
 Um ein effektives Sicherheitskonzept für die EduGame Cloud-Infrastruktur aufzubauen, müssen die Begriffe gemäss den HANOK-Vorgaben klar voneinander abgegrenzt werden:
 
-- **Backup & Restore:** Beschreibt das regelmässige Sichern von Datenbeständen (z. B. der Nextcloud-Webdaten und der MariaDB-Datenbank), um diese bei versehentlichem Löschen, logischen Fehlern oder Ransomware-Angriffen bitgenau wiederherstellen zu können. Ein Backup adressiert die **Datensicherheit**.
-- **Disaster Recovery (DR):** Beschreibt den strategischen Gesamtplan und die Prozesse, um nach einem katastrophalen Systemausfall (z. B. dem vollständigen Brand eines Rechenzentrums) die gesamte IT-Infrastruktur und die Geschäftsprozesse an einem alternativen Standort komplett neu aufzubauen und zu starten. DR adressiert die **Verfügbarkeit und IT-Resilienz**.
+- **Backup & Restore:** Beschreibt das regelmässige Sichern von Datenbeständen (z.B. der Nextcloud-Webdaten und der MariaDB-Datenbank), um diese bei versehentlichem Löschen, logischen Fehlern oder Ransomware-Angriffen bitgenau wiederherstellen zu können. Ein Backup adressiert die **Datensicherheit**.
+- **Disaster Recovery (DR):** Beschreibt den strategischen Gesamtplan und die Prozesse, um nach einem katastrophalen Systemausfall (z.B. dem vollständigen Brand eines Rechenzentrums) die gesamte IT-Infrastruktur und die Geschäftsprozesse an einem alternativen Standort komplett neu aufzubauen und zu starten. DR adressiert die **Verfügbarkeit und IT-Resilienz**.
 
 #### Die zwei entscheidenden Metriken im Katastrophenfall:
 
 1.  **RPO (Recovery Point Objective):** Der maximal tolerable Datenverlust. Ein RPO von 24 Stunden bedeutet, dass das System im Ernstfall auf den Stand des Vortrags zurückgesetzt wird - alle Daten, die in den letzten 24 Stunden generiert wurden, sind verloren.
-2.  **RTO (Recovery Time Objective):** Die maximale Down-Time. Diese Metrik definiert das Zeitfenster, das die IT-Abteilung hat, um die Services (z. B. via `restore_migration.sh`) wieder vollständig produktiv zu schalten, bevor geschäftsschädigende Konsequenzen eintreten.
+2.  **RTO (Recovery Time Objective):** Die maximale Down-Time. Diese Metrik definiert das Zeitfenster, das die IT-Abteilung hat, um die Services (z.B. via `restore_migration.sh`) wieder vollständig produktiv zu schalten, bevor geschäftsschädigende Konsequenzen eintreten.
 
 ### 02 Besonderheiten bei Cloud-Services (Die "Backup-Lüge")
 
 Es ist ein weit verbreiteter Irrglaube, dass Daten in der Cloud (sei es IaaS, PaaS oder SaaS) automatisch vor Verlust geschützt sind, nur weil der Provider Redundanz anbietet:
 
 - **Redundanz ist kein Backup:** Hyperscaler spiegeln Daten über mehrere Festplatten oder Brandabschnitte (Availability Zones) hinweg. Fällt eine Festplatte aus, merkt der Nutzer nichts. **Aber:** Löscht ein Benutzer oder ein fehlerhaftes Skript eine Datei, wird diese Löschung _sofort_ auf alle gespiegelten Systeme repliziert. Die Datei ist weg.
-- **Shared Responsibility Model (Modell der geteilten Verantwortung):** Der Cloud-Anbieter garantiert nur die Verfügbarkeit der physischen Infrastruktur und der Plattform (z. B. dass die VM läuft). Für den Schutz, die Klassifizierung und das Backup der _Daten innerhalb der Container_ ist immer der Kunde (EduGame) selbst verantwortlich.
+- **Shared Responsibility Model (Modell der geteilten Verantwortung):** Der Cloud-Anbieter garantiert nur die Verfügbarkeit der physischen Infrastruktur und der Plattform (z.B. dass die VM läuft). Für den Schutz, die Klassifizierung und das Backup der _Daten innerhalb der Container_ ist immer der Kunde (EduGame) selbst verantwortlich.
 
 ### 03 Das EduGame Cloud-Backup-Konzept
 
@@ -772,8 +763,8 @@ Dieses Konzept erweitert die bisherige Systemdokumentation und definiert die kon
 
 - **3 Kopien:** 1x Produktivdaten auf der Cloud-VM, 2x Backups.
 - **2 verschiedene Medien:** Speicherung auf lokalen Docker Volumes (SSD-Storage) und Übertragung auf ein separates System.
-- **1 externes Medium (Offsite):** Automatisierter Transfer des erstellten `migration_backup`-Ordners via verschlüsseltem `scp` oder S3-API in eine andere Cloud-Region (z. B. von _Switzerland North_ zu _Europe West_).
-- **1 unveränderbare Kopie (Immutable/WORM):** Schutz vor Ransomware. Die Backup-Archive werden in der Cloud mit einer Sperre versehen, sodass sie für einen definierten Zeitraum (z. B. 14 Tage) von niemandem - auch nicht vom Administrator - gelöscht oder überschrieben werden können.
+- **1 externes Medium (Offsite):** Automatisierter Transfer des erstellten `migration_backup`-Ordners via verschlüsseltem `scp` oder S3-API in eine andere Cloud-Region (z.B. von _Switzerland North_ zu _Europe West_).
+- **1 unveränderbare Kopie (Immutable/WORM):** Schutz vor Ransomware. Die Backup-Archive werden in der Cloud mit einer Sperre versehen, sodass sie für einen definierten Zeitraum (z.B. 14 Tage) von niemandem - auch nicht vom Administrator - gelöscht oder überschrieben werden können.
 
 #### 2. Technische Umsetzung (Skriptbasiert)
 
@@ -782,7 +773,7 @@ Das bestehende Skript `backup_migration.sh` bildet das Herzstück des Backups. E
 1.  **Die Konfigurationen (Stateless):** Der gesamte Ordner `edugame-setup` (Nginx-Config und Apache-Struktur) wird als komprimiertes `tar.gz` archiviert.
 2.  **Die Anwendungsdaten (Stateful):** Die Nextcloud-Webdaten (`edugame-cloud_nextcloud_data`) und die MariaDB-Datenbank (`edugame-cloud_nextcloud_db`) werden über temporäre Ubuntu-Container direkt aus den Docker-Volumes ausgelesen und konsistent als `.tar`-Archive in den Backup-Ordner geschrieben.
 
-**Sicherheitsmassnahme für Backupdaten:** Alle erstellten Backup-Archive müssen vor dem Verlassen des lokalen Hosts mittels AES-256 (z. B. via `gpg --symmetric`) verschlüsselt werden, damit unbefugte Dritte bei einem Abfangen der Daten keinen Zugriff auf sensible EduGame-Daten erhalten.
+**Sicherheitsmassnahme für Backupdaten:** Alle erstellten Backup-Archive müssen vor dem Verlassen des lokalen Hosts mittels AES-256 (z.B. via `gpg --symmetric`) verschlüsselt werden, damit unbefugte Dritte bei einem Abfangen der Daten keinen Zugriff auf sensible EduGame-Daten erhalten.
 
 ### 04 Das EduGame Disaster-Recovery-Konzept
 
@@ -854,7 +845,7 @@ In modernen IT- und Cloud-Architekturen wird grundlegend zwischen strukturierten
 
 ### Begriffe im Überblick
 
-- **Strukturierte Daten:** Daten, die in einem fest vorgegebenen, starren Schema (z. B. Zeilen und Spalten) organisiert sind. Sie folgen einem Datenmodell, bei dem jeder Datensatz dieselbe Struktur aufweist.
+- **Strukturierte Daten:** Daten, die in einem fest vorgegebenen, starren Schema (z.B. Zeilen und Spalten) organisiert sind. Sie folgen einem Datenmodell, bei dem jeder Datensatz dieselbe Struktur aufweist.
 - **Teilstrukturierte (semi-strukturierte) Daten:** Daten, die keinem strikten relationalen Tabellenschema folgen, aber durch Markierungen, Tags oder Key-Value-Paare eine innere Hierarchie besitzen, die eine maschinelle Interpretation ohne festes Schema erlaubt.
 - **Unstrukturierte Daten:** Daten, die in keiner vordefinierten Datenstruktur vorliegen. Sie sind formlos, liegen meist als Binärdaten (Blobs) oder Textströme vor und können nicht ohne Weiteres rein relational abgefragt werden.
 
@@ -871,11 +862,11 @@ In modernen IT- und Cloud-Architekturen wird grundlegend zwischen strukturierten
 
 Basierend auf der produktiven Tool-Infrastruktur (Google Drive, OneDrive, GitHub, sowie lokalen Docker-Umgebungen) ergibt sich folgende Zuordnung und architektonische Analyse:
 
-| Cloud-Service / Speicherort     | Gespeicherte Daten                                           | Primärer Datentyp   | Technische Analyse & Begründung                                                                                                                                                                                                            |
-| :------------------------------ | :----------------------------------------------------------- | :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Google Drive / OneDrive**     | PDF-Dokumente, Mediendateien (Bilder/Videos), Präsentationen | Unstrukturiert      | Die Dateien besitzen kein einheitliches Datenmodell. Der Cloud-Speicher fungiert als Object Storage (BLOB), welcher die Dateien als rohe Bitströme speichert und lediglich über Metadaten (Dateiname, Erstelldatum) indiziert.             |
-| **GitHub Repositories**         | Quellcode (`.ts`, `.rs`, `.json`, `.yml`, `.md`)             | Teilstrukturiert    | Quellcode und Konfigurationsdateien folgen syntaktischen Regeln und Mustern (z. B. AST - Abstract Syntax Tree). JSON/YAML-Dateien enthalten explizite Key-Value-Strukturen, die ohne relationales Schema maschinell geparst werden können. |
-| **Lokale Docker-Infrastruktur** | Datenbank-Volumes (PostgreSQL / MariaDB)                     | Strukturierte Daten | Anwendungsdaten (z. B. Benutzerkonten, Noten, Transaktionen) werden in relationalen Tabellen mit strikten Datentypen (VARCHAR, INT), Foreign-Key-Constraints und vordefinierten Schemata verwaltet.                                        |
+| Cloud-Service / Speicherort     | Gespeicherte Daten                                           | Primärer Datentyp   | Technische Analyse & Begründung                                                                                                                                                                                                           |
+| :------------------------------ | :----------------------------------------------------------- | :------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Google Drive / OneDrive**     | PDF-Dokumente, Mediendateien (Bilder/Videos), Präsentationen | Unstrukturiert      | Die Dateien besitzen kein einheitliches Datenmodell. Der Cloud-Speicher fungiert als Object Storage (BLOB), welcher die Dateien als rohe Bitströme speichert und lediglich über Metadaten (Dateiname, Erstelldatum) indiziert.            |
+| **GitHub Repositories**         | Quellcode (`.ts`, `.rs`, `.json`, `.yml`, `.md`)             | Teilstrukturiert    | Quellcode und Konfigurationsdateien folgen syntaktischen Regeln und Mustern (z.B. AST - Abstract Syntax Tree). JSON/YAML-Dateien enthalten explizite Key-Value-Strukturen, die ohne relationales Schema maschinell geparst werden können. |
+| **Lokale Docker-Infrastruktur** | Datenbank-Volumes (PostgreSQL / MariaDB)                     | Strukturierte Daten | Anwendungsdaten (z.B. Benutzerkonten, Noten, Transaktionen) werden in relationalen Tabellen mit strikten Datentypen (VARCHAR, INT), Foreign-Key-Constraints und vordefinierten Schemata verwaltet.                                        |
 
 ### Exkurs: Wie Git Daten intern speichert
 
@@ -898,13 +889,9 @@ Git nutzt drei primäre Objekttypen (gespeichert als zlib-komprimierte Dateien, 
 
 Die Datenstruktur diktiert das Sicherungsverfahren. Ein pauschales Filesystem-Backup reicht für moderne Cloud-Infrastrukturen nicht aus.
 
-- **Anpassung für strukturierte Daten (Datenbanken):** Ein einfaches Kopieren der physischen Datenbankdateien im laufenden Betrieb führt zu korrupten Backups (Inkonsistenz), da Schreibvorgänge parallel stattfinden.
-  _Massnahme:_ Es müssen transaktionssichere logische Dumps (`pg_dump`, `mariadb-dump`) erstellt oder Point-in-Time-Recovery (PITR) über Write-Ahead-Logs (WAL) implementiert werden.
-- **Anpassung für teilstrukturierte Daten (Git/Code):**
-  Quellcode auf GitHub ist durch verteilte lokale Klone der Entwickler bereits redundant. Dennoch müssen CI/CD-Pipelines, Issue-Tracker und Pull-Requests separat über die GitHub-API gesichert werden, da diese nicht im `.git`-Verzeichnis liegen.
-- **Anpassung für unstrukturierte Daten (Drive/Cloud-Speicher):**
-  Aufgrund des immensen Datenvolumens (Bilder, Videos) sind tägliche Vollbackups ineffizient und blockieren Bandbreite.
-  _Massnahme:_ Einsatz von blockbasierten, inkrementellen Backup-Verfahren mit Deduplizierung (z. B. mit Tools wie Restic oder BorgBackup), um identische Datenblöcke plattformübergreifend nur einmal zu sichern.
+- **Anpassung für strukturierte Daten (Datenbanken):** Ein einfaches Kopieren der physischen Datenbankdateien im laufenden Betrieb führt zu korrupten Backups (Inkonsistenz), da Schreibvorgänge parallel stattfinden. _Massnahme:_ Es müssen transaktionssichere logische Dumps (`pg_dump`, `mariadb-dump`) erstellt oder Point-in-Time-Recovery (PITR) über Write-Ahead-Logs (WAL) implementiert werden.
+- **Anpassung für teilstrukturierte Daten (Git/Code):** Quellcode auf GitHub ist durch verteilte lokale Klone der Entwickler bereits redundant. Dennoch müssen CI/CD-Pipelines, Issue-Tracker und Pull-Requests separat über die GitHub-API gesichert werden, da diese nicht im `.git`-Verzeichnis liegen.
+- **Anpassung für unstrukturierte Daten (Drive/Cloud-Speicher):** Aufgrund des immensen Datenvolumens (Bilder, Videos) sind tägliche Vollbackups ineffizient und blockieren Bandbreite. _Massnahme:_ Einsatz von blockbasierten, inkrementellen Backup-Verfahren mit Deduplizierung (z.B. mit Tools wie Restic oder BorgBackup), um identische Datenblöcke plattformübergreifend nur einmal zu sichern.
 
 ## 346-8C SideQuest:
 
@@ -975,7 +962,7 @@ Im Kontext von Big Data sammeln Messenger-Dienste gigantische Mengen an Benutzer
 ### 2. Dependencies (Abhängigkeiten explizit deklarieren und isolieren)
 
 - **Das Kernprinzip:** Eine Twelve-Factor-App verlässt sich niemals darauf, dass bestimmte Werkzeuge, Bibliotheken oder System-Utilities auf dem Host-Betriebssystem bereits global vorinstalliert sind.
-- **Der tiefe Einblick:** Alle Abhängigkeiten müssen explizit und mit exakter Versionsnummer in einer Manifest-Datei deklariert werden (z. B. in einer `package.json` für Node.js, `pom.xml` für Maven/Java, `Cargo.toml` für Rust oder `requirements.txt` für Python). Zudem wird ein Isolations-Werkzeug (wie Docker) genutzt, um sicherzustellen, dass keine globalen Systembibliotheken in den Container "hineinsickern".
+- **Der tiefe Einblick:** Alle Abhängigkeiten müssen explizit und mit exakter Versionsnummer in einer Manifest-Datei deklariert werden (z.B. in einer `package.json` für Node.js, `pom.xml` für Maven/Java, `Cargo.toml` für Rust oder `requirements.txt` für Python). Zudem wird ein Isolations-Werkzeug (wie Docker) genutzt, um sicherzustellen, dass keine globalen Systembibliotheken in den Container "hineinsickern".
 - **Für die Prüfung:** Die App darf nicht voraussetzen, dass auf dem Server das Kommando `curl` oder eine bestimmte Version von `ImageMagick` global installiert ist. Wenn die App ein Tool braucht, muss dieses explizit im Dockerfile mitgebaut werden.
 
 ### 3. Config (Konfiguration in der Umgebung/Environment speichern)
@@ -986,8 +973,8 @@ Im Kontext von Big Data sammeln Messenger-Dienste gigantische Mengen an Benutzer
 
 ### 4. Backing Services (Unterstützende Dienste als angebundene Ressourcen behandeln)
 
-- **Das Kernprinzip:** Ein Backing Service ist jeder Dienst, den die App über das Netzwerk konsumiert (z. B. MySQL/MariaDB, PostgreSQL, Redis-Caches, SMTP-Server für Mailversand, RabbitMQ). Eine Twelve-Factor-App macht keinen Unterschied zwischen lokalen Diensten und Diensten von Drittanbietern.
-- **Der tiefe Einblick:** Für die Anwendung ist die lokale MariaDB, die im selben Docker-Netzwerk läuft, exakt dasselbe wie eine gemanagte Cloud-Datenbank (z. B. AWS RDS). Beide werden lediglich über eine Verbindungs-URL (Verbindungszeichenfolge / Connection String) angebunden. Dadurch lassen sie sich ohne Code-Änderung austauschen. Wenn die lokale Datenbank abstürzt oder migriert werden muss, ändert man nur die URL in den Umgebungsvariablen.
+- **Das Kernprinzip:** Ein Backing Service ist jeder Dienst, den die App über das Netzwerk konsumiert (z.B. MySQL/MariaDB, PostgreSQL, Redis-Caches, SMTP-Server für Mailversand, RabbitMQ). Eine Twelve-Factor-App macht keinen Unterschied zwischen lokalen Diensten und Diensten von Drittanbietern.
+- **Der tiefe Einblick:** Für die Anwendung ist die lokale MariaDB, die im selben Docker-Netzwerk läuft, exakt dasselbe wie eine gemanagte Cloud-Datenbank (z.B. AWS RDS). Beide werden lediglich über eine Verbindungs-URL (Verbindungszeichenfolge / Connection String) angebunden. Dadurch lassen sie sich ohne Code-Änderung austauschen. Wenn die lokale Datenbank abstürzt oder migriert werden muss, ändert man nur die URL in den Umgebungsvariablen.
 - **Für die Prüfung:** Ressourcen sind lose gekoppelt. Die App greift abstrakt über das Netzwerk darauf zu, ohne hart an die physische Infrastruktur gebunden zu sein.
 
 ### 5. Build, Release, Run (Build-, Release- und Run-Phasen streng trennen)
@@ -995,28 +982,28 @@ Im Kontext von Big Data sammeln Messenger-Dienste gigantische Mengen an Benutzer
 - **Das Kernprinzip:** Die Transformation des Codes in ein laufendes System erfolgt in drei strikt getrennten, unumkehrbaren Schritten.
 - **Der tiefe Einblick:**
 
-1. **Build-Phase:** Der Quellcode wird aus Git geholt, Abhängigkeiten werden heruntergeladen und alles wird in ein unveränderliches (immutables) Artefakt kompiliert (z. B. ein Docker-Image).
-2. **Release-Phase:** Das fertige Build-Artefakt wird mit der spezifischen Konfiguration (Umgebungsvariablen) der Zielumgebung zusammengeführt. Das Ergebnis ist ein _Release_. Jedes Release erhält eine eindeutige ID (z. B. ein Timestamp oder eine fortlaufende Versionsnummer v12) und wird in einem Release-Verzeichnis archiviert. _Wichtig: Ein Release kann nachträglich nicht mehr verändert werden._
-3. **Run-Phase:** Die Anwendung wird in der Zielumgebung ausgeführt (z. B. durch Starten des Docker-Containers).
+1. **Build-Phase:** Der Quellcode wird aus Git geholt, Abhängigkeiten werden heruntergeladen und alles wird in ein unveränderliches (immutables) Artefakt kompiliert (z.B. ein Docker-Image).
+2. **Release-Phase:** Das fertige Build-Artefakt wird mit der spezifischen Konfiguration (Umgebungsvariablen) der Zielumgebung zusammengeführt. Das Ergebnis ist ein _Release_. Jedes Release erhält eine eindeutige ID (z.B. ein Timestamp oder eine fortlaufende Versionsnummer v12) und wird in einem Release-Verzeichnis archiviert. _Wichtig: Ein Release kann nachträglich nicht mehr verändert werden._
+3. **Run-Phase:** Die Anwendung wird in der Zielumgebung ausgeführt (z.B. durch Starten des Docker-Containers).
 
 - **Für die Prüfung:** Man darf niemals im laufenden Betrieb ("Hot-Fixing" direkt auf dem Server) Codezeilen ändern. Jede Änderung erfordert einen komplett neuen Build- und Release-Prozess.
 
 ### 6. Processes (Die Anwendung als einen oder mehrere zustandslose Prozesse ausführen)
 
 - **Das Kernprinzip:** Twelve-Factor-Prozesse sind absolut **zustandslos (stateless)** und teilen sich nichts (Shared-Nothing-Architektur).
-- **Der tiefe Einblick:** Jeder Prozess kann jederzeit vernichtet, neu gestartet oder dupliziert (skaliert) werden, ohne dass Daten verloren gehen. Wenn die App Daten speichern muss (z. B. hochgeladene Benutzerbilder oder Session-Zustände von Logins), darf sie diese _niemals_ im lokalen Dateisystem des Containers oder im Arbeitsspeicher (RAM) des Prozesses halten. Der Container-Speicher ist flüchtig (ephemeral). Sobald der Container neu startet, ist alles weg.
+- **Der tiefe Einblick:** Jeder Prozess kann jederzeit vernichtet, neu gestartet oder dupliziert (skaliert) werden, ohne dass Daten verloren gehen. Wenn die App Daten speichern muss (z.B. hochgeladene Benutzerbilder oder Session-Zustände von Logins), darf sie diese _niemals_ im lokalen Dateisystem des Containers oder im Arbeitsspeicher (RAM) des Prozesses halten. Der Container-Speicher ist flüchtig (ephemeral). Sobald der Container neu startet, ist alles weg.
 - **Für die Prüfung:** Zustandsdaten gehören zwingend in einen persistenten Datenspeicher (Datenbank, Redis für Sessions oder S3-Objektspeicher für Dateien).
 
 ### 7. Port Binding (Dienste durch Port-Bindung exportieren)
 
 - **Das Kernprinzip:** Die Cloud-Native-App ist komplett eigenständig und bringt ihren eigenen Webserver (oder Protokoll-Listener) direkt im Code mit. Sie verlässt sich nicht auf einen externen Webserver-Infrastruktur-Container (wie einen global installierten Apache oder Tomcat), um lauffähig zu sein.
 - **Der tiefe Einblick:** Eine Node.js-App startet ihren eigenen HTTP-Server auf Port 3000, eine Spring-Boot-App bringt ihren eingebetteten Tomcat auf Port 8080 mit. Die App bindet sich selbst an diesen Port. Wenn ein externer Nutzer darauf zugreifen will, schaltet man einen Load Balancer oder Reverse Proxy (wie Traefik oder Nginx) davor, der das Routing von Port 80/443 auf den internen Port der App übernimmt.
-- **Für die Prüfung:** Die Applikation deklariert im Container autark ihren Port. Das Mapping nach aussen erfolgt deklarativ (z. B. `ports: - "8080:8080"` in Docker Compose).
+- **Für die Prüfung:** Die Applikation deklariert im Container autark ihren Port. Das Mapping nach aussen erfolgt deklarativ (z.B. `ports: - "8080:8080"` in Docker Compose).
 
 ### 8. Concurrency (Über das Prozess-Modell horizontal skalieren)
 
 - **Das Kernprinzip:** Wenn die Last auf die Anwendung steigt, skaliert man nicht vertikal (indem man dem bestehenden Server mehr CPU/RAM gibt), sondern horizontal (indem man mehr Instanzen desselben Prozesses startet).
-- **Der tiefe Einblick:** Da Faktor 6 (Statelessness) garantiert, dass Prozesse keine lokalen Zustände speichern, ist es vollkommen egal, ob ein oder einhundert Prozesse parallel laufen. Der Entwickler teilt die App in verschiedene Prozesstypen auf (z. B. HTTP-Prozesse für Web-Anfragen, Worker-Prozesse für langwierige Hintergrundaufgaben). Braucht das System mehr Leistung für Web-Anfragen, werden einfach fünf weitere HTTP-Container gestartet.
+- **Der tiefe Einblick:** Da Faktor 6 (Statelessness) garantiert, dass Prozesse keine lokalen Zustände speichern, ist es vollkommen egal, ob ein oder einhundert Prozesse parallel laufen. Der Entwickler teilt die App in verschiedene Prozesstypen auf (z.B. HTTP-Prozesse für Web-Anfragen, Worker-Prozesse für langwierige Hintergrundaufgaben). Braucht das System mehr Leistung für Web-Anfragen, werden einfach fünf weitere HTTP-Container gestartet.
 - **Für die Prüfung:** In Docker Compose lässt sich das mit dem Befehl `docker compose up --scale web=5` direkt umsetzen.
 
 ### 9. Disposability (Robustheit durch schnelle Starts und sicheres Beenden maximieren)
@@ -1025,7 +1012,7 @@ Im Kontext von Big Data sammeln Messenger-Dienste gigantische Mengen an Benutzer
 - **Der tiefe Einblick:** \* _Schneller Start:_ Minimiert die Zeit, die das System braucht, um auf plötzliche Lastspitzen durch automatisches Hochskalieren zu reagieren.
 - _Sicheres Beenden (Graceful Shutdown):_ Wenn der Cloud-Provider oder Docker Compose den Befehl zum Stoppen gibt, sendet das System ein `SIGTERM`-Signal. Der Prozess muss dieses Signal abfangen, die Annahme neuer Anfragen blockieren, die aktuell noch laufenden Anfragen sauber zu Ende verarbeiten, Datenbankverbindungen schliessen und sich erst dann beenden.
 
-- **Für die Prüfung:** Stürzt ein Container unerwartet ab (z. B. Hardwarefehler des Host-Servers), dürfen keine Daten korrumpiert werden (Crash-Resistenz), weil Transaktionen sauber über Backing Services abgesichert sind.
+- **Für die Prüfung:** Stürzt ein Container unerwartet ab (z.B. Hardwarefehler des Host-Servers), dürfen keine Daten korrumpiert werden (Crash-Resistenz), weil Transaktionen sauber über Backing Services abgesichert sind.
 
 ### 10. Dev/Prod Parity (Entwicklungs-, Staging- und Produktionsumgebungen so identisch wie möglich halten)
 
@@ -1040,11 +1027,11 @@ Im Kontext von Big Data sammeln Messenger-Dienste gigantische Mengen an Benutzer
 ### 11. Logs (Logs als kontinuierliche Ereignisströme behandeln)
 
 - **Das Kernprinzip:** Eine Applikation kümmert sich niemals selbst darum, wo ihre Logdateien gespeichert, rotiert oder analysiert werden. Sie schreibt keine Logfiles auf die Festplatte.
-- **Der tiefe Einblick:** Die Anwendung schreibt all ihre Ausgaben (Fehlermeldungen, Statusberichte) ungepuffert direkt in den Standard-Ausgabekanal (**`stdout`** und **`stderr`**). Die Laufzeitumgebung (z. B. der Docker-Daemon) fängt diesen Datenstrom ab. Im Live-Betrieb werden diese Ströme von zentralen Log-Aggregatoren (wie Splunk, dem ELK-Stack oder Grafana Loki) eingesammelt, indexiert und durchsuchbar gemacht.
+- **Der tiefe Einblick:** Die Anwendung schreibt all ihre Ausgaben (Fehlermeldungen, Statusberichte) ungepuffert direkt in den Standard-Ausgabekanal (**`stdout`** und **`stderr`**). Die Laufzeitumgebung (z.B. der Docker-Daemon) fängt diesen Datenstrom ab. Im Live-Betrieb werden diese Ströme von zentralen Log-Aggregatoren (wie Splunk, dem ELK-Stack oder Grafana Loki) eingesammelt, indexiert und durchsuchbar gemacht.
 - **Für die Prüfung:** In deiner Docker-Umgebung liest du diesen Stream auf dem Terminal mit dem Befehl `docker logs [container_id]` aus. Die App selbst weiss nicht, wohin die Logs fliessen.
 
 ### 12. Admin Processes (Administrative Aufgaben als Einmal-Prozesse ausführen)
 
-- **Das Kernprinzip:** Administrative Aufgaben oder Einmal-Skripte (z. B. Datenmigrationen, Einspielen eines neuen Datenbankschemas, Backups anstossen) müssen in derselben Umgebung und unter exakt denselben Bedingungen ausgeführt werden wie die eigentliche App.
+- **Das Kernprinzip:** Administrative Aufgaben oder Einmal-Skripte (z.B. Datenmigrationen, Einspielen eines neuen Datenbankschemas, Backups anstossen) müssen in derselben Umgebung und unter exakt denselben Bedingungen ausgeführt werden wie die eigentliche App.
 - **Der tiefe Einblick:** Solche Admin-Skripte müssen mit derselben Codebasis und derselben Konfiguration (Umgebungsvariablen) laufen wie die langlebigen App-Prozesse zu diesem Zeitpunkt. Man loggt sich dafür nicht manuell auf der Produktions-Datenbank ein, um SQL-Befehle einzutippen. Stattdessen startet man einen separaten, kurzlebigen Einmal-Container (Ephemeral Process) im selben Docker-Netzwerk, der das Migrationsskript automatisiert ausführt und sich danach wieder beendet.
-- **Für die Prüfung:** Ein typisches Beispiel ist das Ausführen von Datenbankmigrationen (z. B. mit Liquibase, Flyway oder nativen Framework-Tools) als vorgeschalteter Schritt beim Deployment, bevor der eigentliche Web-Server-Prozess gestartet wird.
+- **Für die Prüfung:** Ein typisches Beispiel ist das Ausführen von Datenbankmigrationen (z.B. mit Liquibase, Flyway oder nativen Framework-Tools) als vorgeschalteter Schritt beim Deployment, bevor der eigentliche Web-Server-Prozess gestartet wird.

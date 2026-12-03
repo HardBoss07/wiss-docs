@@ -21,8 +21,7 @@ Schuldenarten:
 - Konsumschulden: Schulden für Dinge, die schnell an Wert verlieren (z.B. Ferien, Kleider, Elektronik)
 - Investitionsschulden: Schulden für Dinge, die langfristig einen Wert haben oder die Produktivität steigern (z.B Ausbildung, Haus)
 
-Betreibungsverfahren:
-Wenn Rechnungen trotz Mahnungen nicht bezahlt werden, folgt das staatliche Verfahren zur Geldeintreibung:
+Betreibungsverfahren: Wenn Rechnungen trotz Mahnungen nicht bezahlt werden, folgt das staatliche Verfahren zur Geldeintreibung:
 
 1. Betreibungsbegehren: Der Gläubiger stellt ein Antrag an das Betreibungsamt
 2. Zahlungsbefehl: Das Betreibungsamt schickt dem Schuldner die Aufforderung, innerhalb von 20 Tagen zu zahlen
@@ -97,7 +96,7 @@ Schema:
 
 - Bedürfnis: Das Gefühl eines Mangels mit dem Wunsch, diesen zu beheben (z.B. Hunger).
 - Bedarf: Wenn ein Mensch zur Befriedigung eines Bedürfnisses über die nötige Kaufkraft (Geld) verfügt.
-- Nachfrage: Wenn der Bedarf auf dem Markt wirksam wird, d. h. wenn das Produkt tatsächlich gekauft wird.
+- Nachfrage: Wenn der Bedarf auf dem Markt wirksam wird, d.h. wenn das Produkt tatsächlich gekauft wird.
 - Maslow-Pyramide: Ordnet Bedürfnisse in fünf Stufen: 1. Grundbedürfnisse, 2. Sicherheitsbedürfnisse, 3. Soziale Bedürfnisse, 4. Wertschätzungsbedürfnisse, 5. Selbstverwirklichung.
 - Individual- vs. Kollektivbedürfnisse: Individualbedürfnisse werden vom Einzelnen befriedigt (z.B. Handy kaufen). Kollektivbedürfnisse entstehen durch das Zusammenleben vieler Menschen und können nur durch die Gemeinschaft (Staat) gelöst werden (z.B. Bau von Strassen, Spitälern).
 

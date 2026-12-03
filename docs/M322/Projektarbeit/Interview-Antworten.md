@@ -18,7 +18,7 @@ In diesem Dokument sind alle vier durchgeführten Interviews einheitlich struktu
 
 - **6. Suchdauer:** Bis zu mehreren Stunden (hauptsächlich bedingt durch die Suche nach einer kostenlosen Streaming-Quelle).
 
-- **7. Kritik an Streaming-Empfehlungen:** Der Algorithmus reagiert zu schnell auf Ausreisser und drängt einen stark in eine Filterblase. Zudem werden Abbrüche falsch interpretiert (z. B. fehlt ein Pop-up nach dem vorzeitigen Beenden, um abzufragen, ob der Film gefiel oder nicht).
+- **7. Kritik an Streaming-Empfehlungen:** Der Algorithmus reagiert zu schnell auf Ausreisser und drängt einen stark in eine Filterblase. Zudem werden Abbrüche falsch interpretiert (z.B. fehlt ein Pop-up nach dem vorzeitigen Beenden, um abzufragen, ob der Film gefiel oder nicht).
 
 - **8. Merkliste/Festhalten:** Schreibt sich Titel in Notizen auf.
 
@@ -26,7 +26,7 @@ In diesem Dokument sind alle vier durchgeführten Interviews einheitlich struktu
 
 - **10. Wunscheigenschaften einer App:** Favorisierungs- und allgemeine Interaktionsfunktionen, um den Algorithmus gezielt nachzusteuern.
 
-- **11. Präferierte Bewertungsmethode:** Kurze Kommentare (z. B. max. 100 Zeichen) kombiniert mit einer 1-5 oder 1-10 Sterne-Bewertung.
+- **11. Präferierte Bewertungsmethode:** Kurze Kommentare (z.B. max. 100 Zeichen) kombiniert mit einer 1-5 oder 1-10 Sterne-Bewertung.
 
 - **12. Absolute No-Gos:** Komplexes/überladenes Design, zu aufdringliche Bezahlschranken oder Zahlungsaufforderungen.
 
@@ -52,7 +52,7 @@ In diesem Dokument sind alle vier durchgeführten Interviews einheitlich struktu
 
 - **9. Relevanz personalisierter Empfehlungen:** Sehr wichtig.
 
-- **10. Wunscheigenschaften einer App:** Verknüpfung und Auswertung persönlicher Daten (z. B. Integration des Microsoft-Kontos) für präzise Empfehlungen.
+- **10. Wunscheigenschaften einer App:** Verknüpfung und Auswertung persönlicher Daten (z.B. Integration des Microsoft-Kontos) für präzise Empfehlungen.
 
 - **11. Präferierte Bewertungsmethode:** Tinder-Prinzip (Swipe-Mechanismus zur schnellen Auswahl/Bewertung).
 
@@ -80,7 +80,7 @@ In diesem Dokument sind alle vier durchgeführten Interviews einheitlich struktu
 
 - **9. Relevanz personalisierter Empfehlungen:** Wichtig, um die Suchzeit möglichst kurz zu halten.
 
-- **10. Wunscheigenschaften einer App:** Klare Informationen zum Release-Datum und Verfügbarkeit von Sprachfassungen (z. B. ob auf Deutsch verfügbar).
+- **10. Wunscheigenschaften einer App:** Klare Informationen zum Release-Datum und Verfügbarkeit von Sprachfassungen (z.B. ob auf Deutsch verfügbar).
 
 - **11. Präferierte Bewertungsmethode:** Sterne-Bewertung ergänzt durch einen kurzen Kommentar.
 
@@ -108,7 +108,7 @@ In diesem Dokument sind alle vier durchgeführten Interviews einheitlich struktu
 
 - **9. Relevanz personalisierter Empfehlungen:** Sehr wichtig.
 
-- **10. Wunscheigenschaften einer App:** Verknüpfung und Auswertung persönlicher Daten (z. B. Microsoft-Konto).
+- **10. Wunscheigenschaften einer App:** Verknüpfung und Auswertung persönlicher Daten (z.B. Microsoft-Konto).
 
 - **11. Präferierte Bewertungsmethode:** Tinder-Prinzip (Swipe-Mechanismus zur Auswahl/Bewertung).
 
@@ -118,18 +118,18 @@ In diesem Dokument sind alle vier durchgeführten Interviews einheitlich struktu
 
 ## Teil 2: Synoptischer Vergleich (Frage für Frage)
 
-| **Nr.** | **Frage**                 | **Interviewee 1**                           | **Interviewee 2**                           | **Interviewee 3 (Ottavio)**                    | **Interviewee 4**                         |
-| ------- | ------------------------- | ------------------------------------------- | ------------------------------------------- | ---------------------------------------------- | ----------------------------------------- |
-| **1**   | **Letzte Suche**          | TikTok mit Freundin, "Top 100"-Liste        | IMDb                                        | Regelmässige Suche nach spannenden Filmen      | IMDb                                      |
-| **2**   | **Suchkanäle**            | TikTok                                      | Social Media, IMDb                          | Netflix, Prime Video, Apple TV, Anime-Seiten   | Social Media                              |
-| **3**   | **Schwierigkeit**         | Kostenlose Quelle finden                    | Unsicherheit bezüglich Qualität & Präferenz | Guten Film mit spannendem Intro finden         | Titel entsprechen oft nicht dem Geschmack |
-| **4**   | **Wichtige Kriterien**    | Story, gelegentlich Produzent, Reviews      | _(k.A.)_                                    | Spannende Charaktere, Animationen, Länge       | _(k.A.)_                                  |
-| **5**   | **Entscheidungsgrund**    | Ansprechender TikTok-Clip                   | Trailer                                     | Vorschaubild & Beschreibung                    | _(k.A.)_                                  |
-| **6**   | **Suchdauer**             | Bis zu mehreren Stunden (Gratis-Suche)      | Wenige Minuten bis Wochen                   | Ein paar Minuten                               | Wenige Minuten bis Wochen                 |
-| **7**   | **Kritik an Streaming**   | Filterblase, falsche Abbruch-Interpretation | Nutzt inoffizielle/kostenlose Quellen       | Keine guten Titel enthalten                    | Nutzt inoffizielle/kostenlose Quellen     |
-| **8**   | **Merkliste**             | Notizen                                     | _(k.A.)_                                    | Merkliste & Screenshots                        | _(k.A.)_                                  |
-| **9**   | **Relevanz Empfehlungen** | Kaum wichtig (Videoclip entscheidet)        | Sehr wichtig                                | Wichtig (spart Zeit)                           | Sehr wichtig                              |
-| **10**  | **Wunsch-Features**       | Favoriten & Anpassung des Algorithmus       | Datenverknüpfung (z. B. Microsoft-Konto)    | Release-Infos & Sprachverfügbarkeit (z. B. DE) | Datenverknüpfung (z. B. Microsoft-Konto)  |
-| **11**  | **Bewertungssystem**      | Sterne + Kurzkommentar (100 Zeichen)        | Tinder-Prinzip (Swipe)                      | Sterne + Kurzkommentar                         | Tinder-Prinzip (Swipe)                    |
-| **12**  | **No-Gos**                | Überladenes Design, Paywalls/Zahlungsgrund  | Unpassende Empfehlungen                     | Werbung & Weiterleitungen auf Drittseiten      | Unpassende Empfehlungen                   |
-| **13**  | **Sonstiges**             | Funktion zum Teilen mit Freunden            | Keine Ergänzung                             | Keine Ergänzung                                | Keine Ergänzung                           |
+| **Nr.** | **Frage**                 | **Interviewee 1**                           | **Interviewee 2**                           | **Interviewee 3 (Ottavio)**                   | **Interviewee 4**                         |
+| ------- | ------------------------- | ------------------------------------------- | ------------------------------------------- | --------------------------------------------- | ----------------------------------------- |
+| **1**   | **Letzte Suche**          | TikTok mit Freundin, "Top 100"-Liste        | IMDb                                        | Regelmässige Suche nach spannenden Filmen     | IMDb                                      |
+| **2**   | **Suchkanäle**            | TikTok                                      | Social Media, IMDb                          | Netflix, Prime Video, Apple TV, Anime-Seiten  | Social Media                              |
+| **3**   | **Schwierigkeit**         | Kostenlose Quelle finden                    | Unsicherheit bezüglich Qualität & Präferenz | Guten Film mit spannendem Intro finden        | Titel entsprechen oft nicht dem Geschmack |
+| **4**   | **Wichtige Kriterien**    | Story, gelegentlich Produzent, Reviews      | _(k.A.)_                                    | Spannende Charaktere, Animationen, Länge      | _(k.A.)_                                  |
+| **5**   | **Entscheidungsgrund**    | Ansprechender TikTok-Clip                   | Trailer                                     | Vorschaubild & Beschreibung                   | _(k.A.)_                                  |
+| **6**   | **Suchdauer**             | Bis zu mehreren Stunden (Gratis-Suche)      | Wenige Minuten bis Wochen                   | Ein paar Minuten                              | Wenige Minuten bis Wochen                 |
+| **7**   | **Kritik an Streaming**   | Filterblase, falsche Abbruch-Interpretation | Nutzt inoffizielle/kostenlose Quellen       | Keine guten Titel enthalten                   | Nutzt inoffizielle/kostenlose Quellen     |
+| **8**   | **Merkliste**             | Notizen                                     | _(k.A.)_                                    | Merkliste & Screenshots                       | _(k.A.)_                                  |
+| **9**   | **Relevanz Empfehlungen** | Kaum wichtig (Videoclip entscheidet)        | Sehr wichtig                                | Wichtig (spart Zeit)                          | Sehr wichtig                              |
+| **10**  | **Wunsch-Features**       | Favoriten & Anpassung des Algorithmus       | Datenverknüpfung (z.B. Microsoft-Konto)     | Release-Infos & Sprachverfügbarkeit (z.B. DE) | Datenverknüpfung (z.B. Microsoft-Konto)   |
+| **11**  | **Bewertungssystem**      | Sterne + Kurzkommentar (100 Zeichen)        | Tinder-Prinzip (Swipe)                      | Sterne + Kurzkommentar                        | Tinder-Prinzip (Swipe)                    |
+| **12**  | **No-Gos**                | Überladenes Design, Paywalls/Zahlungsgrund  | Unpassende Empfehlungen                     | Werbung & Weiterleitungen auf Drittseiten     | Unpassende Empfehlungen                   |
+| **13**  | **Sonstiges**             | Funktion zum Teilen mit Freunden            | Keine Ergänzung                             | Keine Ergänzung                               | Keine Ergänzung                           |

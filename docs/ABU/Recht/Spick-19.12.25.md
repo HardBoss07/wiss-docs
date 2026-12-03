@@ -40,8 +40,7 @@
 
 - **Rechtsfähigkeit**: Von Geburt bis Tod
 - **Handlungsfähigkeit**: 18 + urteilsfähig
-- **Beschränkt**: Minderjährige -> Zustimmung Eltern
-  Ausnahme: Eigener Lohn / Taschengeld
+- **Beschränkt**: Minderjährige -> Zustimmung Eltern Ausnahme: Eigener Lohn / Taschengeld
 
 ## **3. Geld & Konsum**
 

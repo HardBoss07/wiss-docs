@@ -112,8 +112,7 @@ Jedes offizielle Projektdokument muss ein Deckblatt oder einen Header enthalten,
 
 Eine gute Namenskonvention erlaubt es, den Inhalt einer Datei zu kennen, ohne sie öffnen zu müssen.
 
-**Struktur:**
-`[Datum_ISO]_[Projektkürzel]_[Dokumententyp]_[Kürzel_Autor]_[Version].[Endung]`
+**Struktur:** `[Datum_ISO]_[Projektkürzel]_[Dokumententyp]_[Kürzel_Autor]_[Version].[Endung]`
 
 - Datum: Format YYYYMMDD (sortiert sich automatisch chronologisch).
 - Projektkürzel: Ein kurzes Akronym für das Projekt (z.B. "ERP26").
@@ -125,8 +124,7 @@ Eine gute Namenskonvention erlaubt es, den Inhalt einer Datei zu kennen, ohne si
 
 Nehmen wir an, das Projekt heisst "Webshop-Integration" (Kürzel: **WSI**) und Sie haben das Pflichtenheft am 31. März 2026 fertiggestellt (Version 1.0).
 
-**Dateiname:**
-`20260331_WSI_Pflichtenheft_MM_v1.0.pdf`
+**Dateiname:** `20260331_WSI_Pflichtenheft_MM_v1.0.pdf`
 
 ## HERMES
 
@@ -141,11 +139,11 @@ Ein Projekt wird bei HERMES immer in einem festen Lebenszyklus durchlaufen. Jede
 
 ### 2. Szenarien
 
-Da nicht jedes Projekt gleich ist, bietet HERMES verschiedene "Schablonen" an, die sogenannten Szenarien (z. B. "IT-Individualanwendung", "Dienstleistung/Infrastruktur" oder "Anpassung einer Standardsoftware"). Man nutzt also nur die Module, die man wirklich braucht.
+Da nicht jedes Projekt gleich ist, bietet HERMES verschiedene "Schablonen" an, die sogenannten Szenarien (z.B. "IT-Individualanwendung", "Dienstleistung/Infrastruktur" oder "Anpassung einer Standardsoftware"). Man nutzt also nur die Module, die man wirklich braucht.
 
 ### 3. Module und Aufgaben
 
-Die Methode unterteilt die Arbeit in thematische Blöcke (Module), wie z. B. Projektsteuerung, Beschaffung oder Organisation. Innerhalb dieser Module sind spezifische Aufgaben definiert, die zu erledigen sind.
+Die Methode unterteilt die Arbeit in thematische Blöcke (Module), wie z.B. Projektsteuerung, Beschaffung oder Organisation. Innerhalb dieser Module sind spezifische Aufgaben definiert, die zu erledigen sind.
 
 ### 4. Rollen
 
@@ -157,7 +155,7 @@ HERMES definiert klare Verantwortlichkeiten in drei Hierarchieebenen:
 
 ### 5. Ergebnisse (Dokumente)
 
-Für fast jede Aufgabe gibt es Dokumentvorlagen (z. B. Projektauftrag, Phasenbericht, Abnahmeprotokoll). Das sorgt dafür, dass die Dokumentation konsistent bleibt.
+Für fast jede Aufgabe gibt es Dokumentvorlagen (z.B. Projektauftrag, Phasenbericht, Abnahmeprotokoll). Das sorgt dafür, dass die Dokumentation konsistent bleibt.
 
 ### Fragen von Lehrperson
 
@@ -197,8 +195,7 @@ Hier sind Punkte, die ihr im Team besprechen könnt, um zu zeigen, dass ihr das 
 - Erkenntnis zu den Rollen: "Es ist entscheidend, dass der Auftraggeber klar definiert ist. Ohne einen verantwortlichen Auftraggeber auf der Steuerungsebene fehlen dem Projektleiter oft die Kompetenzen für wichtige Entscheidungen."
 - Erkenntnis zum Zweck: "HERMES ist kein starres Korsett, sondern ein Werkzeugkasten. Durch die 'Szenarien' können wir die Methode auf die Grösse unseres spezifischen Projekts anpassen (Tailoring)."
 
-**Tipp für deine Notizen:**
-Erwähne kurz, dass HERMES der Standard in der öffentlichen Verwaltung der Schweiz ist. Das zeigt deinem Lehrer, dass du auch den Kontext der Anwendung verstanden hast.
+**Tipp für deine Notizen:** Erwähne kurz, dass HERMES der Standard in der öffentlichen Verwaltung der Schweiz ist. Das zeigt deinem Lehrer, dass du auch den Kontext der Anwendung verstanden hast.
 
 ## 306-2A SideQuest:
 
@@ -214,31 +211,21 @@ graph TD
     PL --> INF[IT-Infrastruktur]
 ```
 
-Bereich IT / Softwareentwicklung
-Warum: Dieser Bereich stellt das technische Kernwissen für die Umsetzung.
-Grosse Aufgaben: Programmierung der Applikation oder Plattform, Erstellung der Systemarchitektur, technische Umsetzung des Pflichtenhefts.
+Bereich IT / Softwareentwicklung Warum: Dieser Bereich stellt das technische Kernwissen für die Umsetzung. Grosse Aufgaben: Programmierung der Applikation oder Plattform, Erstellung der Systemarchitektur, technische Umsetzung des Pflichtenhefts.
 
-Bereich Verkauf / Fachbereich (Business)
-Warum: Die Personen aus diesem Bereich kennen die Kundenbedürfnisse, die internen Prozesse und den Markt.
-Grosse Aufgaben: Definition der fachlichen Anforderungen (Anforderungskatalog), Testen der Applikation aus Nutzersicht, Input für nutzerfreundliche Abläufe.
+Bereich Verkauf / Fachbereich (Business) Warum: Die Personen aus diesem Bereich kennen die Kundenbedürfnisse, die internen Prozesse und den Markt. Grosse Aufgaben: Definition der fachlichen Anforderungen (Anforderungskatalog), Testen der Applikation aus Nutzersicht, Input für nutzerfreundliche Abläufe.
 
-Bereich Marketing / Kommunikation
-Warum: Eine neue Plattform muss den Kunden bekannt gemacht und optisch ansprechend gestaltet werden.
-Grosse Aufgaben: Erstellung von Inhalten (Texte, Bilder), Design-Vorgaben (Corporate Identity), Planung der internen und externen Kommunikation zur Einführung.
+Bereich Marketing / Kommunikation Warum: Eine neue Plattform muss den Kunden bekannt gemacht und optisch ansprechend gestaltet werden. Grosse Aufgaben: Erstellung von Inhalten (Texte, Bilder), Design-Vorgaben (Corporate Identity), Planung der internen und externen Kommunikation zur Einführung.
 
-Bereich IT-Infrastruktur / Systemadministration
-Warum: Die neue Anwendung benötigt eine Umgebung, auf der sie sicher und stabil laufen kann.
-Grosse Aufgaben: Bereitstellung von Serverkapazitäten, Einrichten von Datenbanken, Sicherstellen von Backup- und Sicherheitskonzepten.
+Bereich IT-Infrastruktur / Systemadministration Warum: Die neue Anwendung benötigt eine Umgebung, auf der sie sicher und stabil laufen kann. Grosse Aufgaben: Bereitstellung von Serverkapazitäten, Einrichten von Datenbanken, Sicherstellen von Backup- und Sicherheitskonzepten.
 
 ### Aufgabe 2: Kommunikation (Ich-Botschaften)
 
 Eine saubere Ich-Botschaft besteht aus einer wertfreien Beobachtung, dem eigenen Gefühl oder Gedanken dazu und dem eigenen Bedürfnis oder einer Erklärung.
 
-Gespräch mit Marc (Verkauf)
-Ich nehme wahr, dass du dem neuen Internet-Kanal eher skeptisch gegenüberstehst, und ich befürchte, dass du dir vielleicht Sorgen um deinen Arbeitsplatz machst. Mir ist es ein grosses Anliegen dir aufzuzeigen, dass das Internet als reine Ergänzung gedacht ist. So können wir bei gleichem Personalbestand in Zukunft einfach noch mehr Kunden bearbeiten.
+Gespräch mit Marc (Verkauf) Ich nehme wahr, dass du dem neuen Internet-Kanal eher skeptisch gegenüberstehst, und ich befürchte, dass du dir vielleicht Sorgen um deinen Arbeitsplatz machst. Mir ist es ein grosses Anliegen dir aufzuzeigen, dass das Internet als reine Ergänzung gedacht ist. So können wir bei gleichem Personalbestand in Zukunft einfach noch mehr Kunden bearbeiten.
 
-Gespräch mit Sabine (IT)
-Ich freue mich riesig über deine Begeisterung und schätze deine bereits recherchierten Lösungsvorschläge sehr. Da wir uns momentan aber noch ganz am Anfang in der konzeptionellen Phase befinden, befürchte ich, dass wir uns jetzt in technischen Details verlieren. Ich möchte dich bitten, diese wertvollen Ideen noch etwas zurückzuhalten, damit wir sie später in der Umsetzungsphase gezielt einsetzen können.
+Gespräch mit Sabine (IT) Ich freue mich riesig über deine Begeisterung und schätze deine bereits recherchierten Lösungsvorschläge sehr. Da wir uns momentan aber noch ganz am Anfang in der konzeptionellen Phase befinden, befürchte ich, dass wir uns jetzt in technischen Details verlieren. Ich möchte dich bitten, diese wertvollen Ideen noch etwas zurückzuhalten, damit wir sie später in der Umsetzungsphase gezielt einsetzen können.
 
 ### Aufgabe 3: Projektrollen und Aufgaben
 
@@ -290,25 +277,15 @@ graph TD
 
 ### 2. Teilaufgabe: Rollenaufteilung im Team
 
-Auftraggeber (AG)
-Rolle besetzt durch: Hugo Koller (CEO).
-Aufgaben: Gibt das Projekt und das Budget frei, fällt strategische Projektentscheide, nimmt die Projektergebnisse am Ende ab und vertritt das Projekt gegenüber externen Partnern. Er verfolgt die strategische Umsetzung der Digitalisierung.
+Auftraggeber (AG) Rolle besetzt durch: Hugo Koller (CEO). Aufgaben: Gibt das Projekt und das Budget frei, fällt strategische Projektentscheide, nimmt die Projektergebnisse am Ende ab und vertritt das Projekt gegenüber externen Partnern. Er verfolgt die strategische Umsetzung der Digitalisierung.
 
-Projektausschuss (PA)
-Rolle besetzt durch: Anton Sutter (IT), Henry Dupont (Gesundheitszentrum), Bruno Abderhalden (Hotellerie), Lara Gut (Administration).
-Aufgaben: Überwacht den Projektfortschritt, entscheidet über Abweichungen (Kosten, Termine, Leistung), priorisiert Anforderungen aus den verschiedenen Abteilungen und unterstützt den Projektleiter bei Eskalationen.
+Projektausschuss (PA) Rolle besetzt durch: Anton Sutter (IT), Henry Dupont (Gesundheitszentrum), Bruno Abderhalden (Hotellerie), Lara Gut (Administration). Aufgaben: Überwacht den Projektfortschritt, entscheidet über Abweichungen (Kosten, Termine, Leistung), priorisiert Anforderungen aus den verschiedenen Abteilungen und unterstützt den Projektleiter bei Eskalationen.
 
-Projektleiter (PL)
-Rolle besetzt durch: Ein designierter Mitarbeiter aus der IT-Abteilung.
-Aufgaben: Führt das Projektteam, plant Termine und Ressourcen, überwacht das Budget, koordiniert die Aufgaben zwischen Applikationsentwicklung, Plattformentwicklung und den Fachbereichen. Er rapportiert regelmässig an den Projektausschuss.
+Projektleiter (PL) Rolle besetzt durch: Ein designierter Mitarbeiter aus der IT-Abteilung. Aufgaben: Führt das Projektteam, plant Termine und Ressourcen, überwacht das Budget, koordiniert die Aufgaben zwischen Applikationsentwicklung, Plattformentwicklung und den Fachbereichen. Er rapportiert regelmässig an den Projektausschuss.
 
-Projektmitarbeiter IT (PM IT)
-Rolle besetzt durch: Entwickler, IT-Supportmitarbeiter, IT-Sicherheitsexperte.
-Aufgaben: Die Plattformentwickler beschaffen und installieren die Hardware (Displays, Messgeräte, Gateways). Die Applikationsentwickler programmieren die massgeschneiderte App und binden Schnittstellen (Wetter, ERP, News) an. Der IT-Sicherheitsexperte prüft die Datensicherheit.
+Projektmitarbeiter IT (PM IT) Rolle besetzt durch: Entwickler, IT-Supportmitarbeiter, IT-Sicherheitsexperte. Aufgaben: Die Plattformentwickler beschaffen und installieren die Hardware (Displays, Messgeräte, Gateways). Die Applikationsentwickler programmieren die massgeschneiderte App und binden Schnittstellen (Wetter, ERP, News) an. Der IT-Sicherheitsexperte prüft die Datensicherheit.
 
-Projektmitarbeiter Fachbereiche (PM Fach)
-Rolle besetzt durch: Thierry Gschpon (Marketing), Vertreter Rezeption/Hotellerie.
-Aufgaben: Das Marketing definiert das Layout, erfasst redaktionelle Artikel und touristische Angebote und gibt diese frei. Die Hotellerie definiert die Anforderungen für die direkten Buchungsmöglichkeiten in der App.
+Projektmitarbeiter Fachbereiche (PM Fach) Rolle besetzt durch: Thierry Gschpon (Marketing), Vertreter Rezeption/Hotellerie. Aufgaben: Das Marketing definiert das Layout, erfasst redaktionelle Artikel und touristische Angebote und gibt diese frei. Die Hotellerie definiert die Anforderungen für die direkten Buchungsmöglichkeiten in der App.
 
 ### 3. Teilaufgabe: Stakeholderanalyse
 

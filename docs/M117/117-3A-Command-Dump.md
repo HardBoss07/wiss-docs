@@ -2,33 +2,37 @@
 PS C:\> ipconfig /?
 
 VERWENDUNG:
-    ipconfig [/allcompartments] [/? | /all |
-                                 /renew [adapter] | /release [adapter] |
-                                 /renew6 [adapter] | /release6 [adapter] |
-                                 /flushdns | /displaydns | /registerdns |
-                                 /showclassid adapter |
-                                 /setclassid adapter [classid] |
-                                 /showclassid6 adapter |
-                                 /setclassid6 adapter [classid] ]
+ipconfig [/allcompartments] [/? | /all \
+  | /renew [adapter] | /release [adapter] \
+  | /renew6 [adapter] | /release6 [adapter] \
+  | /flushdns | /displaydns | /registerdns \
+  | /showclassid adapter \
+  | /setclassid adapter [classid] \
+  | /showclassid6 adapter \
+  | /setclassid6 adapter [classid] ]
 
 wobei:
-    adapter             Verbindungsname
-                       (Die Platzhalter * & ? sind zulässig, siehe Beispiele)
+adapter Verbindungsname
+(
+  Die Platzhalter * &
+  ? sind zulässig, siehe Beispiele
+)
 
-    Optionen:
-       /?               Zeigt diese Hilfenachricht an.
-       /all             Zeigt alle Konfigurationsinformationen an.
-       /release         Gibt die IPv4-Adresse für den angegebenen Adapter frei.
-       /release6        Gibt die IPv6-Adresse für den angegebenen Adapter frei.
-       /renew           Erneuert die IPv4-Adresse für den angegebenen Adapter.
-       /renew6          Erneuert die IPv6-Adresse für den angegebenen Adapter.
-       /flushdns        Leert den DNS-Konfliktlösercache.
-       /registerdns     Aktualisiert alle DHCP-Leases & registriert die DNS-Namen erneut.
-       /displaydns      Zeigt den Inhalt des DNS-Konfliktlösercaches an.
-       /showclassid     Zeigt alle für den Adapter zugelassenen DHCP-Klassen-IDs an.
-       /setclassid      Ändert die DHCP-Klassen-ID.
-       /showclassid6    Zeigt alle für den Adapter zugelassenen IPv6-DHCP-Klassen-IDs an.
-       /setclassid6     Ändert die IPv6-DHCP-Klassen-ID.
+Optionen:
+/? Zeigt diese Hilfenachricht an.
+/all Zeigt alle Konfigurationsinformationen an.
+/release Gibt die IPv4-Adresse für den angegebenen Adapter frei.
+/release6 Gibt die IPv6-Adresse für den angegebenen Adapter frei.
+/renew Erneuert die IPv4-Adresse für den angegebenen Adapter.
+/renew6 Erneuert die IPv6-Adresse für den angegebenen Adapter.
+/flushdns Leert den DNS-Konfliktlösercache.
+/registerdns Aktualisiert alle DHCP-Leases &
+registriert die DNS-Namen erneut.
+/displaydns Zeigt den Inhalt des DNS-Konfliktlösercaches an.
+/showclassid Zeigt alle für den Adapter zugelassenen DHCP-Klassen-IDs an.
+/setclassid Ändert die DHCP-Klassen-ID.
+/showclassid6 Zeigt alle für den Adapter zugelassenen IPv6-DHCP-Klassen-IDs an.
+/setclassid6 Ändert die IPv6-DHCP-Klassen-ID.
 ```
 
 ```bash

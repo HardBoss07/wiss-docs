@@ -36,36 +36,30 @@
 ### 187-01C - 00.00
 
 - Beleuchtung
-
   - Tageslicht nutzen, Blendung vermeiden
   - Gleichmässige, flimmerfreie Beleuchtung
 
 - Bildschirm
-
   - Oberkante auf Augenhöhe
   - Abstand 50-70 cm
   - Entspiegelt, richtige Helligkeit
 
 - Bürotisch
-
   - Genügend Platz
   - Höhenverstellbar ideal
   - Matte Oberfläche
 
 - Bürostuhl
-
   - Höhenverstellbar, Füsse flach am Boden
   - Rückenlehne mit Lendenstütze
   - Armlehnen auf Tischhöhe
 
 - Maus/Tastatur
-
   - Ergonomisch, Handgelenke gerade
   - Tastatur flach
   - Maus nah am Körper
 
 - Weitere Massnahmen
-
   - Pausen & Bewegung
   - 20-20-20-Regel für Augen
   - Genug trinken
@@ -175,7 +169,6 @@ EULA steht für End User License Agreement
 - Mit `lsblk` kann man die vorhandenen Blockgeräte & Partitionen sehen.
 - Mit `df -Th` kann man die eingehängten Dateisysteme inkl. Typ & Speicherverbrauch anzeigen.
 - In einer Standard-Ubuntu-VM sieht man typischerweise:
-
   - eine Partition mit ext4 (`/`)
   - evtl. eine kleine EFI-Partition (FAT32, wenn UEFI)
   - eine Swap-Partition oder Swap-Datei
@@ -259,24 +252,24 @@ EULA steht für End User License Agreement
 
 ### 187-04B - 04.00
 
-| Verzeichnis | Beschreibung                                                     |
-| ----------- | ---------------------------------------------------------------- |
-| /bin        | Wichtige Systemprogramme & Befehle für alle Benutzer             |
-| /sbin       | Systemprogramme, meist für Root-Benutzer                         |
-| /dev        | Gerätedateien für Hardware (Festplatten, USB, Terminals)         |
-| /etc        | Systemweite Konfigurationsdateien                                |
-| /home       | Persönliche Verzeichnisse der Benutzer                           |
-| /lib        | Systembibliotheken für Programme in /bin & /sbin                 |
-| /media      | Einhängepunkte für Wechselmedien (USB, CDs)                      |
-| /mnt        | Temporäre Einhängepunkte für Partitionen oder Laufwerke          |
-| /opt        | Optionale Softwarepakete oder Zusatzprogramme                    |
-| /proc       | Virtuelles Dateisystem mit Informationen über Prozesse & Kernel  |
-| /run        | Temporäre Laufzeitdaten, z. B. Prozess- oder Socketinformationen |
-| /srv        | Daten für vom System bereitgestellte Dienste (Webserver, FTP)    |
-| /sys        | Virtuelles Dateisystem für Kernel- & Hardwareinformationen       |
-| /tmp        | Temporäre Dateien, oft beim Neustart gelöscht                    |
-| /usr        | Nutzerprogramme, Bibliotheken & Hilfsprogramme                   |
-| /var        | Variable Dateien wie Logfiles, Spool-Dateien & Datenbanken       |
+| Verzeichnis | Beschreibung                                                    |
+| ----------- | --------------------------------------------------------------- |
+| /bin        | Wichtige Systemprogramme & Befehle für alle Benutzer            |
+| /sbin       | Systemprogramme, meist für Root-Benutzer                        |
+| /dev        | Gerätedateien für Hardware (Festplatten, USB, Terminals)        |
+| /etc        | Systemweite Konfigurationsdateien                               |
+| /home       | Persönliche Verzeichnisse der Benutzer                          |
+| /lib        | Systembibliotheken für Programme in /bin & /sbin                |
+| /media      | Einhängepunkte für Wechselmedien (USB, CDs)                     |
+| /mnt        | Temporäre Einhängepunkte für Partitionen oder Laufwerke         |
+| /opt        | Optionale Softwarepakete oder Zusatzprogramme                   |
+| /proc       | Virtuelles Dateisystem mit Informationen über Prozesse & Kernel |
+| /run        | Temporäre Laufzeitdaten, z.B. Prozess- oder Socketinformationen |
+| /srv        | Daten für vom System bereitgestellte Dienste (Webserver, FTP)   |
+| /sys        | Virtuelles Dateisystem für Kernel- & Hardwareinformationen      |
+| /tmp        | Temporäre Dateien, oft beim Neustart gelöscht                   |
+| /usr        | Nutzerprogramme, Bibliotheken & Hilfsprogramme                  |
+| /var        | Variable Dateien wie Logfiles, Spool-Dateien & Datenbanken      |
 
 ### 187-05A - 02.00
 
@@ -287,8 +280,7 @@ EULA steht für End User License Agreement
 | `sudo useradd testuser1` | Legt Benutzer minimal an, kein Home-Verzeichnis, keine Shell, Passwort muss separat gesetzt werden |
 | `sudo adduser testuser2` | Legt Benutzer interaktiv an, erstellt Home-Verzeichnis, fragt Passwort & weitere Infos ab          |
 
-**Prüfen:**
-`tail -n 2 /etc/passwd`
+**Prüfen:** `tail -n 2 /etc/passwd`
 
 #### Passwörter setzen / ändern
 
@@ -307,8 +299,7 @@ EULA steht für End User License Agreement
 | `sudo groupadd projektgruppe1` | Minimal, erstellt nur die Gruppe         |
 | `sudo addgroup projektgruppe2` | Komfortabel, kann direkt Optionen setzen |
 
-**Prüfen:**
-`tail -n 2 /etc/group`
+**Prüfen:** `tail -n 2 /etc/group`
 
 #### Benutzer zu Gruppen hinzufügen
 
@@ -317,9 +308,7 @@ EULA steht für End User License Agreement
 | `sudo usermod -aG projektgruppe1 testuser1` | Fügt Benutzer testuser1 zur Gruppe hinzu, ohne alte Gruppen zu entfernen |
 | `sudo usermod -aG projektgruppe2 testuser2` | Fügt Benutzer testuser2 zur Gruppe hinzu                                 |
 
-**Prüfen:**
-`groups testuser1`
-`groups testuser2`
+**Prüfen:** `groups testuser1` `groups testuser2`
 
 - **Experiment:** Benutzer in mehrere Gruppen aufnehmen.
 - **Ohne `-a`**: Vorherige Gruppen werden überschrieben.
@@ -340,12 +329,12 @@ EULA steht für End User License Agreement
 
 #### Netzwerkeinstellungen
 
-| Einstellung  | Beschreibung                                                                     |
-| ------------ | -------------------------------------------------------------------------------- |
-| IP-Adresse   | Eindeutige Adresse eines Geräts im Netzwerk. Ermöglicht Kommunikation.           |
-| Subnetzmaske | Legt fest, welcher Adressbereich zum lokalen Netzwerk gehört.                    |
-| Gateway      | Router-Adresse, über die Geräte das lokale Netzwerk verlassen.                   |
-| DNS          | Übersetzt Domainnamen in IP-Adressen, z. B. `www.example.com` -> `93.184.216.34` |
+| Einstellung  | Beschreibung                                                                    |
+| ------------ | ------------------------------------------------------------------------------- |
+| IP-Adresse   | Eindeutige Adresse eines Geräts im Netzwerk. Ermöglicht Kommunikation.          |
+| Subnetzmaske | Legt fest, welcher Adressbereich zum lokalen Netzwerk gehört.                   |
+| Gateway      | Router-Adresse, über die Geräte das lokale Netzwerk verlassen.                  |
+| DNS          | Übersetzt Domainnamen in IP-Adressen, z.B. `www.example.com` -> `93.184.216.34` |
 
 #### Netzwerkkonfiguration
 
@@ -446,7 +435,6 @@ EULA steht für End User License Agreement
 6. Systematische Fehleranalyse
 
 - **Langsames System**
-
   - Prozesse prüfen (`top`, `htop`)
   - RAM / Swap prüfen (`free -h`)
   - Speicherplatz prüfen (`df -h`)

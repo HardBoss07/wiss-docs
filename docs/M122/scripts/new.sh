@@ -22,7 +22,7 @@ fi
 
 AKTUELL_DATUM=$(date +%Y-%m-%d)
 
-cat <<EOF > "$DATEINAME"
+cat << EOF > "$DATEINAME"
 #!/bin/bash
 # Programm: $DATEINAME
 # Beschreibung: 
