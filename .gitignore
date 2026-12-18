@@ -5,7 +5,7 @@
 ~$*.xlsx
 ~$*.pptx
 *.bkp
-/.idea/*
+**/.idea/
 **/.vscode/*
 docs/M122/scripts/student/*
 docs/M122/scripts/student1/*

@@ -6,15 +6,22 @@
 **/.next/
 **/.metadata/
 
-# Binary / Executables
+# Binary / Executables / Archives / Tinymist-managed
 backend/mvnw
 backend/mvnw.cmd
 *.png
+*.jpg
+*.jpeg
+*.ico
 *.svg
 *.docx
 *.pptx
 *.xlsx
 *.pdf
+*.zip
+*.ipynb
+*.typ
+docs/M165/json
 
-# Package locks (handled by npm)
-package-lock.json
+# Lockfiles (handled by npm)
+**/package-lock.json

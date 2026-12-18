@@ -1,0 +1,42 @@
+{
+  "films": [
+    {
+      "id": "1",
+      "title": "Der König der Löwen",
+      "genre": "Animation"
+    },
+    {
+      "id": "2",
+      "title": "Zurück in die Zukunft",
+      "genre": "Science-Fiction"
+    },
+    {
+      "id": "3",
+      "title": "Die Schweizermacher",
+      "genre": "Komödie"
+    },
+    {
+      "id": "4",
+      "title": "Inside Out",
+      "genre": "Animation"
+    },
+    {
+      "title": "Cars",
+      "genre": "Animation",
+      "id": "6V23SabTHo0"
+    }
+  ],
+  "series": [
+    {
+      "id": "1",
+      "title": "Dark",
+      "genre": "Sci-Fi"
+    },
+    {
+      "id": "2",
+      "title": "Stranger Things",
+      "genre": "Mystery"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

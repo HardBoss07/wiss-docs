@@ -5,7 +5,7 @@ DOWNLOADS_DIR="$HOME/Downloads"
 TARGET_FILE="projects/M431/stundenplan/app/components/data.ts"
 
 # 2. Find the most recent .taf file
-LATEST_TAF=$(ls -t "$DOWNLOADS_DIR"/*.taf 2>/dev/null | head -n 1)
+LATEST_TAF=$(ls -t "$DOWNLOADS_DIR"/*.taf 2> /dev/null | head -n 1)
 
 if [ -z "$LATEST_TAF" ]; then
     echo "Error: No .taf file found in $DOWNLOADS_DIR"
@@ -29,7 +29,7 @@ RAW_CONTENT=$(curl -s "$FILE_URL")
 CLEANED_CONTENT=$(echo "$RAW_CONTENT" | sed 's/\\n\\n----------------------------\\n//g')
 
 # 5. Write to the TypeScript file
-cat <<EOF > "$TARGET_FILE"
+cat << EOF > "$TARGET_FILE"
 export const data: string = \`
 $CLEANED_CONTENT
 \`;

@@ -4,12 +4,18 @@
   "private": true,
   "description": "Global formatting for wiss-docs",
   "scripts": {
-    "format": "prettier --write \".\"",
-    "format:check": "prettier --check \".\""
+    "normalize": "node normalize.mjs",
+    "normalize:check": "node normalize.mjs --check",
+    "format": "node normalize.mjs && prettier --write \".\"",
+    "format:check": "node normalize.mjs --check && prettier --check \".\""
   },
   "devDependencies": {
-    "prettier": "^3.9.6",
+    "@prettier/plugin-php": "^0.26.0",
+    "@prettier/plugin-xml": "^3.4.2",
+    "prettier": "3.8.1",
     "prettier-plugin-java": "^2.10.3",
+    "prettier-plugin-sh": "^0.20.2",
+    "prettier-plugin-sql": "^0.20.0",
     "prettier-plugin-tailwindcss": "^0.8.1"
   }
 }

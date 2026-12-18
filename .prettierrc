@@ -11,7 +11,14 @@
   "bracketSameLine": false,
   "arrowParens": "always",
   "endOfLine": "crlf",
-  "plugins": ["prettier-plugin-java", "prettier-plugin-tailwindcss"],
+  "plugins": [
+    "prettier-plugin-java",
+    "prettier-plugin-sql",
+    "prettier-plugin-sh",
+    "@prettier/plugin-xml",
+    "@prettier/plugin-php",
+    "prettier-plugin-tailwindcss"
+  ],
   "overrides": [
     {
       "files": ["*.java"],
@@ -33,21 +40,45 @@
     {
       "files": ["*.sql"],
       "options": {
-        "tabWidth": 4,
-        "useTabs": false,
-        "keywords": "uppercase"
+        "language": "mysql",
+        "keywordCase": "upper",
+        "dataTypeCase": "upper",
+        "functionCase": "upper",
+        "tabWidth": 4
       }
     },
     {
-      "files": ["*.xml", "*.properties", "*.yml", "*.yaml"],
+      "files": ["*.php"],
       "options": {
+        "tabWidth": 4,
+        "phpVersion": "8.2"
+      }
+    },
+    {
+      "files": ["*.sh"],
+      "options": {
+        "tabWidth": 4
+      }
+    },
+    {
+      "files": ["*.yml", "*.yaml"],
+      "options": {
+        "parser": "yaml",
         "tabWidth": 2
+      }
+    },
+    {
+      "files": ["*.xml", "*.graphml", "*.drawio", "*.circ"],
+      "options": {
+        "tabWidth": 2,
+        "xmlWhitespaceSensitivity": "ignore"
       }
     },
     {
       "files": ["*.md"],
       "options": {
-        "proseWrap": "preserve",
+        "proseWrap": "never",
+        "printWidth": 9999,
         "tabWidth": 2
       }
     }
