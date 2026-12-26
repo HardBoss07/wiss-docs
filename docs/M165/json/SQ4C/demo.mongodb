@@ -1,0 +1,37 @@
+use('demo')
+var items = [
+    { name: "Snoopy",
+    type: "dog" },
+    { name: "Fiffy",
+    type: "dog"},
+    {name: "Charly",
+    type: "human" },
+    {name: "Lisa",
+    type: "human" },
+    { name: "Gipsy",
+    type: "cat" }
+]
+
+db.data.deleteMany({})
+db.data.insertMany(items)
+
+db.data.aggregate([
+    {
+        $match: {
+            type: { $ne: "human" }
+        }
+    },
+    {
+        $group: {
+            _id: "$type",
+            count: {
+                $sum: 1
+            }
+        }
+    }, 
+    {
+        $match: {
+            count: 1
+        }
+    }
+])

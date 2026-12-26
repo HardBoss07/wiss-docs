@@ -1,0 +1,41 @@
+
+// Select the database to use.
+use('m165');
+
+// The drop() command destroys all data from a collection.
+// Make sure you run it against the correct database and collection.
+db.nested.drop();
+
+// Insert a few documents into the sales collection.
+db.nested.insertMany([
+  { _id: 1, 'name': 'abc', 
+    specs: {
+      vendor: "alpha",
+      model: "schnappie",
+      prod_start: "2000-10-12"
+    }},
+{ _id: 2, 'name': 'abd', 
+    specs: {
+      vendor: "beta",
+      model: "schnulli",
+      prod_start: "2010-10-12"
+    }},
+{ _id: 3, 'name': 'abe', 
+    specs: {
+      vendor: "beta",
+      model: "hurz",
+      prod_start: "2020-10-12"
+    }},
+])
+
+db.nested.find({})
+
+db.nested.aggregate([
+        { $unwind: "$specs" },
+        { $group: {
+            _id: "$specs.vendor",
+            anzahl: { $sum: 1 }
+            }
+        }
+    ]
+)
